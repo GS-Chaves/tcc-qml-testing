@@ -22,6 +22,7 @@ Estrutura inicial para organizar o desenvolvimento. Linguagem, bibliotecas, estr
 | `tests/` | Testes e verificações das implementações. |
 | `experiments/` | Configurações, execução e registros dos experimentos. |
 | `docs/` | Decisões técnicas e documentação do projeto. |
+| `artigos/` | PDFs dos artigos e [índice do acervo](artigos/README.md), incluindo orientações para novas inclusões. |
 
 ## Desenvolvimento
 
