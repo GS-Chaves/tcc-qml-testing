@@ -1,0 +1,2 @@
+# Preservar PDFs como arquivos binários, sem conversão de finais de linha.
+*.pdf binary
