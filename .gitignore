@@ -1,0 +1,28 @@
+# Arquivos locais do sistema e editores
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Credenciais e configurações locais
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Ambientes e caches Python (se utilizados)
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Cobertura, logs e artefatos temporários
+.coverage
+htmlcov/
+*.log
+tmp/
