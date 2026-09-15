@@ -25,14 +25,14 @@ A redação da monografia é realizada no **Overleaf**. O **GitHub** concentra o
 | `experiments/` | Configurações, execução e registros dos experimentos. |
 | `docs/` | [Guia da fundamentação](docs/pesquisa_fundamentacao.md), registro das buscas e documentação do projeto. |
 | `docs/articles/` | [Artigos e fichamentos](docs/articles/README.md), com uma pasta por artigo. |
-| `pesquisa_fundamentacao.excalidraw.md` | [Mapa editável da fundamentação](pesquisa_fundamentacao.excalidraw.md). |
-| `pesquisa_fundamentacao.excalidraw.svg` | [Prévia do mapa](pesquisa_fundamentacao.excalidraw.svg). |
+| `docs/pesquisa_fundamentacao.excalidraw.md` | [Mapa editável da fundamentação](docs/pesquisa_fundamentacao.excalidraw.md). |
+| `docs/pesquisa_fundamentacao.excalidraw.svg` | [Prévia do mapa](docs/pesquisa_fundamentacao.excalidraw.svg). |
 
 ## Fundamentação teórica
 
 Abra esta pasta como um vault no Obsidian com o plugin Excalidraw para editar o mapa e navegar pelas referências clicáveis. O arquivo `.excalidraw.md` preserva o desenho original e os metadados necessários ao plugin. A versão SVG permite visualizar o desenho; use o [índice de artigos](docs/articles/README.md) para acessar PDFs e fichamentos pelo GitHub.
 
-![Mapa da fundamentação teórica](pesquisa_fundamentacao.excalidraw.svg)
+![Mapa da fundamentação teórica](docs/pesquisa_fundamentacao.excalidraw.svg)
 
 ## Desenvolvimento
 
