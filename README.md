@@ -1,4 +1,4 @@
-# TCC — Testes de interfaces clássico-quânticas em QML
+# TCC - Testes de interfaces clássico-quânticas em QML
 
 Repositório de desenvolvimento do Trabalho de Conclusão de Curso, destinado a reunir a implementação experimental, os testes, as configurações e os registros dos experimentos, além dos artigos de apoio à pesquisa.
 
@@ -23,8 +23,16 @@ A redação da monografia é realizada no **Overleaf**. O **GitHub** concentra o
 | `src/` | Código do projeto. |
 | `tests/` | Testes e verificações das implementações. |
 | `experiments/` | Configurações, execução e registros dos experimentos. |
-| `docs/` | Decisões técnicas e documentação do projeto. |
-| `artigos/` | PDFs dos artigos e [índice do acervo](artigos/README.md), incluindo orientações para novas inclusões. |
+| `docs/` | [Guia da fundamentação](docs/pesquisa_fundamentacao.md), registro das buscas e documentação do projeto. |
+| `docs/articles/` | [Artigos e fichamentos](docs/articles/README.md), com uma pasta por artigo. |
+| `pesquisa_fundamentacao.excalidraw.md` | [Mapa editável da fundamentação](pesquisa_fundamentacao.excalidraw.md). |
+| `pesquisa_fundamentacao.excalidraw.svg` | [Prévia do mapa](pesquisa_fundamentacao.excalidraw.svg). |
+
+## Fundamentação teórica
+
+Abra esta pasta como um vault no Obsidian com o plugin Excalidraw para editar o mapa e navegar pelas referências clicáveis. O arquivo `.excalidraw.md` preserva o desenho original e os metadados necessários ao plugin. A versão SVG permite visualizar o desenho; use o [índice de artigos](docs/articles/README.md) para acessar PDFs e fichamentos pelo GitHub.
+
+![Mapa da fundamentação teórica](pesquisa_fundamentacao.excalidraw.svg)
 
 ## Desenvolvimento
 
