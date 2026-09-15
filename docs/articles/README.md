@@ -2,7 +2,7 @@
 
 Cada pasta reúne o PDF e o fichamento do mesmo artigo. Os títulos são completos; nos nomes de arquivos, dois-pontos foram substituídos por hífen para compatibilidade entre sistemas.
 
-[Guia da fundamentação](../pesquisa_fundamentacao.md) - [Mapa editável](../../pesquisa_fundamentacao.excalidraw.md)
+[Guia da fundamentação](../pesquisa_fundamentacao.md) - [Mapa editável](../pesquisa_fundamentacao.excalidraw.md)
 
 | Artigo | Fichamento | PDF |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ Cada pasta reúne o PDF e o fichamento do mesmo artigo. Os títulos são complet
 | A Taxonomy of Real Faults for Hybrid Quantum-Classical Software Architectures | [Ler](A%20Taxonomy%20of%20Real%20Faults%20for%20Hybrid%20Quantum-Classical%20Software%20Architectures/A%20Taxonomy%20of%20Real%20Faults%20for%20Hybrid%20Quantum-Classical%20Software%20Architectures.md) | [Abrir](A%20Taxonomy%20of%20Real%20Faults%20for%20Hybrid%20Quantum-Classical%20Software%20Architectures/A%20Taxonomy%20of%20Real%20Faults%20for%20Hybrid%20Quantum-Classical%20Software%20Architectures.pdf) |
 | Superposition-Based Abstractions for Quantum Data Encoding Verification | [Ler](Superposition-Based%20Abstractions%20for%20Quantum%20Data%20Encoding%20Verification/Superposition-Based%20Abstractions%20for%20Quantum%20Data%20Encoding%20Verification.md) | [Abrir](Superposition-Based%20Abstractions%20for%20Quantum%20Data%20Encoding%20Verification/Superposition-Based%20Abstractions%20for%20Quantum%20Data%20Encoding%20Verification.pdf) |
 
-Os fichamentos preservam a data da consulta bibliográfica, 12/09/2026. As propriedades são apenas `titulo`, `doi` e `consultado`.
+Consulta bibliográfica: 12/09/2026.
 
 Os PDFs foram copiados integralmente do acervo de pesquisa. MorphQ é a cópia disponibilizada pelos autores; os demais são PDFs das editoras. A referência, a versão e a fonte estão descritas em cada fichamento.
 

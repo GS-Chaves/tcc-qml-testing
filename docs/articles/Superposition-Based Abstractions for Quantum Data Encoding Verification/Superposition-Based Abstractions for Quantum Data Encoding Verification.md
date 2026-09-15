@@ -6,7 +6,7 @@ consultado: 2026-09-12
 
 # Superposition-Based Abstractions for Quantum Data Encoding Verification
 
-[Voltar à fundamentação](../../pesquisa_fundamentacao.md) - [Abrir mapa](../../../pesquisa_fundamentacao.excalidraw.md) - [Ler PDF local](Superposition-Based%20Abstractions%20for%20Quantum%20Data%20Encoding%20Verification.pdf)
+[Voltar à fundamentação](../../pesquisa_fundamentacao.md) - [Abrir mapa](../../pesquisa_fundamentacao.excalidraw.md) - [Ler PDF local](Superposition-Based%20Abstractions%20for%20Quantum%20Data%20Encoding%20Verification.pdf)
 
 ## Referência
 
@@ -17,7 +17,7 @@ IET Quantum Communication, 6(1), e70002, 1-11, 2025.
 DOI: [10.1049/qtc2.70002](https://doi.org/10.1049/qtc2.70002)
 URL: [Registro da editora](https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/qtc2.70002)
 
-**Versão e acesso:** PDF da editora em acesso aberto, CC BY 4.0, baixado pelo Opera/CAPES. Publicação online em 26/04/2025.
+**Versão:** PDF da editora em acesso aberto, CC BY 4.0. Publicação online em 26/04/2025.
 
 ## Resumo
 
@@ -27,7 +27,7 @@ Os experimentos variam o tamanho do circuito e introduzem falhas em portas Hadam
 
 ## Relação com o TCC
 
-É a referência mais próxima do objeto do TCC, pois trata diretamente da correção de encoding. Mostra como explicitar a semântica esperada e relacionar propriedades a erros concretos. Também impede afirmar genericamente que não existem trabalhos sobre verificação de encoding.
+O trabalho trata da correção de um esquema de encoding e relaciona a especificação do circuito a propriedades verificáveis. Essa relação é central para definir o comportamento esperado dos encoders no TCC. O método de verificação formal também oferece um contraponto às estratégias de teste experimental.
 
 **Uso no TCC:** Justificativa, fundamentação teórica, trabalhos relacionados e metodologia.
 
@@ -43,4 +43,4 @@ Os experimentos variam o tamanho do circuito e introduzem falhas em portas Hadam
 
 ## Trechos consultados
 
-Abstract, introdução/contribuições, contexto do esquema, seções 4-5 sobre propriedades e correção, resultados 6 e conclusão 7. Retomar processo e prova nas pp. 7-8 e cenários de erro na p. 9.
+Abstract, introdução/contribuições, contexto do esquema, seções 4-5 sobre propriedades e correção, resultados 6 e conclusão 7. Detalhes: processo e prova nas pp. 7-8 e cenários de erro na p. 9.

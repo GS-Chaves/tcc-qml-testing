@@ -6,7 +6,7 @@ consultado: 2026-09-12
 
 # MorphQ: Metamorphic Testing of the Qiskit Quantum Computing Platform
 
-[Voltar à fundamentação](../../pesquisa_fundamentacao.md) - [Abrir mapa](../../../pesquisa_fundamentacao.excalidraw.md) - [Ler PDF local](MorphQ%20-%20Metamorphic%20Testing%20of%20the%20Qiskit%20Quantum%20Computing%20Platform.pdf)
+[Voltar à fundamentação](../../pesquisa_fundamentacao.md) - [Abrir mapa](../../pesquisa_fundamentacao.excalidraw.md) - [Ler PDF local](MorphQ%20-%20Metamorphic%20Testing%20of%20the%20Qiskit%20Quantum%20Computing%20Platform.pdf)
 
 ## Referência
 
@@ -17,7 +17,7 @@ MorphQ: Metamorphic Testing of the Qiskit Quantum Computing Platform.
 DOI: [10.1109/ICSE48619.2023.00202](https://doi.org/10.1109/ICSE48619.2023.00202)
 URL: [Registro da editora](https://ieeexplore.ieee.org/document/10172716)
 
-**Versão e acesso:** Registro conferido na IEEE. O PDF não foi liberado na sessão institucional; foi baixada a cópia disponibilizada pelo laboratório dos autores: https://software-lab.org/publications/icse2023_MorphQ.pdf . A paginação local é 1-12.
+**Versão:** [Cópia disponibilizada pelo laboratório dos autores](https://software-lab.org/publications/icse2023_MorphQ.pdf), com paginação de 1 a 12. O registro editorial está disponível na IEEE.
 
 ## Resumo
 
@@ -27,7 +27,7 @@ A avaliação quantitativa executou 8.360 pares em 48 horas. Na investigação d
 
 ## Relação com o TCC
 
-Fundamenta metamorphic testing como forma de testar sem conhecer previamente cada saída exata. Ajuda a pensar em relações entre execuções e na validação das precondições. A relação entre x e c*x para Amplitude no mapa é uma proposta nossa, não uma relação de encoding avaliada por MorphQ.
+MorphQ exemplifica o uso de relações entre execuções quando não se conhece uma saída exata para cada entrada. No teste de encoders, essas relações dependem da codificação e de suas precondições. A relação entre x e c*x para Amplitude, apresentada no mapa, é uma hipótese de teste do TCC e não foi avaliada por MorphQ.
 
 **Uso no TCC:** Fundamentação teórica, trabalhos relacionados, metodologia e discussão.
 
@@ -42,4 +42,4 @@ Fundamenta metamorphic testing como forma de testar sem conhecer previamente cad
 
 ## Trechos consultados
 
-Abstract, introdução, método da seção III, RQs e resultados da seção V, ameaças e conclusão. Retomar comparador estatístico na p. 6 e falsos positivos na p. 8 da cópia local.
+Abstract, introdução, método da seção III, RQs e resultados da seção V, ameaças e conclusão. Detalhes: comparador estatístico na p. 6 e falsos positivos na p. 8 da cópia local.

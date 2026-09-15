@@ -6,7 +6,7 @@ consultado: 2026-09-12
 
 # A Taxonomy of Real Faults for Hybrid Quantum-Classical Software Architectures
 
-[Voltar à fundamentação](../../pesquisa_fundamentacao.md) - [Abrir mapa](../../../pesquisa_fundamentacao.excalidraw.md) - [Ler PDF local](A%20Taxonomy%20of%20Real%20Faults%20for%20Hybrid%20Quantum-Classical%20Software%20Architectures.pdf)
+[Voltar à fundamentação](../../pesquisa_fundamentacao.md) - [Abrir mapa](../../pesquisa_fundamentacao.excalidraw.md) - [Ler PDF local](A%20Taxonomy%20of%20Real%20Faults%20for%20Hybrid%20Quantum-Classical%20Software%20Architectures.pdf)
 
 ## Referência
 
@@ -17,7 +17,7 @@ ACM Transactions on Software Engineering and Methodology, 35(9), artigo 291, 1-3
 DOI: [10.1145/3788677](https://doi.org/10.1145/3788677)
 URL: [Registro da editora](https://dl.acm.org/doi/10.1145/3788677)
 
-**Versão e acesso:** PDF final da editora, CC BY 4.0, pelo Opera/CAPES. Publicação online em 21/08/2026, fascículo de setembro. O rótulo PREPRINT no catálogo CAPES não corresponde ao status final confirmado na ACM.
+**Versão:** PDF final da editora, CC BY 4.0. Publicação online em 21/08/2026, fascículo de setembro. O rótulo PREPRINT no catálogo CAPES não corresponde ao status final confirmado na ACM.
 
 ## Resumo
 
@@ -27,7 +27,7 @@ A taxonomia final tem sete categorias e 47 subcategorias: parametrização, conc
 
 ## Relação com o TCC
 
-É a principal referência para aproximar nosso modelo de falhas de problemas observados em sistemas híbridos. Parametrização, processamento de dados e integração de APIs oferecem pontos de partida para inspecionar casos concretos antes de propor mutantes de encoding.
+A taxonomia reúne problemas de parametrização, processamento de dados e integração de APIs em sistemas híbridos. Esses casos são uma base para selecionar falhas representativas da interface de encoding e justificar os mutantes usados na avaliação.
 
 **Uso no TCC:** Justificativa, fundamentação teórica, trabalhos relacionados e metodologia.
 
@@ -43,4 +43,4 @@ A taxonomia final tem sete categorias e 47 subcategorias: parametrização, conc
 
 ## Trechos consultados
 
-Abstract, introdução/RQs, método da seção 4, resultados 5, discussão 6, ameaças 7 e conclusão 8. Retomar Tabelas 3-5, pp. 17-18, e aplicações metodológicas, pp. 25-26.
+Abstract, introdução/RQs, método da seção 4, resultados 5, discussão 6, ameaças 7 e conclusão 8. Detalhes: Tabelas 3-5, pp. 17-18, e aplicações metodológicas, pp. 25-26.

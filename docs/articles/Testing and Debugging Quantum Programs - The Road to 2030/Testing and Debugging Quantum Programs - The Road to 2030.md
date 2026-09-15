@@ -6,7 +6,7 @@ consultado: 2026-09-12
 
 # Testing and Debugging Quantum Programs: The Road to 2030
 
-[Voltar à fundamentação](../../pesquisa_fundamentacao.md) - [Abrir mapa](../../../pesquisa_fundamentacao.excalidraw.md) - [Ler PDF local](Testing%20and%20Debugging%20Quantum%20Programs%20-%20The%20Road%20to%202030.pdf)
+[Voltar à fundamentação](../../pesquisa_fundamentacao.md) - [Abrir mapa](../../pesquisa_fundamentacao.excalidraw.md) - [Ler PDF local](Testing%20and%20Debugging%20Quantum%20Programs%20-%20The%20Road%20to%202030.pdf)
 
 ## Referência
 
@@ -17,7 +17,7 @@ ACM Transactions on Software Engineering and Methodology, 34(5), artigo 155, 1-4
 DOI: [10.1145/3715106](https://doi.org/10.1145/3715106)
 URL: [Registro da editora](https://dl.acm.org/doi/10.1145/3715106)
 
-**Versão e acesso:** PDF da editora, baixado pelo Opera. Publicação online confirmada em 27/05/2025.
+**Versão:** PDF da editora. Publicação online em 27/05/2025.
 
 ## Resumo
 
@@ -27,7 +27,7 @@ O desafio 4 destaca a interface entre dados clássicos e estados quânticos em Q
 
 ## Relação com o TCC
 
-É a principal ponte entre o tema do TCC e a agenda de Quantum Software Testing. Sustenta a motivação para avaliar a interface de encoding e oferece vocabulário para organizar estratégias e critérios de avaliação.
+O desafio 4 aborda o teste da interface entre dados clássicos e estados quânticos em QML, que coincide com o recorte de encoding deste TCC. A discussão sobre oráculos, observação de estados e representatividade dos mutantes fornece a base para definir as estratégias e os critérios da avaliação.
 
 **Uso no TCC:** Introdução, justificativa, fundamentação teórica e trabalhos relacionados.
 
@@ -44,4 +44,4 @@ O desafio 4 destaca a interface entre dados clássicos e estados quânticos em Q
 
 ## Trechos consultados
 
-Abstract, seção 1, conceitos da seção 2, desafios da seção 5 e conclusões da seção 7. Retomar especialmente a Tabela 3 e a discussão do desafio 4, pp. 30-33 do PDF.
+Abstract, seção 1, conceitos da seção 2, desafios da seção 5 e conclusões da seção 7. Tabela 3 e discussão do desafio 4: pp. 30-33 do PDF.

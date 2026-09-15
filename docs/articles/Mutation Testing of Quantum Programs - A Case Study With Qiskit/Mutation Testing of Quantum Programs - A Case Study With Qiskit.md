@@ -6,7 +6,7 @@ consultado: 2026-09-12
 
 # Mutation Testing of Quantum Programs: A Case Study With Qiskit
 
-[Voltar à fundamentação](../../pesquisa_fundamentacao.md) - [Abrir mapa](../../../pesquisa_fundamentacao.excalidraw.md) - [Ler PDF local](Mutation%20Testing%20of%20Quantum%20Programs%20-%20A%20Case%20Study%20With%20Qiskit.pdf)
+[Voltar à fundamentação](../../pesquisa_fundamentacao.md) - [Abrir mapa](../../pesquisa_fundamentacao.excalidraw.md) - [Ler PDF local](Mutation%20Testing%20of%20Quantum%20Programs%20-%20A%20Case%20Study%20With%20Qiskit.pdf)
 
 ## Referência
 
@@ -17,7 +17,7 @@ IEEE Transactions on Quantum Engineering, volume 3, artigo 2500517, 1-17, 2022.
 DOI: [10.1109/TQE.2022.3195061](https://doi.org/10.1109/TQE.2022.3195061)
 URL: [Registro da editora](https://ieeexplore.ieee.org/document/9844849)
 
-**Versão e acesso:** PDF da editora em acesso aberto, CC BY 4.0. Registro consultado via CAPES e download pela página pública da IEEE, no Opera. Publicação em 29/07/2022.
+**Versão:** PDF da editora em acesso aberto, CC BY 4.0. Publicação em 29/07/2022.
 
 ## Resumo
 
@@ -27,7 +27,7 @@ O estudo mostra mutantes sobreviventes apesar de alta cobertura e analisa se sua
 
 ## Relação com o TCC
 
-Sustenta mutation testing como instrumento para avaliar as suítes candidatas do TCC. Ajuda a separar execução de código, observação do comportamento e detecção. Pode orientar operadores iniciais, mas as falhas de encoding devem ser justificadas também por contratos e evidência de falhas reais.
+O estudo fornece operadores de mutação e formas de analisar sua detecção pelas suítes de teste. Essa abordagem permite avaliar se os testes observam mudanças de comportamento nos encoders. A escolha das falhas de encoding depende também dos contratos de entrada e da evidência de defeitos reais.
 
 **Uso no TCC:** Fundamentação teórica, metodologia, trabalhos relacionados e discussão.
 
@@ -42,4 +42,4 @@ Sustenta mutation testing como instrumento para avaliar as suítes candidatas do
 
 ## Trechos consultados
 
-Abstract, introdução, operadores, método/RQs e ameaças da seção III, resultados IV, melhorias V e conclusão VII. Retomar métricas na p. 6, detecção nas pp. 10-11 e melhorias nas pp. 12-14.
+Abstract, introdução, operadores, método/RQs e ameaças da seção III, resultados IV, melhorias V e conclusão VII. Detalhes: métricas na p. 6, detecção nas pp. 10-11 e melhorias nas pp. 12-14.
