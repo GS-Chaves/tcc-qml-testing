@@ -112,4 +112,4 @@ O acesso institucional foi aproveitado onde disponível. Não houve transposiç�
 
 ### Triagem e limite da seleção
 
-Classificação adotada: A para proximidade ao problema ou método de avaliação; B para fundamentação; C para contexto; D para descarte. Todos os seis selecionados têm função A ou B explicitada no fichamento. Nenhum foi escolhido apenas pelo número de citações.
+Os seis artigos foram selecionados pela relação com o problema do TCC e pela complementaridade: panorama da área, estratégias de teste, falhas reais em sistemas híbridos e verificação de data encoding. Cada fichamento explica como o trabalho contribui para a pesquisa. O número de citações não foi usado como critério isolado de seleção.

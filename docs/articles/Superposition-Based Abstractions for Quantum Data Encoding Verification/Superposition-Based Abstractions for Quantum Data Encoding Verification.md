@@ -27,15 +27,11 @@ Os experimentos variam o tamanho do circuito e introduzem falhas em portas Hadam
 
 ## Relação com o TCC
 
-Nossa interpretação: é a referência mais próxima do objeto do TCC, pois trata diretamente da correção de encoding. Mostra como explicitar a semântica esperada e relacionar propriedades a erros concretos. Também impede afirmar genericamente que não existem trabalhos sobre verificação de encoding.
+É a referência mais próxima do objeto do TCC, pois trata diretamente da correção de encoding. Mostra como explicitar a semântica esperada e relacionar propriedades a erros concretos. Também impede afirmar genericamente que não existem trabalhos sobre verificação de encoding.
 
 **Uso no TCC:** Justificativa, fundamentação teórica, trabalhos relacionados e metodologia.
 
-**Relevância:** Alta. Classe A pela proximidade com a correção de data encoding. O recorte técnico estreito deve acompanhar qualquer uso de seus resultados.
-
-## Limites
-
-O esquema estudado é específico, com portas e estrutura exploradas pela abstração. O resultado não se transfere automaticamente a Basis, Angle e Amplitude nem compara PBT, testes metamórficos e assertions. É verificação formal, cuja relação com os testes experimentais do TCC deve ser explicada.
+**Relevância:** Trata diretamente da correção de data encoding e mostra como relacionar especificações, propriedades e falhas em circuitos. Serve de referência para definir o comportamento esperado dos encoders estudados no TCC.
 
 ## Conceitos relacionados
 

@@ -27,15 +27,11 @@ O estudo mostra mutantes sobreviventes apesar de alta cobertura e analisa se sua
 
 ## Relação com o TCC
 
-Nossa interpretação: sustenta mutation testing como instrumento para avaliar as suítes candidatas do TCC. Ajuda a separar execução de código, observação do comportamento e detecção. Pode orientar operadores iniciais, mas as falhas de encoding devem ser justificadas também por contratos e evidência de falhas reais.
+Sustenta mutation testing como instrumento para avaliar as suítes candidatas do TCC. Ajuda a separar execução de código, observação do comportamento e detecção. Pode orientar operadores iniciais, mas as falhas de encoding devem ser justificadas também por contratos e evidência de falhas reais.
 
 **Uso no TCC:** Fundamentação teórica, metodologia, trabalhos relacionados e discussão.
 
-**Relevância:** Alta. Classe A para operacionalizar a avaliação. Exige definir explicitamente denominadores, equivalentes, inválidos e timeouts no nosso protocolo.
-
-## Limites
-
-O estudo usa uma versão histórica do Qiskit-Aqua e não compara estratégias para os três encoders do TCC. Sua agregação de mutation score é uma média por operador, com exclusão de mutantes incompetentes e uma variante restrita aos exercitados. Não é automaticamente igual à fórmula simplificada do mapa. Também não comprova que qualquer mutante represente um bug real.
+**Relevância:** Orienta a escolha de operadores de mutação e a análise de mutantes sobreviventes. Ajuda a avaliar se as suítes detectam falhas, além de apenas executar o código.
 
 ## Conceitos relacionados
 

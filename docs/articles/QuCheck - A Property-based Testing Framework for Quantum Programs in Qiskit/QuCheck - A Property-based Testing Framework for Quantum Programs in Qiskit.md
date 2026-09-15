@@ -27,15 +27,11 @@ Nas configurações mais completas, relatam mutation score médio de 0,90 e fals
 
 ## Relação com o TCC
 
-Nossa interpretação: fornece uma estratégia candidata e decisões úteis para o experimento, como definir propriedades semânticas, controlar shots e testar versões equivalentes. As propriedades de RY e de encoders mostradas no nosso mapa são propostas didáticas nossas, não resultados experimentais deste artigo.
+Fornece uma estratégia candidata e decisões úteis para o experimento, como definir propriedades semânticas, controlar shots e testar versões equivalentes. As propriedades de RY e de encoders mostradas no nosso mapa são propostas didáticas nossas, não resultados experimentais deste artigo.
 
 **Uso no TCC:** Fundamentação teórica, trabalhos relacionados e metodologia.
 
-**Relevância:** Alta. Classe A para a estratégia e o desenho da avaliação. A aplicação específica aos encoders do TCC ainda precisa ser construída e avaliada.
-
-## Limites
-
-O corpus não é uma comparação entre Basis, Angle e Amplitude em QML. Assertions que comparam marginais de qubits podem deixar passar diferenças entre estados emaranhados; existem outras assertions, com pressupostos próprios. Gerar entradas automaticamente não dispensa projetar um oráculo adequado. PBT também pode expressar relações metamórficas.
+**Relevância:** Oferece uma implementação de property-based testing em Qiskit e critérios para avaliar detecção de falhas, falsos positivos e custo. Esses elementos ajudam a planejar os testes dos encoders.
 
 ## Conceitos relacionados
 

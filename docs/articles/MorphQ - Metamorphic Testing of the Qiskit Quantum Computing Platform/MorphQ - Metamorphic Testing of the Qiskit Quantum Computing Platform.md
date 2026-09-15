@@ -27,15 +27,11 @@ A avaliação quantitativa executou 8.360 pares em 48 horas. Na investigação d
 
 ## Relação com o TCC
 
-Nossa interpretação: fundamenta metamorphic testing como forma de testar sem conhecer previamente cada saída exata. Ajuda a pensar em relações entre execuções e na validação das precondições. A relação entre x e c*x para Amplitude no mapa é uma proposta nossa, não uma relação de encoding avaliada por MorphQ.
+Fundamenta metamorphic testing como forma de testar sem conhecer previamente cada saída exata. Ajuda a pensar em relações entre execuções e na validação das precondições. A relação entre x e c*x para Amplitude no mapa é uma proposta nossa, não uma relação de encoding avaliada por MorphQ.
 
 **Uso no TCC:** Fundamentação teórica, trabalhos relacionados, metodologia e discussão.
 
-**Relevância:** Alta. Classe B para fundamentar a estratégia e A como referência metodológica. Sua transferência para data encoding requer relações próprias.
-
-## Limites
-
-O alvo é a plataforma Qiskit, não os encoders de uma aplicação QML. Os dez pares com diferenças de distribuição inspecionados pelos autores eram efeitos da aleatoriedade. O trabalho não demonstra detecção geral de erros semânticos silenciosos em encoding; alerta estatístico precisa de investigação.
+**Relevância:** Apresenta uma aplicação concreta de testes metamórficos em Qiskit, útil para pensar em relações entre execuções quando não há uma saída exata conhecida para cada entrada.
 
 ## Conceitos relacionados
 

@@ -27,15 +27,11 @@ A taxonomia final tem sete categorias e 47 subcategorias: parametrização, conc
 
 ## Relação com o TCC
 
-Nossa interpretação: é a principal referência para aproximar nosso modelo de falhas de problemas observados em sistemas híbridos. Parametrização, processamento de dados e integração de APIs oferecem pontos de partida para inspecionar casos concretos antes de propor mutantes de encoding.
+É a principal referência para aproximar nosso modelo de falhas de problemas observados em sistemas híbridos. Parametrização, processamento de dados e integração de APIs oferecem pontos de partida para inspecionar casos concretos antes de propor mutantes de encoding.
 
 **Uso no TCC:** Justificativa, fundamentação teórica, trabalhos relacionados e metodologia.
 
-**Relevância:** Alta. Classe A para interfaces e modelo de falhas. Ajuda a evitar uma avaliação baseada apenas em alterações arbitrárias de portas.
-
-## Limites
-
-As 133 falhas mineradas e os 52 relatos têm origens diferentes e não são todos falhas de encoding. A taxonomia não valida automaticamente nossos exemplos de troca de features, escala ou normalização. O recorte depende das fontes públicas, dos critérios de seleção e dos especialistas; não é uma amostra de prevalência de todos os sistemas híbridos.
+**Relevância:** Traz evidência de falhas reais em sistemas híbridos para orientar o modelo de falhas do TCC. Ajuda a justificar a seleção de mutantes com base em problemas observados na prática.
 
 ## Conceitos relacionados
 

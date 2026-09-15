@@ -27,15 +27,11 @@ O desafio 4 destaca a interface entre dados clássicos e estados quânticos em Q
 
 ## Relação com o TCC
 
-Nossa interpretação: é a principal ponte entre o tema do TCC e a agenda de Quantum Software Testing. Sustenta a motivação para avaliar a interface de encoding e oferece vocabulário para organizar estratégias e critérios de avaliação.
+É a principal ponte entre o tema do TCC e a agenda de Quantum Software Testing. Sustenta a motivação para avaliar a interface de encoding e oferece vocabulário para organizar estratégias e critérios de avaliação.
 
 **Uso no TCC:** Introdução, justificativa, fundamentação teórica e trabalhos relacionados.
 
-**Relevância:** Alta. Classe A para a motivação do recorte e B para os fundamentos. O desafio 4 conecta diretamente teste, QML e interfaces de encoding.
-
-## Limites
-
-A afirmação dos autores sobre escassez de testes dessas interfaces expressa o levantamento de 2025. Ela não comprova ausência de trabalhos posteriores nem a novidade do nosso recorte. O artigo de verificação de encoding desta coleção já exige qualificar essa afirmação.
+**Relevância:** O desafio 4 conecta diretamente teste, QML e interfaces de encoding. O panorama de técnicas e desafios ajuda a situar a pergunta de pesquisa e a justificar o recorte do TCC.
 
 ## Conceitos relacionados
 
