@@ -1,14 +1,17 @@
 {
   "checked_on": "2026-09-21",
-  "scope": "As 14 referências bibliográficas do referencial teórico redigido nesta tarefa.",
+  "scope": "As 17 referências bibliográficas do referencial teórico: 14 da primeira conferência e 3 incorporadas na etapa complementar de Qiskit, estado e fidelidade.",
   "summary": {
-    "references": 14,
-    "complete_texts": 14,
+    "references": 17,
+    "complete_texts": 17,
     "already_in_repository": 6,
-    "new_complete_texts": 8,
+    "new_complete_texts": 11,
     "partial_references": 0,
-    "downloaded_complete_texts": 7,
-    "user_provided_complete_texts": 1
+    "downloaded_complete_texts": 10,
+    "user_provided_complete_texts": 1,
+    "primary_pdf_documents": 15,
+    "primary_html_documents": 2,
+    "counting_note": "Contagem cumulativa de fontes: seis preexistentes, dez obtidas por download e uma fornecida pelo usuário. Os 17 documentos principais são 15 PDFs e 2 páginas HTML; os cinco documentos complementares do livro de Ammann e Offutt não entram nesses totais."
   },
   "references": [
     {
@@ -402,6 +405,144 @@
         }
       ],
       "note_path": "docs/articles/Hints on Test Data Selection - Help for the Practicing Programmer/Hints on Test Data Selection - Help for the Practicing Programmer.md"
+    },
+    {
+      "key": "javadiabhari2024",
+      "short": "Javadi-Abhari et al.",
+      "year": "2024",
+      "reference": "JAVADI-ABHARI, Ali et al. Quantum computing with Qiskit. arXiv:2405.08810v1, 2024. DOI: 10.48550/arXiv.2405.08810.",
+      "url": "https://arxiv.org/abs/2405.08810v1",
+      "title": "Quantum computing with Qiskit",
+      "checked_on": "2026-09-21",
+      "status": "complete_preprint",
+      "files": [
+        {
+          "path": "docs/articles/Quantum computing with Qiskit/Quantum computing with Qiskit.pdf",
+          "size_bytes": 12961673,
+          "sha256": "06ac76fa4d5fddad8e7e634c4ea8ca53fb458a169740cbe68f539983d5e4fbbb",
+          "pages": 16,
+          "format": "pdf",
+          "source_url": "https://arxiv.org/abs/2405.08810v1",
+          "version": "Preprint arXiv:2405.08810v1, de 14 de maio de 2024",
+          "downloaded_on": "2026-09-21",
+          "added_on": "2026-09-21",
+          "already_in_repository": false,
+          "role": "primary_document",
+          "validation": "PDF sem criptografia, lido integralmente com PdfReader(strict=True): 16 páginas. Título, autores, identificação arXiv:2405.08810v1 e data 14 May 2024 conferidos na primeira página, também inspecionada visualmente. O apêndice A está presente na página final."
+        }
+      ],
+      "note_path": "docs/articles/Quantum computing with Qiskit/Quantum computing with Qiskit.md",
+      "added_in_stage": "complemento_qiskit_estado_fidelidade"
+    },
+    {
+      "key": "ibmquantuminfo2026",
+      "short": "IBM",
+      "year": "s.d.a",
+      "reference": "IBM. Quantum Information. IBM Quantum Documentation, [s.d.]a. Seção state_fidelity. Acesso em: 21 set. 2026.",
+      "url": "https://quantum.cloud.ibm.com/docs/en/api/qiskit/quantum_info#state_fidelity",
+      "title": "Quantum Information",
+      "checked_on": "2026-09-21",
+      "status": "complete_documentation",
+      "files": [
+        {
+          "path": "docs/articles/Quantum Information/Quantum Information.html",
+          "size_bytes": 1180632,
+          "sha256": "a49d4df61b6980f239caaedcf3cb5b33380212061b3885df414cfdf186ef9baa",
+          "pages": null,
+          "format": "html",
+          "source_url": "https://quantum.cloud.ibm.com/docs/en/api/qiskit/quantum_info#state_fidelity",
+          "version": "HTML integral da página oficial IBM Quantum Documentation, edição latest consultada em 21/09/2026",
+          "downloaded_on": "2026-09-21",
+          "added_on": "2026-09-21",
+          "already_in_repository": false,
+          "role": "primary_document",
+          "validation": "Identificação IBM Quantum Documentation e título quantum_info (latest version) conferidos. O HTML inclui a seção state_fidelity, a assinatura da função, o texto e as fórmulas em MathML/LaTeX; termina com o fechamento do documento. SHA-256 coincide com o registro de obtenção. Não possui paginação editorial.",
+          "accessed_on": "2026-09-21",
+          "section": "state_fidelity",
+          "publication_date": null,
+          "date_note": "Sem data de publicação identificada; 2026 é o ano de acesso, não de publicação."
+        }
+      ],
+      "note_path": "docs/articles/Quantum Information/Quantum Information.md",
+      "added_in_stage": "complemento_qiskit_estado_fidelidade"
+    },
+    {
+      "key": "ibmstatevector2026",
+      "short": "IBM",
+      "year": "s.d.b",
+      "reference": "IBM. Statevector. IBM Quantum Documentation, [s.d.]b. Seção equiv. Acesso em: 21 set. 2026.",
+      "url": "https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.quantum_info.Statevector#equiv",
+      "title": "Statevector",
+      "checked_on": "2026-09-21",
+      "status": "complete_documentation",
+      "files": [
+        {
+          "path": "docs/articles/Statevector/Statevector.html",
+          "size_bytes": 740182,
+          "sha256": "18c85fd3ad3d39019bc09849d34e0402f55ceed7fc1ffbe316ec9dadc6828e59",
+          "pages": null,
+          "format": "html",
+          "source_url": "https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.quantum_info.Statevector#equiv",
+          "version": "HTML integral da página oficial IBM Quantum Documentation, edição latest consultada em 21/09/2026",
+          "downloaded_on": "2026-09-21",
+          "added_on": "2026-09-21",
+          "already_in_repository": false,
+          "role": "primary_document",
+          "validation": "Identificação IBM Quantum Documentation e título Statevector (latest version) conferidos. O HTML inclui a seção equiv, o tratamento de fase global e os parâmetros de tolerância rtol e atol, além de data e from_instruction; termina com o fechamento do documento. SHA-256 coincide com o registro de obtenção. Não possui paginação editorial.",
+          "accessed_on": "2026-09-21",
+          "section": "equiv",
+          "publication_date": null,
+          "date_note": "Sem data de publicação identificada; 2026 é o ano de acesso, não de publicação."
+        }
+      ],
+      "note_path": "docs/articles/Statevector/Statevector.md",
+      "added_in_stage": "complemento_qiskit_estado_fidelidade"
+    }
+  ],
+  "history": [
+    {
+      "stage": "conferencia_inicial",
+      "checked_on": "2026-09-21",
+      "scope": "As 14 referências bibliográficas do referencial teórico redigido nesta tarefa.",
+      "summary": {
+        "references": 14,
+        "complete_texts": 14,
+        "already_in_repository": 6,
+        "new_complete_texts": 8,
+        "partial_references": 0,
+        "downloaded_complete_texts": 7,
+        "user_provided_complete_texts": 1
+      },
+      "reference_keys": [
+        "feynman1982",
+        "ramalho2025",
+        "schuld2015",
+        "preskill2018",
+        "bensoussan2026",
+        "weigold2021",
+        "govindankutty2025",
+        "ammann2017",
+        "fortunato2022",
+        "pontolillo2026",
+        "paltenghi2023",
+        "claessen2000",
+        "chen1998",
+        "demillo1978"
+      ]
+    },
+    {
+      "stage": "complemento_qiskit_estado_fidelidade",
+      "checked_on": "2026-09-21",
+      "reference_keys_added": [
+        "javadiabhari2024",
+        "ibmquantuminfo2026",
+        "ibmstatevector2026"
+      ],
+      "added_references": 3,
+      "added_primary_pdf_documents": 1,
+      "added_primary_html_documents": 2,
+      "total_references_after": 17,
+      "note": "Somente as três novas referências citadas foram incorporadas. As 14 fontes anteriores e seus registros bibliográficos foram preservados. A documentação Qiskit Aer opcional não foi incorporada. Os documentos IBM são citados como s.d.a e s.d.b; 2026 é o ano de acesso."
     }
   ]
 }

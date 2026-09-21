@@ -1,6 +1,6 @@
-# Artigos, livro e fichamentos
+# Artigos, livro, documentação e fichamentos
 
-Acervo conferido em **21/09/2026** contra as **14 referências** do referencial teórico: **14 textos integrais** disponíveis. Seis já existiam, sete foram baixados e o livro de Ammann e Offutt (2017) foi fornecido pelo usuário e validado.
+Acervo conferido em **21/09/2026** contra as **17 referências** do referencial teórico: **17 documentos principais integrais**, sendo **15 PDFs e 2 páginas de documentação em HTML**. A contagem não inclui os cinco documentos complementares do livro de Ammann e Offutt.
 
 Cada pasta reúne a fonte e sua ficha. Os títulos são completos; nos nomes de arquivos, dois-pontos foram substituídos por hífen para compatibilidade entre sistemas. As fichas originais foram preservadas; as novas registram referência, versão, procedência e relação com o referencial.
 
@@ -22,15 +22,22 @@ Cada pasta reúne a fonte e sua ficha. Os títulos são completos; nos nomes de 
 | Claessen e Hughes (2000) — QuickCheck: A Lightweight Tool for Random Testing of Haskell Programs | Integral — baixado em 21/09/2026 | [Ler](QuickCheck%20-%20A%20Lightweight%20Tool%20for%20Random%20Testing%20of%20Haskell%20Programs/QuickCheck%20-%20A%20Lightweight%20Tool%20for%20Random%20Testing%20of%20Haskell%20Programs.md) | [PDF (12 p.)](QuickCheck%20-%20A%20Lightweight%20Tool%20for%20Random%20Testing%20of%20Haskell%20Programs/QuickCheck%20-%20A%20Lightweight%20Tool%20for%20Random%20Testing%20of%20Haskell%20Programs.pdf) |
 | Chen, Cheung e Yiu (1998) — Metamorphic Testing: A New Approach for Generating Next Test Cases | Integral — baixado em 21/09/2026 | [Ler](Metamorphic%20Testing%20-%20A%20New%20Approach%20for%20Generating%20Next%20Test%20Cases/Metamorphic%20Testing%20-%20A%20New%20Approach%20for%20Generating%20Next%20Test%20Cases.md) | [PDF (11 p.)](Metamorphic%20Testing%20-%20A%20New%20Approach%20for%20Generating%20Next%20Test%20Cases/Metamorphic%20Testing%20-%20A%20New%20Approach%20for%20Generating%20Next%20Test%20Cases.pdf) |
 | DeMillo, Lipton e Sayward (1978) — Hints on Test Data Selection: Help for the Practicing Programmer | Integral — baixado em 21/09/2026 | [Ler](Hints%20on%20Test%20Data%20Selection%20-%20Help%20for%20the%20Practicing%20Programmer/Hints%20on%20Test%20Data%20Selection%20-%20Help%20for%20the%20Practicing%20Programmer.md) | [PDF (8 p.)](Hints%20on%20Test%20Data%20Selection%20-%20Help%20for%20the%20Practicing%20Programmer/Hints%20on%20Test%20Data%20Selection%20-%20Help%20for%20the%20Practicing%20Programmer.pdf) |
+| Javadi-Abhari et al. (2024) — Quantum computing with Qiskit | Integral — preprint arXiv v1 (2024) | [Ler](Quantum%20computing%20with%20Qiskit/Quantum%20computing%20with%20Qiskit.md) | [PDF (16 p.)](Quantum%20computing%20with%20Qiskit/Quantum%20computing%20with%20Qiskit.pdf) |
+| IBM (s.d.a) — Quantum Information | Integral — documentação oficial, acesso em 21/09/2026 | [Ler](Quantum%20Information/Quantum%20Information.md) | [HTML integral](Quantum%20Information/Quantum%20Information.html) |
+| IBM (s.d.b) — Statevector | Integral — documentação oficial, acesso em 21/09/2026 | [Ler](Statevector/Statevector.md) | [HTML integral](Statevector/Statevector.html) |
+
+## Histórico da conferência
+
+Na primeira etapa, as **14 referências originais** ficaram completas: seis já estavam no repositório, sete foram baixadas e o livro de Ammann e Offutt (2017) foi fornecido pelo usuário e validado. Na etapa complementar, foram acrescentadas **três novas fontes citadas**: o preprint de Qiskit e duas páginas da documentação oficial IBM. Os documentos e fichas das 14 referências anteriores foram preservados. As duas etapas constam do inventário.
 
 ## Versões e conferência
 
-O texto de Schuld, Sinayskiy e Petruccione é o preprint integral arXiv:1409.3097v1, de 2014, associado ao artigo publicado em 2015. MorphQ é a cópia disponibilizada pelos autores. Os demais artigos estão em versões publicadas, obtidas das editoras ou de páginas universitárias, conforme a ficha de cada fonte.
+O texto de Schuld, Sinayskiy e Petruccione é o preprint integral arXiv:1409.3097v1, de 2014, associado ao artigo publicado em 2015. MorphQ é a cópia disponibilizada pelos autores. Quantum computing with Qiskit é o preprint arXiv:2405.08810v1, de 14/05/2024, com 16 páginas. Os demais artigos estão em versões publicadas, obtidas das editoras ou de páginas universitárias, conforme a ficha de cada fonte.
 
-Os PDFs foram abertos e conferidos quanto à identificação e à quantidade de páginas. O inventário registra o caminho, a versão, a origem e o SHA-256 de cada arquivo. Os seis PDFs previamente existentes foram preservados.
+Os PDFs foram abertos e conferidos quanto à identificação e à quantidade de páginas. O inventário registra o caminho, a versão, a origem e o SHA-256 de cada arquivo. As duas páginas IBM foram arquivadas integralmente em HTML, com as seções citadas presentes; usam **s.d.a** e **s.d.b**, pois a data de acesso em 2026 não foi tomada como ano de publicação. Os documentos e as fichas das 14 referências anteriores foram preservados.
 
 ## Livro de Ammann e Offutt
 
 **Ammann e Offutt, Introduction to Software Testing, 2ª edição (2017):** íntegra fornecida pelo usuário e incorporada ao acervo. O PDF tem 473 páginas e resulta de conversão por calibre; os números de suas páginas e algumas remissões internas diferem da edição impressa. Os trechos oficiais foram preservados como material complementar. Consulte a ficha para os detalhes da validação.
 
-Para acrescentar um artigo, crie uma pasta com o título completo, inclua o PDF e seu fichamento e atualize este índice. Registre esse par em um commit próprio.
+Para acrescentar uma fonte, crie uma pasta com o título completo, inclua o documento e sua ficha de procedência e atualize este índice e o inventário.
