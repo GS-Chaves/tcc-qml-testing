@@ -1,0 +1,407 @@
+{
+  "checked_on": "2026-09-21",
+  "scope": "As 14 referências bibliográficas do referencial teórico redigido nesta tarefa.",
+  "summary": {
+    "references": 14,
+    "complete_texts": 14,
+    "already_in_repository": 6,
+    "new_complete_texts": 8,
+    "partial_references": 0,
+    "downloaded_complete_texts": 7,
+    "user_provided_complete_texts": 1
+  },
+  "references": [
+    {
+      "key": "feynman1982",
+      "short": "Feynman",
+      "year": "1982",
+      "reference": "FEYNMAN, Richard P. Simulating physics with computers. International Journal of Theoretical Physics, v. 21, n. 6–7, p. 467–488, 1982. DOI: 10.1007/BF02650179.",
+      "url": "https://doi.org/10.1007/BF02650179",
+      "title": "Simulating physics with computers",
+      "checked_on": "2026-09-21",
+      "status": "complete",
+      "files": [
+        {
+          "path": "docs/articles/Simulating physics with computers/Simulating physics with computers.pdf",
+          "size_bytes": 3155680,
+          "sha256": "a4aca60deb192fb0db36c203e868d574290c2c62a272a430be6d73578682e672",
+          "pages": 22,
+          "source_url": "https://s2.smu.edu/~mitch/class/5395/papers/feynman-quantum-1981.pdf",
+          "download_url": "https://s2.smu.edu/~mitch/class/5395/papers/feynman-quantum-1981.pdf",
+          "version": "Artigo publicado, International Journal of Theoretical Physics 21(6/7), 467–488, 1982",
+          "downloaded_on": "2026-09-21",
+          "already_in_repository": false
+        }
+      ],
+      "note_path": "docs/articles/Simulating physics with computers/Simulating physics with computers.md"
+    },
+    {
+      "key": "ramalho2025",
+      "short": "Ramalho, Souza e Chaim",
+      "year": "2025",
+      "reference": "RAMALHO, Neilson Carlos Leite; SOUZA, Higor Amario de; CHAIM, Marcos Lordello. Testing and Debugging Quantum Programs: The Road to 2030. ACM Transactions on Software Engineering and Methodology, v. 34, n. 5, art. 155, p. 1–46, 2025. DOI: 10.1145/3715106.",
+      "url": "https://doi.org/10.1145/3715106",
+      "title": "Testing and Debugging Quantum Programs: The Road to 2030",
+      "checked_on": "2026-09-21",
+      "status": "complete",
+      "files": [
+        {
+          "path": "docs/articles/Testing and Debugging Quantum Programs - The Road to 2030/Testing and Debugging Quantum Programs - The Road to 2030.pdf",
+          "size_bytes": 7871327,
+          "sha256": "65ab28c68b5cb607455fa15341c667992095c6beac3bc17868178eae2314ba8c",
+          "pages": 46,
+          "source_url": "https://dl.acm.org/doi/10.1145/3715106",
+          "version": "PDF da editora",
+          "already_in_repository": true
+        }
+      ],
+      "note_path": "docs/articles/Testing and Debugging Quantum Programs - The Road to 2030/Testing and Debugging Quantum Programs - The Road to 2030.md"
+    },
+    {
+      "key": "schuld2015",
+      "short": "Schuld, Sinayskiy e Petruccione",
+      "year": "2015",
+      "reference": "SCHULD, Maria; SINAYSKIY, Ilya; PETRUCCIONE, Francesco. An introduction to quantum machine learning. Contemporary Physics, v. 56, n. 2, p. 172–185, 2015. DOI: 10.1080/00107514.2014.964942.",
+      "url": "https://doi.org/10.1080/00107514.2014.964942",
+      "title": "An introduction to quantum machine learning",
+      "checked_on": "2026-09-21",
+      "status": "complete_preprint",
+      "files": [
+        {
+          "path": "docs/articles/An introduction to quantum machine learning/An introduction to quantum machine learning.pdf",
+          "size_bytes": 986890,
+          "sha256": "28170bd6d05ea77cb193481616aaa74c7970fc030011dffd7d37ee981392743a",
+          "pages": 19,
+          "source_url": "https://arxiv.org/pdf/1409.3097",
+          "download_url": "https://arxiv.org/pdf/1409.3097",
+          "version": "Preprint arXiv:1409.3097v1 (2014), artigo publicado em 2015",
+          "downloaded_on": "2026-09-21",
+          "already_in_repository": false
+        }
+      ],
+      "note_path": "docs/articles/An introduction to quantum machine learning/An introduction to quantum machine learning.md"
+    },
+    {
+      "key": "preskill2018",
+      "short": "Preskill",
+      "year": "2018",
+      "reference": "PRESKILL, John. Quantum Computing in the NISQ era and beyond. Quantum, v. 2, art. 79, 2018. DOI: 10.22331/q-2018-08-06-79.",
+      "url": "https://doi.org/10.22331/q-2018-08-06-79",
+      "title": "Quantum Computing in the NISQ era and beyond",
+      "checked_on": "2026-09-21",
+      "status": "complete",
+      "files": [
+        {
+          "path": "docs/articles/Quantum Computing in the NISQ era and beyond/Quantum Computing in the NISQ era and beyond.pdf",
+          "size_bytes": 474551,
+          "sha256": "06fd0388985b6b9903ba585b07fb145b9ffe43a53f4e723f85e43fab93843d3b",
+          "pages": 20,
+          "source_url": "https://quantum-journal.org/papers/q-2018-08-06-79/pdf/",
+          "download_url": "https://quantum-journal.org/papers/q-2018-08-06-79/pdf/",
+          "version": "PDF da editora Quantum, versão publicada",
+          "downloaded_on": "2026-09-21",
+          "already_in_repository": false
+        }
+      ],
+      "note_path": "docs/articles/Quantum Computing in the NISQ era and beyond/Quantum Computing in the NISQ era and beyond.md"
+    },
+    {
+      "key": "bensoussan2026",
+      "short": "Bensoussan, Jahangirova e Mousavi",
+      "year": "2026",
+      "reference": "BENSOUSSAN, Avner; JAHANGIROVA, Gunel; MOUSAVI, Mohammad Reza. A Taxonomy of Real Faults for Hybrid Quantum-Classical Software Architectures. ACM Transactions on Software Engineering and Methodology, v. 35, n. 9, art. 291, p. 1–30, 2026. DOI: 10.1145/3788677.",
+      "url": "https://doi.org/10.1145/3788677",
+      "title": "A Taxonomy of Real Faults for Hybrid Quantum-Classical Software Architectures",
+      "checked_on": "2026-09-21",
+      "status": "complete",
+      "files": [
+        {
+          "path": "docs/articles/A Taxonomy of Real Faults for Hybrid Quantum-Classical Software Architectures/A Taxonomy of Real Faults for Hybrid Quantum-Classical Software Architectures.pdf",
+          "size_bytes": 62722598,
+          "sha256": "d75f6855ce424b1f940417bb6e6004a6e9b18ec3a147d4782e1e8ee5077a06e8",
+          "pages": 30,
+          "source_url": "https://dl.acm.org/doi/10.1145/3788677",
+          "version": "PDF da editora",
+          "already_in_repository": true
+        }
+      ],
+      "note_path": "docs/articles/A Taxonomy of Real Faults for Hybrid Quantum-Classical Software Architectures/A Taxonomy of Real Faults for Hybrid Quantum-Classical Software Architectures.md"
+    },
+    {
+      "key": "weigold2021",
+      "short": "Weigold et al.",
+      "year": "2021",
+      "reference": "WEIGOLD, Manuela; BARZEN, Johanna; LEYMANN, Frank; SALM, Marie. Encoding patterns for quantum algorithms. IET Quantum Communication, v. 2, n. 4, p. 141–152, 2021. DOI: 10.1049/qtc2.12032.",
+      "url": "https://doi.org/10.1049/qtc2.12032",
+      "title": "Encoding patterns for quantum algorithms",
+      "checked_on": "2026-09-21",
+      "status": "complete",
+      "files": [
+        {
+          "path": "docs/articles/Encoding patterns for quantum algorithms/Encoding patterns for quantum algorithms.pdf",
+          "size_bytes": 1344688,
+          "sha256": "b2540b2e2993c00cab09e2da406f5e0bc6e9b0c3b7b194560aa4376c103ff828",
+          "pages": 12,
+          "source_url": "https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/qtc2.12032",
+          "download_url": "https://ietresearch.onlinelibrary.wiley.com/doi/pdfdirect/10.1049/qtc2.12032",
+          "version": "Versão publicada pela Wiley / IET, CC BY 4.0",
+          "downloaded_on": "2026-09-21",
+          "already_in_repository": false
+        }
+      ],
+      "note_path": "docs/articles/Encoding patterns for quantum algorithms/Encoding patterns for quantum algorithms.md"
+    },
+    {
+      "key": "govindankutty2025",
+      "short": "Govindankutty e Srinivasan",
+      "year": "2025",
+      "reference": "GOVINDANKUTTY, Arun; SRINIVASAN, Sudarshan K. Superposition-Based Abstractions for Quantum Data Encoding Verification. IET Quantum Communication, v. 6, n. 1, art. e70002, p. 1–11, 2025. DOI: 10.1049/qtc2.70002.",
+      "url": "https://doi.org/10.1049/qtc2.70002",
+      "title": "Superposition-Based Abstractions for Quantum Data Encoding Verification",
+      "checked_on": "2026-09-21",
+      "status": "complete",
+      "files": [
+        {
+          "path": "docs/articles/Superposition-Based Abstractions for Quantum Data Encoding Verification/Superposition-Based Abstractions for Quantum Data Encoding Verification.pdf",
+          "size_bytes": 1089025,
+          "sha256": "d1de5f0674de82dcf9fbcd2ad3838281944ade929547aa69b5e239d6eae82ca2",
+          "pages": 11,
+          "source_url": "https://ietresearch.onlinelibrary.wiley.com/doi/10.1049/qtc2.70002",
+          "version": "PDF da editora",
+          "already_in_repository": true
+        }
+      ],
+      "note_path": "docs/articles/Superposition-Based Abstractions for Quantum Data Encoding Verification/Superposition-Based Abstractions for Quantum Data Encoding Verification.md"
+    },
+    {
+      "key": "ammann2017",
+      "short": "Ammann e Offutt",
+      "year": "2017",
+      "reference": "AMMANN, Paul; OFFUTT, Jeff. Introduction to Software Testing. 2. ed. Cambridge: Cambridge University Press, 2017. DOI: 10.1017/9781316771273.",
+      "url": "https://doi.org/10.1017/9781316771273",
+      "title": "Introduction to Software Testing",
+      "checked_on": "2026-09-21",
+      "status": "complete_converted",
+      "files": [
+        {
+          "path": "docs/articles/Introduction to Software Testing - 2nd edition/Introduction to Software Testing - 2nd edition.pdf",
+          "size_bytes": 8024578,
+          "sha256": "6b54f8878c31c097b3258c28b3205e44687ae51c21613aa1b35ead05412e5e3e",
+          "pages": 473,
+          "version": "Segunda edição (2017), PDF convertido por calibre 3.8.0; paginação própria do arquivo",
+          "source_type": "user_provided_file",
+          "source_description": "Arquivo fornecido pelo usuário na pasta Mesa, conferido em 21/09/2026.",
+          "original_filename": "Introduction to Software Testing by Paul Ammann, Jeff Offutt (z-lib.org).pdf",
+          "provided_on": "2026-09-21",
+          "added_on": "2026-09-21",
+          "already_in_repository": false,
+          "role": "complete_book",
+          "validation": "Título, autores, Edition 2, copyright 2017, DOI e ISBN conferem. Os 14 capítulos, bibliografia e índice final estão presentes; 473 páginas lidas sem erro. Inspeção visual por amostragem. Não é a diagramação original da editora."
+        },
+        {
+          "path": "docs/articles/Introduction to Software Testing - 2nd edition/Ammann_Offutt_2017_PRE_TEXTUAIS_oficial_parcial.pdf",
+          "size_bytes": 165479,
+          "sha256": "dd3bdb8dea4f9e9ec3e74e281ae71e37c26d5976540c28d6cd0f7f5a0c60c8ac",
+          "pages": 19,
+          "source_url": "https://beckassets.blob.core.windows.net/product/preamble/17100274/9781107172012_intro_001.pdf",
+          "version": "Pré-textuais da edição publicada (amostra oficial Cambridge hospedada pela livraria Beck)",
+          "downloaded_on": "2026-09-21",
+          "already_in_repository": false,
+          "role": "supplementary_excerpt"
+        },
+        {
+          "path": "docs/articles/Introduction to Software Testing - 2nd edition/Ammann_Offutt_2017_PREFACIO_rascunho_parcial.pdf",
+          "size_bytes": 187653,
+          "sha256": "527ed458691feed8ba1417fb7666dfc441327de2887996130ddd2ca0e41b8755",
+          "pages": 7,
+          "source_url": "https://www.albany.edu/faculty/offutt/softwaretest/preface-public.pdf",
+          "version": "Prefácio público dos autores, rascunho da 2ª edição",
+          "downloaded_on": "2026-09-21",
+          "already_in_repository": false,
+          "role": "supplementary_excerpt"
+        },
+        {
+          "path": "docs/articles/Introduction to Software Testing - 2nd edition/Ammann_Offutt_2017_capitulo_5_resumo_oficial.html",
+          "size_bytes": 527324,
+          "sha256": "eb779342e3390755ced440f29d4e38fc761c4bcd1908747473429ea00f2e77b1",
+          "source_url": "https://www.cambridge.org/highereducation/books/introduction-to-software-testing/95E57CCADEA697EC8594F03729F47311/criteria-based-test-design/4E3B03124269516E19803324F348F222",
+          "version": "Snapshot HTML original da página pública Cambridge, capítulo 5",
+          "downloaded_on": "2026-09-21",
+          "already_in_repository": false,
+          "role": "supplementary_excerpt"
+        },
+        {
+          "path": "docs/articles/Introduction to Software Testing - 2nd edition/Ammann_Offutt_2017_capitulo_14_resumo_oficial.html",
+          "size_bytes": 527335,
+          "sha256": "702faa0135566db0eac27e2f8f2c2a15aa61f69c58c15633459fc4b91b4451a3",
+          "source_url": "https://www.cambridge.org/highereducation/books/introduction-to-software-testing/95E57CCADEA697EC8594F03729F47311/writing-effective-test-oracles/F7C3698FF309F7AC6AF404275247C80F",
+          "version": "Snapshot HTML original da página pública Cambridge, capítulo 14",
+          "downloaded_on": "2026-09-21",
+          "already_in_repository": false,
+          "role": "supplementary_excerpt"
+        },
+        {
+          "path": "docs/articles/Introduction to Software Testing - 2nd edition/Ammann_Offutt_2017_EXCERTO_oficial_parcial.pdf",
+          "size_bytes": 153750,
+          "sha256": "1e5ca7c04062d6e95143b0804e38fe7f9f6abbe79d7915411f725ff0c01d683c",
+          "pages": 10,
+          "source_url": "https://people.eecs.ku.edu/~saiedian/Teaching/814/Readings/Ammann-why-software-testing.pdf",
+          "version": "Excerto oficial Cambridge da 2ª edição, cópia institucional University of Kansas",
+          "downloaded_on": "2026-09-21",
+          "already_in_repository": false,
+          "role": "supplementary_excerpt"
+        }
+      ],
+      "note_path": "docs/articles/Introduction to Software Testing - 2nd edition/Introduction to Software Testing - 2nd edition.md",
+      "missing": [],
+      "institutional_access_check": {
+        "date": "2026-09-21",
+        "personal_capes_login": true,
+        "institutional_login_completed": false,
+        "institution": "UCSAL",
+        "result": "CAFe da UCSAL retornou ERR_ADDRESS_UNREACHABLE antes da tela de login; nova tentativa teve o mesmo resultado. O link alternativo ez277 publicado pela biblioteca redirecionou ao portal público com acesso gratuito.",
+        "host": "cafe.ucsal.br",
+        "book_subscription_confirmed": false
+      },
+      "resolved_by": "Cópia integral da segunda edição fornecida pelo usuário em 21/09/2026."
+    },
+    {
+      "key": "fortunato2022",
+      "short": "Fortunato, Campos e Abreu",
+      "year": "2022",
+      "reference": "FORTUNATO, Daniel; CAMPOS, José; ABREU, Rui. Mutation Testing of Quantum Programs: A Case Study With Qiskit. IEEE Transactions on Quantum Engineering, v. 3, art. 2500517, p. 1–17, 2022. DOI: 10.1109/TQE.2022.3195061.",
+      "url": "https://doi.org/10.1109/TQE.2022.3195061",
+      "title": "Mutation Testing of Quantum Programs: A Case Study With Qiskit",
+      "checked_on": "2026-09-21",
+      "status": "complete",
+      "files": [
+        {
+          "path": "docs/articles/Mutation Testing of Quantum Programs - A Case Study With Qiskit/Mutation Testing of Quantum Programs - A Case Study With Qiskit.pdf",
+          "size_bytes": 2527163,
+          "sha256": "8f5f9bba7f1d88c9f8e3044e1592743dc0caabfb4bd6a6f84d639d9c034c0517",
+          "pages": 17,
+          "source_url": "https://ieeexplore.ieee.org/document/9844849",
+          "version": "PDF da editora",
+          "already_in_repository": true
+        }
+      ],
+      "note_path": "docs/articles/Mutation Testing of Quantum Programs - A Case Study With Qiskit/Mutation Testing of Quantum Programs - A Case Study With Qiskit.md"
+    },
+    {
+      "key": "pontolillo2026",
+      "short": "Pontolillo, Mousavi e Grzesiuk",
+      "year": "2026",
+      "reference": "PONTOLILLO, Gabriel; MOUSAVI, Mohammad Reza; GRZESIUK, Marek. QuCheck: A Property-based Testing Framework for Quantum Programs in Qiskit. ACM Transactions on Quantum Computing, v. 7, n. 4, art. 24, p. 1–32, 2026. DOI: 10.1145/3815169.",
+      "url": "https://doi.org/10.1145/3815169",
+      "title": "QuCheck: A Property-based Testing Framework for Quantum Programs in Qiskit",
+      "checked_on": "2026-09-21",
+      "status": "complete",
+      "files": [
+        {
+          "path": "docs/articles/QuCheck - A Property-based Testing Framework for Quantum Programs in Qiskit/QuCheck - A Property-based Testing Framework for Quantum Programs in Qiskit.pdf",
+          "size_bytes": 1499982,
+          "sha256": "b5c7849f45b2a3fa9c1485d2b3eda5fd0af72e5001661bab37b977c76a2de7d3",
+          "pages": 32,
+          "source_url": "https://dl.acm.org/doi/10.1145/3815169",
+          "version": "PDF da editora",
+          "already_in_repository": true
+        }
+      ],
+      "note_path": "docs/articles/QuCheck - A Property-based Testing Framework for Quantum Programs in Qiskit/QuCheck - A Property-based Testing Framework for Quantum Programs in Qiskit.md"
+    },
+    {
+      "key": "paltenghi2023",
+      "short": "Paltenghi e Pradel",
+      "year": "2023",
+      "reference": "PALTENGHI, Matteo; PRADEL, Michael. MorphQ: Metamorphic Testing of the Qiskit Quantum Computing Platform. In: IEEE/ACM INTERNATIONAL CONFERENCE ON SOFTWARE ENGINEERING (ICSE), 45., 2023, Melbourne. Proceedings […]. IEEE, 2023. p. 2413–2424. DOI: 10.1109/ICSE48619.2023.00202.",
+      "url": "https://doi.org/10.1109/ICSE48619.2023.00202",
+      "title": "MorphQ: Metamorphic Testing of the Qiskit Quantum Computing Platform",
+      "checked_on": "2026-09-21",
+      "status": "complete",
+      "files": [
+        {
+          "path": "docs/articles/MorphQ - Metamorphic Testing of the Qiskit Quantum Computing Platform/MorphQ - Metamorphic Testing of the Qiskit Quantum Computing Platform.pdf",
+          "size_bytes": 614077,
+          "sha256": "729342495c0259063444efd2531af1e21e09ee73bc0af25c4e8158cf0f68d7d0",
+          "pages": 12,
+          "source_url": "https://software-lab.org/publications/icse2023_MorphQ.pdf",
+          "version": "Cópia disponibilizada pelos autores",
+          "already_in_repository": true
+        }
+      ],
+      "note_path": "docs/articles/MorphQ - Metamorphic Testing of the Qiskit Quantum Computing Platform/MorphQ - Metamorphic Testing of the Qiskit Quantum Computing Platform.md"
+    },
+    {
+      "key": "claessen2000",
+      "short": "Claessen e Hughes",
+      "year": "2000",
+      "reference": "CLAESSEN, Koen; HUGHES, John. QuickCheck: A Lightweight Tool for Random Testing of Haskell Programs. In: ACM SIGPLAN INTERNATIONAL CONFERENCE ON FUNCTIONAL PROGRAMMING, 5., 2000, Montreal. Proceedings […]. New York: ACM, 2000. p. 268–279. DOI: 10.1145/351240.351266.",
+      "url": "https://doi.org/10.1145/351240.351266",
+      "title": "QuickCheck: A Lightweight Tool for Random Testing of Haskell Programs",
+      "checked_on": "2026-09-21",
+      "status": "complete",
+      "files": [
+        {
+          "path": "docs/articles/QuickCheck - A Lightweight Tool for Random Testing of Haskell Programs/QuickCheck - A Lightweight Tool for Random Testing of Haskell Programs.pdf",
+          "size_bytes": 194315,
+          "sha256": "bfddcaa648f836e50804910fc0956cc037c1a8b3e3d6716fb12e4e1ffdcb5172",
+          "pages": 12,
+          "source_url": "https://www.cs.tufts.edu/~nr/cs257/archive/john-hughes/quick.pdf",
+          "download_url": "https://www.cs.tufts.edu/~nr/cs257/archive/john-hughes/quick.pdf",
+          "version": "Artigo ICFP 2000, DOI 10.1145/351240.351266",
+          "downloaded_on": "2026-09-21",
+          "already_in_repository": false
+        }
+      ],
+      "note_path": "docs/articles/QuickCheck - A Lightweight Tool for Random Testing of Haskell Programs/QuickCheck - A Lightweight Tool for Random Testing of Haskell Programs.md"
+    },
+    {
+      "key": "chen1998",
+      "short": "Chen, Cheung e Yiu",
+      "year": "1998",
+      "reference": "CHEN, T. Y.; CHEUNG, S. C.; YIU, S. M. Metamorphic Testing: A New Approach for Generating Next Test Cases. Hong Kong: Department of Computer Science, The Hong Kong University of Science and Technology, 1998. Technical Report HKUST-CS98-01.",
+      "url": "https://www.cse.ust.hk/faculty/scc/publ/CS98-01-metamorphictesting.pdf",
+      "title": "Metamorphic Testing: A New Approach for Generating Next Test Cases",
+      "checked_on": "2026-09-21",
+      "status": "complete",
+      "files": [
+        {
+          "path": "docs/articles/Metamorphic Testing - A New Approach for Generating Next Test Cases/Metamorphic Testing - A New Approach for Generating Next Test Cases.pdf",
+          "size_bytes": 581488,
+          "sha256": "a2095b46cebac69051c7d5e6eb16bea4c0ddce5f1981182852c929a4167e131b",
+          "pages": 11,
+          "source_url": "https://www.cse.ust.hk/faculty/scc/publ/CS98-01-metamorphictesting.pdf",
+          "download_url": "https://www.cse.ust.hk/faculty/scc/publ/CS98-01-metamorphictesting.pdf",
+          "version": "Relatório técnico HKUST-CS98-01, 1998",
+          "downloaded_on": "2026-09-21",
+          "already_in_repository": false
+        }
+      ],
+      "note_path": "docs/articles/Metamorphic Testing - A New Approach for Generating Next Test Cases/Metamorphic Testing - A New Approach for Generating Next Test Cases.md"
+    },
+    {
+      "key": "demillo1978",
+      "short": "DeMillo, Lipton e Sayward",
+      "year": "1978",
+      "reference": "DEMILLO, Richard A.; LIPTON, Richard J.; SAYWARD, Frederick G. Hints on Test Data Selection: Help for the Practicing Programmer. Computer, v. 11, n. 4, p. 34–41, abr. 1978. DOI: 10.1109/C-M.1978.218136.",
+      "url": "https://doi.org/10.1109/C-M.1978.218136",
+      "title": "Hints on Test Data Selection: Help for the Practicing Programmer",
+      "checked_on": "2026-09-21",
+      "status": "complete",
+      "files": [
+        {
+          "path": "docs/articles/Hints on Test Data Selection - Help for the Practicing Programmer/Hints on Test Data Selection - Help for the Practicing Programmer.pdf",
+          "size_bytes": 6259124,
+          "sha256": "3f0baffdc0cff1400caacf4318c6e6b72f2c5bf49511be77c1c3d739ff35c789",
+          "pages": 8,
+          "source_url": "https://gse.ufsc.br/bezerra/disciplinas/Confiabilidade/docs/demillo-mutants.pdf",
+          "download_url": "https://gse.ufsc.br/bezerra/disciplinas/Confiabilidade/docs/demillo-mutants.pdf",
+          "version": "scan da versão publicada",
+          "downloaded_on": "2026-09-21",
+          "already_in_repository": false
+        }
+      ],
+      "note_path": "docs/articles/Hints on Test Data Selection - Help for the Practicing Programmer/Hints on Test Data Selection - Help for the Practicing Programmer.md"
+    }
+  ]
+}
