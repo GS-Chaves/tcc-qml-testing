@@ -282,7 +282,7 @@ def save_report(report: dict[str, Any], output: Path) -> None:
     ]
     csv_path = output / "qualification.csv"
     with csv_path.open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=columns)
+        writer = csv.DictWriter(stream, fieldnames=columns, lineterminator="\n")
         writer.writeheader()
         for record in report["records"]:
             row = {column: record.get(column) for column in columns}

@@ -150,6 +150,7 @@ def test_saved_evidence_has_valid_hashes_and_cannot_be_overwritten(tmp_path):
     assert manifest["complete"]
     for name, digest in manifest["files"].items():
         assert hashlib.sha256((output / name).read_bytes()).hexdigest() == digest
+    assert b"\r\n" not in (output / "qualification.csv").read_bytes()
     with (output / "qualification.csv").open() as stream:
         assert len(list(csv.DictReader(stream))) == report["summary"]["total_cases"]
     with pytest.raises(FileExistsError):
