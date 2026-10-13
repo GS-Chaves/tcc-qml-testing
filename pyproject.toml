@@ -13,6 +13,9 @@ dependencies = [
     "qiskit>=2.3,<3",
 ]
 
+[project.scripts]
+qualify-encoders = "qml_encoding.qualification:main"
+
 [dependency-groups]
 dev = [
     "mypy>=1.19,<2",
