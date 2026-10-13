@@ -1,5 +1,7 @@
 """Verifica os limites e as rejeições dos contratos de entrada."""
 
+from collections import UserList
+
 import numpy as np
 import pytest
 
@@ -24,11 +26,28 @@ def test_basis_rejects_nonbinary_values(values):
 
 
 @pytest.mark.parametrize("validator", [validate_angle_input, validate_amplitude_input])
-@pytest.mark.parametrize("values", [[True, 1.0], [1.0, False], np.array([True, False])])
+@pytest.mark.parametrize(
+    "values",
+    [
+        [True, 1.0],
+        [1.0, False],
+        (True, 1.0),
+        np.array([True, False]),
+        UserList([True, 1.0]),
+        UserList([1.0, np.bool_(False)]),
+    ],
+)
 def test_real_encoders_reject_boolean_features(validator, values):
     """Evita que a coerção transforme booleanos em dados reais aceitos."""
     with pytest.raises(TypeError):
         validator(values)
+
+
+@pytest.mark.parametrize("validator", [validate_angle_input, validate_amplitude_input])
+def test_real_encoders_accept_numeric_user_list(validator):
+    """Mantém o suporte a sequências gerais quando seus valores são reais válidos."""
+    values = UserList([0.2, -0.3])
+    np.testing.assert_array_equal(validator(values), [0.2, -0.3])
 
 
 @pytest.mark.parametrize(

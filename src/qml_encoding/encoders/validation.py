@@ -21,7 +21,7 @@ def _numeric_vector(
     """Valida tipo, forma e finitude, preservando os valores antes da conversão."""
     if isinstance(values, np.ma.MaskedArray):
         raise TypeError("Masked arrays are not supported.")
-    if not allow_boolean and isinstance(values, (list, tuple)):
+    if not allow_boolean and isinstance(values, Sequence) and not isinstance(values, np.ndarray):
         if any(isinstance(value, (bool, np.bool_)) for value in values):
             raise TypeError("Boolean values are not accepted as real features.")
 

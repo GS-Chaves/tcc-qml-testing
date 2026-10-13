@@ -18,6 +18,8 @@ def _real_values(
     allow_boolean: bool = False,
 ) -> tuple[float, ...]:
     """Confere os dados do oráculo sem usar a validação dos encoders."""
+    if isinstance(values, np.ma.MaskedArray):
+        raise ValueError("Masked inputs are not supported.")
     try:
         if not allow_boolean and any(isinstance(value, (bool, np.bool_)) for value in values):
             raise ValueError("Boolean values are not accepted.")

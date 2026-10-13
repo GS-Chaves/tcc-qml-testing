@@ -8,6 +8,14 @@ import pytest
 from qml_encoding.oracles import expected_amplitude, expected_angle, expected_basis
 
 
+@pytest.mark.parametrize("oracle", [expected_basis, expected_angle, expected_amplitude])
+def test_oracles_reject_masked_values_before_reading_hidden_data(oracle):
+    """Mantém o contrato dos encoders sem descartar silenciosamente uma máscara."""
+    values = np.ma.array([1, 0], mask=[True, False])
+    with pytest.raises(ValueError, match="Masked inputs"):
+        oracle(values)
+
+
 @pytest.mark.parametrize(
     ("bits", "index"),
     [([0], 0), ([1], 1), ([1, 0], 2), ([0, 1], 1), ([True, False, True], 5), ([1] * 5, 31)],

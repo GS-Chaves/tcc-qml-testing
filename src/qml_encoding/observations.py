@@ -6,7 +6,8 @@ from enum import StrEnum
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
 from qiskit import QuantumCircuit
-from qiskit.quantum_info import Statevector
+from qiskit.exceptions import QiskitError
+from qiskit.quantum_info import Operator
 
 STATE_ATOL = 1e-12
 COMPARISON_ATOL = 1e-10
@@ -22,6 +23,8 @@ class MeasurementBasis(StrEnum):
 
 def validate_state(state: ArrayLike) -> NDArray[np.complex128]:
     """Confere um estado de um a cinco qubits sem corrigir sua normalização."""
+    if isinstance(state, np.ma.MaskedArray):
+        raise ValueError("Masked states are not supported.")
     try:
         array = np.asarray(state)
     except (TypeError, ValueError, OverflowError) as error:
@@ -43,16 +46,23 @@ def validate_state(state: ArrayLike) -> NDArray[np.complex128]:
 
 
 def logical_statevector(circuit: QuantumCircuit) -> NDArray[np.complex128]:
-    """Simula o circuito e coloca q0 como bit mais significativo do vetor."""
+    """Confere a unitariedade e aplica o circuito ao estado zero, com q0 à esquerda."""
     if not isinstance(circuit, QuantumCircuit):
         raise TypeError("Circuit must be a Qiskit QuantumCircuit.")
     qubit_count = circuit.num_qubits
     if not 1 <= qubit_count <= 5:
         raise ValueError("Circuit must contain between one and five qubits.")
-    if any(instruction.operation.name in {"measure", "reset"} for instruction in circuit.data):
-        raise ValueError("State observation requires a circuit without measurements or resets.")
+    if circuit.num_clbits:
+        raise ValueError("State observation requires a circuit without classical bits.")
 
-    raw_state = Statevector.from_instruction(circuit).data
+    try:
+        operator = Operator(circuit)
+    except (QiskitError, TypeError, ValueError) as error:
+        raise ValueError("State observation requires a fully unitary circuit.") from error
+    if not np.isfinite(operator.data).all() or not operator.is_unitary(atol=STATE_ATOL, rtol=0.0):
+        raise ValueError("State observation requires a fully unitary circuit.")
+
+    raw_state = operator.data[:, 0]
     axes = tuple(reversed(range(qubit_count)))
     logical_state = raw_state.reshape((2,) * qubit_count).transpose(axes).reshape(-1)
     return validate_state(logical_state)

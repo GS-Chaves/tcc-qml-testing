@@ -5,6 +5,7 @@ import math
 import numpy as np
 import pytest
 from qiskit import QuantumCircuit
+from qiskit.circuit.library import UnitaryGate
 
 from qml_encoding.observations import (
     MeasurementBasis,
@@ -52,6 +53,62 @@ def test_statevector_rejects_measurements_and_resets(operation):
         circuit.reset(0)
     with pytest.raises(ValueError):
         logical_statevector(circuit)
+
+
+def test_statevector_rejects_reset_inside_nested_instructions():
+    """Recusa um reset encapsulado antes que sua amostragem possa produzir um estado."""
+    inner = QuantumCircuit(2)
+    inner.h(0)
+    inner.cx(0, 1)
+    inner.reset(0)
+    middle = QuantumCircuit(2)
+    middle.append(inner.to_instruction(), [0, 1])
+    outer = QuantumCircuit(2)
+    outer.append(middle.to_instruction(), [0, 1])
+    for _ in range(3):
+        with pytest.raises(ValueError, match="fully unitary"):
+            logical_statevector(outer)
+
+
+def test_statevector_rejects_measurement_inside_an_instruction():
+    """Recusa a medição mesmo quando ela está escondida na definição de uma operação."""
+    inner = QuantumCircuit(1, 1)
+    inner.h(0)
+    inner.measure(0, 0)
+    outer = QuantumCircuit(1, 1)
+    outer.append(inner.to_instruction(), [0], [0])
+    with pytest.raises(ValueError, match="classical bits"):
+        logical_statevector(outer)
+
+
+def test_statevector_rejects_initialize_inside_an_instruction():
+    """Rejeita a inicialização, que contém reset mesmo ao preparar um estado válido."""
+    inner = QuantumCircuit(1)
+    inner.initialize([1.0, 0.0], 0)
+    outer = QuantumCircuit(1)
+    outer.append(inner.to_instruction(), [0])
+    with pytest.raises(ValueError, match="fully unitary"):
+        logical_statevector(outer)
+
+
+def test_statevector_checks_the_entire_operator_not_only_the_output_norm():
+    """Recusa uma matriz não unitária mesmo se ela preservar o estado inicial zero."""
+    circuit = QuantumCircuit(1)
+    circuit.append(UnitaryGate(np.diag([1.0, 2.0]), check_input=False), [0])
+    with pytest.raises(ValueError, match="fully unitary"):
+        logical_statevector(circuit)
+
+
+def test_statevector_accepts_nested_unitary_instructions():
+    """Mantém a composição legítima de portas sem aceitar operações com amostragem."""
+    inner = QuantumCircuit(2)
+    inner.h(0)
+    inner.cx(0, 1)
+    outer = QuantumCircuit(2)
+    outer.append(inner.to_instruction(), [0, 1])
+    np.testing.assert_allclose(
+        logical_statevector(outer), np.array([1, 0, 0, 1]) / math.sqrt(2), atol=1e-12, rtol=0
+    )
 
 
 def test_fidelity_accepts_global_phase_and_distinguishes_orthogonal_states():
@@ -151,6 +208,7 @@ def test_probability_basis_requires_enum_member():
         [1j * math.inf, 0],
         ["1", "0"],
         np.array([1, 0], dtype=object),
+        np.ma.array([1, 0], mask=[True, False]),
     ],
 )
 def test_observations_reject_invalid_states_instead_of_renormalizing(state):
