@@ -12,7 +12,11 @@ O título e a pergunta acima foram transcritos do documento de tema fornecido pe
 
 ## Estado do projeto
 
-Estrutura inicial para organizar o desenvolvimento. Linguagem, bibliotecas, estratégias de teste, conjuntos de dados e protocolo experimental ainda precisam ser definidos. Não há implementação ou resultados experimentais neste estágio.
+O projeto contém implementações de Basis, Angle e Amplitude em Qiskit, dez mutantes controlados, três controles equivalentes e um procedimento de qualificação em simulação ideal. O ambiente usa Python 3.13 e dependências registradas em `uv.lock`.
+
+O [README dos encoders](src/qml_encoding/encoders/README.md) explica o uso. Os [contratos](docs/encoder-contracts.md) documentam as representações, os defeitos e as condições das evidências. A [avaliação da POC original](docs/encoder-poc-review.md) registra os problemas identificados antes desta implementação.
+
+A qualificação verifica os objetos que serão usados na pesquisa. Estratégias de teste, datasets e protocolo de comparação experimental ainda precisam ser definidos.
 
 ## Organização
 
@@ -36,7 +40,21 @@ Abra esta pasta como um vault no Obsidian com o plugin Excalidraw para editar o 
 
 ## Desenvolvimento
 
-Registrar as decisões metodológicas e técnicas em `docs/`. Ao implementar os primeiros experimentos, documentar as dependências e os comandos necessários para reproduzi-los.
+Na raiz do repositório:
+
+```sh
+uv sync --frozen
+uv run pytest
+uv run ruff check .
+uv run ruff format --check .
+uv run mypy
+uv build
+uv run qualify-encoders --output experiments/encoder-qualification/my-run
+```
+
+O último comando exige uma pasta nova e produz evidências em JSON e CSV. O manifesto final contém os hashes dos arquivos. O código de saída é 1 quando a qualificação falha. Uma execução anterior não é sobrescrita.
+
+Registrar as decisões metodológicas e técnicas em `docs/`. Novos experimentos devem documentar as dependências e os comandos necessários para reproduzi-los.
 
 Cada execução experimental deverá ser acompanhada de sua configuração, versão do código, ambiente, dados utilizados, sementes aleatórias quando aplicáveis e resultados observados. Resultados esperados e hipóteses devem ser identificados separadamente dos resultados medidos.
 
@@ -50,9 +68,9 @@ Essas entregas orientam o planejamento e ainda dependem da definição e valida�
 
 ## Decisões metodológicas pendentes
 
-- Delimitar as técnicas de codificação e as falhas que serão investigadas.
+- Avaliar a representatividade do catálogo sintético e decidir se o recorte inicial de três encoders e até cinco qubits deve ser ampliado.
 - Selecionar as estratégias de teste e as métricas de avaliação.
-- Definir o ambiente de desenvolvimento e o protocolo experimental.
+- Definir o protocolo experimental sobre a base já qualificada e decidir sobre integrações com ferramentas de teste.
 - Esclarecer se o ruído quântico fará parte dos experimentos e como será distinguido de defeitos na implementação da codificação de dados.
 
 Esses pontos permanecem em aberto. A discussão sobre ruído quântico não altera, por si só, o foco da pergunta de pesquisa nas falhas da interface de codificação.
