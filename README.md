@@ -40,6 +40,54 @@ Abra esta pasta como um vault no Obsidian com o plugin Excalidraw para editar o 
 
 ## Desenvolvimento
 
+### Com Docker
+
+Tenha Docker e Docker Compose instalados e o motor Docker em execução. No macOS,
+abra o Docker Desktop. Python e uv são instalados na imagem; não precisam estar
+instalados no computador.
+
+Na raiz do repositório, construa a imagem e execute a qualificação:
+
+```sh
+docker compose build
+docker compose run --rm app
+```
+
+O comando padrão grava `qualification.json`, `qualification.csv` e `manifest.json`
+em `experiments/encoder-qualification/docker-run/`. A pasta `experiments/` é
+compartilhada com o computador, então os resultados permanecem após a remoção do
+container. A qualificação termina ao concluir e propaga seu código de saída.
+
+Cada execução exige uma pasta nova. Para escolher outro nome ou passar opções:
+
+```sh
+docker compose run --rm app qualify-encoders \
+  --output experiments/encoder-qualification/revisao-pr-01
+```
+
+A imagem também inclui as ferramentas de desenvolvimento:
+
+```sh
+docker compose run --rm app pytest -v
+docker compose run --rm app ruff check .
+docker compose run --rm app ruff format --check .
+docker compose run --rm app mypy
+```
+
+Para experimentar os exemplos do [README dos encoders](src/qml_encoding/encoders/README.md),
+abra o interpretador com `docker compose run --rm app python`. Use `exit()` para sair.
+Após alterar código, testes ou dependências, execute `docker compose build` novamente.
+
+A imagem usa Python 3.13 e instala as dependências de execução e desenvolvimento
+do `uv.lock` com `uv sync --frozen`. O Dockerfile segue a
+[integração oficial do uv com Docker](https://docs.astral.sh/uv/guides/integration/docker/).
+O histórico Git fica fora da imagem: os campos `git_commit`, `git_branch` e
+`git_dirty` dos relatórios serão `null`. A proveniência registra as versões do
+ambiente e os hashes dos arquivos Python do pacote; nesse modo, não inclui hashes
+dos testes, do `pyproject.toml`, do `uv.lock` ou de `.python-version`.
+
+### Com Python local
+
 Na raiz do repositório:
 
 ```sh

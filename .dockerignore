@@ -1,0 +1,15 @@
+# Envia apenas os arquivos necessários para executar e testar o projeto.
+**
+!Dockerfile
+!.dockerignore
+!pyproject.toml
+!uv.lock
+!.python-version
+!README.md
+!src/
+!src/**
+!tests/
+!tests/**
+
+**/__pycache__/
+**/*.py[cod]
