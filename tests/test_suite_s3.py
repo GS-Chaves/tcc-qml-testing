@@ -38,9 +38,7 @@ def test_basis_swap_positions_is_applicable_when_bits_differ():
 
 
 def test_angle_negate_relation_holds_for_a_known_pair():
-    result = evaluate_relation(
-        "case", EncoderKind.ANGLE, "angle_negate", (math.pi / 3, -1.1)
-    )
+    result = evaluate_relation("case", EncoderKind.ANGLE, "angle_negate", (math.pi / 3, -1.1))
     assert result.applicable
     assert result.passed
 
@@ -54,9 +52,7 @@ def test_angle_bounded_shift_holds_for_a_known_angle():
 
 
 def test_angle_bounded_shift_is_not_applicable_outside_the_domain_contract():
-    result = evaluate_relation(
-        "case", EncoderKind.ANGLE, "angle_bounded_shift", (4.0,)
-    )
+    result = evaluate_relation("case", EncoderKind.ANGLE, "angle_bounded_shift", (4.0,))
     assert not result.applicable
 
 
