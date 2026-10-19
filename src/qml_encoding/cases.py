@@ -24,7 +24,14 @@ class CaseSource(Enum):
 
 @dataclass(frozen=True)
 class QualificationCase:
-    """Guarda uma entrada imutável e sua origem no conjunto de qualificação."""
+    """Guarda uma entrada imutável e sua origem no conjunto de qualificação.
+
+    Atributos:
+        id: Identificador estável do caso nos arquivos de evidência.
+        encoder: Contrato do encoder que deve ser verificado com estes valores.
+        values: Entrada clássica em uma tupla, para impedir alterações nos valores do caso.
+        source: Forma de escolha da entrada, como enumeração completa ou geração com semente.
+    """
 
     id: str
     encoder: EncoderKind
@@ -35,21 +42,29 @@ class QualificationCase:
 def qualification_cases(
     seed: int = DEFAULT_SEED, cases_per_size: int = DEFAULT_CASES_PER_SIZE
 ) -> tuple[QualificationCase, ...]:
-    """Gera casos para todos os tamanhos aceitos, sem usar os oráculos como geradores."""
+    """Gera entradas dos originais para todos os tamanhos aceitos, sem usar os oráculos.
+
+    A semente determina as entradas geradas; cases_per_size vale separadamente para cada
+    tamanho de Angle e Amplitude. Exemplos conhecidos e entradas do catálogo sempre entram.
+    """
     if type(seed) is not int or not 0 <= seed <= 2**32 - 1:
         raise ValueError("A semente deve ser um inteiro entre 0 e 4294967295.")
     if type(cases_per_size) is not int or not 0 <= cases_per_size <= MAX_CASES_PER_SIZE:
         raise ValueError(f"Use entre 0 e {MAX_CASES_PER_SIZE} casos gerados por tamanho.")
+    # O gerador local reproduz as entradas sem alterar o gerador aleatório global do NumPy.
     generator = np.random.default_rng(seed)
     cases: list[QualificationCase] = []
     for size in range(1, 6):
         for value in range(2**size):
+            # Bits com largura fixa enumeram todas as entradas, com q0 lógico à esquerda.
             bits = tuple(float(bit) for bit in f"{value:0{size}b}")
             cases.append(
                 QualificationCase(
                     f"basis-{size}-{value}", EncoderKind.BASIS, bits, CaseSource.EXHAUSTIVE
                 )
             )
+        # As três primeiras entradas preparam |0>, |1> e superposição igual em cada qubit.
+        # Ângulos distintos com sinais expõem também erros de ordem e sentido da rotação.
         angles = [
             (0.0,) * size,
             (float(np.pi),) * size,
@@ -63,6 +78,7 @@ def qualification_cases(
                 )
             )
         for index in range(cases_per_size):
+            # A distribuição uniforme em radianos cobre ambos os sentidos, sem reescalar a entrada.
             values = tuple(float(x) for x in generator.uniform(-2 * np.pi, 2 * np.pi, size))
             cases.append(
                 QualificationCase(
@@ -72,7 +88,9 @@ def qualification_cases(
                     CaseSource.GENERATED,
                 )
             )
+    # size conta valores, não qubits; tamanhos fora das potências de dois exigem zeros ao final.
     for size in range(2, 33):
+        # Extremos isolados, pesos iguais e sinais alternados exercitam ramos distintos da árvore.
         amplitudes = [
             (1.0,) + (0.0,) * (size - 1),
             (0.0,) * (size - 1) + (-1.0,),
@@ -89,6 +107,7 @@ def qualification_cases(
                 )
             )
         for index in range(cases_per_size):
+            # A normal padrão fornece sinais e pesos relativos variados antes da codificação.
             values = tuple(float(x) for x in generator.normal(size=size))
             cases.append(
                 QualificationCase(
@@ -98,6 +117,8 @@ def qualification_cases(
                     CaseSource.GENERATED,
                 )
             )
+    # Estes extremos expõem transbordamento ou perda de valores em somas diretas de quadrados.
+    # Incluem subnormais, escalas muito diferentes e vetores pequenos com sinais.
     boundaries = [
         (1e308, 1e308, 1e308, 1e308),
         (1e-300, 0.0, 0.0, 0.0),
@@ -114,6 +135,8 @@ def qualification_cases(
                 CaseSource.NUMERICAL_BOUNDARY,
             )
         )
+    # Cada entrada do catálogo deve passar no encoder original antes da avaliação dos mutantes.
+    # Usar encoder e valores como chave permite aproveitar um caso original que já exista.
     signatures = {(case.encoder, case.values) for case in cases}
     catalog_cases = [
         (f"{spec.id.value}-{label}", spec.encoder, values)

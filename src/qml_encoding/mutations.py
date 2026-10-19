@@ -64,7 +64,20 @@ class ControlId(StrEnum):
 
 @dataclass(frozen=True, slots=True)
 class MutationSpec:
-    """Registra o contrato violado e exemplos que permitem interpretar o mutante."""
+    """Descreve um defeito intencional e as entradas usadas para qualificá-lo.
+
+    Atributos:
+        id: Identificador estável usado para selecionar e registrar a transformação.
+        encoder: Contrato do encoder ao qual a transformação pertence.
+        description: Explicação da transformação feita no código.
+        violated_contract: Requisito cuja violação deve ser revelada por uma entrada adequada.
+        witness: Entrada que deve produzir um estado diferente do previsto pelo contrato.
+        unchanged_input: Exemplo opcional que preserva o estado físico; não prova equivalência
+            em todo o domínio de entradas.
+        activation: Descrição das condições de ativação, sem executar uma verificação.
+        interpretation: Explicação de quando o defeito pode ficar oculto ou não produzir efeito.
+        origin: Origem da evidência; sintética significa que o defeito foi criado para o estudo.
+    """
 
     id: MutationId
     encoder: EncoderKind
@@ -79,7 +92,15 @@ class MutationSpec:
 
 @dataclass(frozen=True, slots=True)
 class ControlSpec:
-    """Documenta um controle equivalente que não entra na pontuação de mutação."""
+    """Descreve um controle que preserva o estado e fica fora da pontuação de mutação.
+
+    Atributos:
+        id: Identificador estável usado para selecionar e registrar o controle.
+        encoder: Contrato do encoder sob o qual se espera equivalência de estados.
+        witness: Entrada representativa verificada na qualificação, sem constituir prova geral.
+        description: Explicação da transformação equivalente.
+        proof: Argumento textual de equivalência, não um certificado verificado automaticamente.
+    """
 
     id: ControlId
     encoder: EncoderKind
@@ -233,7 +254,9 @@ CONTROL_CATALOG: Mapping[ControlId, ControlSpec] = MappingProxyType(
 def _remove_operation_on_qubit(
     circuit: QuantumCircuit, operation_type: type[Gate], qubit_index: int
 ) -> None:
-    """Remove a primeira porta do tipo no qubit indicado, se ela existir."""
+    """Remove só a primeira porta correspondente; preserva o circuito se ela não existir."""
+    # Conferir o alvo evita que a ausência de X em q0 leve à remoção de X em q1.
+    # Exigir uma porta de um único qubit também preserva as rotações controladas.
     for position, instruction in enumerate(circuit.data):
         if (
             isinstance(instruction.operation, operation_type)
@@ -278,6 +301,7 @@ def build_mutant(
             return angle_encode(-angles)
         if mutation is MutationId.ANGLE_REVERSE_FEATURES:
             return angle_encode(angles[::-1])
+        # A validação devolveu uma cópia; estas alterações não modificam a entrada do chamador.
         if mutation is MutationId.ANGLE_SCALE_FIRST_ANGLE:
             angles[0] = float(angles[0]) * FIRST_ANGLE_SCALE_FACTOR
         else:
@@ -289,6 +313,7 @@ def build_mutant(
         return amplitude_encode(abs(amplitudes))
     circuit = amplitude_encode(amplitudes)
     if mutation is MutationId.AMPLITUDE_REVERSE_QUBIT_ORDER:
+        # Trocar qubits inverte os bits dos índices das amplitudes, não a lista de valores.
         for left in range(circuit.num_qubits // 2):
             circuit.swap(left, circuit.num_qubits - left - 1)
     else:
@@ -315,6 +340,8 @@ def build_control(
     if encoder is EncoderKind.ANGLE:
         angles = validate_angle_input(values)
         circuit = angle_encode(angles)
+        # Uma porta separada preserva a volta completa quando somar 2*pi perderia o incremento.
+        # RY(2*pi) = -I muda só a fase global neste contrato de preparação de estados.
         circuit.ry(FULL_TURN_RADIANS, 0)
         return circuit
     amplitudes = validate_amplitude_input(values)
