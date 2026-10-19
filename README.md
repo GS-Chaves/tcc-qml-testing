@@ -1,6 +1,6 @@
 # TCC - Testes de interfaces clássico-quânticas em QML
 
-Repositório de desenvolvimento do Trabalho de Conclusão de Curso, destinado a reunir a implementação experimental, os testes, as configurações e os registros dos experimentos, além dos artigos de apoio à pesquisa.
+Este repositório reúne os materiais do TCC: artigos e fichamentos, planejamento dos experimentos e espaço para o código, os testes e os resultados.
 
 ## Tema
 
@@ -8,51 +8,50 @@ Repositório de desenvolvimento do Trabalho de Conclusão de Curso, destinado a 
 
 **Pergunta de pesquisa proposta:** Quão eficazes são diferentes estratégias de teste de software para detectar falhas na interface de codificação entre componentes clássicos e quânticos de aplicações híbridas de QML?
 
-O título e a pergunta acima foram transcritos do documento de tema fornecido pelo autor (`Tema-do-TCC.txt`). O tema ainda é provisório.
+O título e a pergunta vêm do documento `Tema-do-TCC.txt` e ainda são provisórios.
 
 ## Estado do projeto
 
-Estrutura inicial para organizar o desenvolvimento. Linguagem, bibliotecas, estratégias de teste, conjuntos de dados e protocolo experimental ainda precisam ser definidos. Não há implementação ou resultados experimentais neste estágio.
+O escopo definido em 02/10/2026 prevê três encoders — Basis, Angle com rotações RY e Amplitude —, dados sintéticos e implementação em Python com Qiskit. Os testes observarão o vetor de estado em simulação ideal. O [protocolo experimental](docs/metodologia_experimental.md) descreve o estudo e os parâmetros que ainda dependem do piloto. A implementação e a coleta de resultados estão pendentes.
 
 ## Organização
 
-A redação da monografia é realizada no **Overleaf**. O **GitHub** concentra o desenvolvimento da implementação experimental e a organização dos materiais de apoio à pesquisa.
+A monografia é escrita no **Overleaf**. O código e os materiais de apoio ficam no **GitHub**.
 
 | Pasta | Finalidade |
 | --- | --- |
 | `src/` | Código do projeto. |
 | `tests/` | Testes e verificações das implementações. |
 | `experiments/` | Configurações, execução e registros dos experimentos. |
-| `docs/` | [Guia da fundamentação](docs/pesquisa_fundamentacao.md), registro das buscas e documentação do projeto. |
+| `docs/` | [Protocolo experimental](docs/metodologia_experimental.md), [guia da fundamentação](docs/pesquisa_fundamentacao.md), registro das buscas e documentação do projeto. |
 | `docs/articles/` | [Artigos e fichamentos](docs/articles/README.md), com uma pasta por artigo. |
 | `docs/pesquisa_fundamentacao.excalidraw.md` | [Mapa editável da fundamentação](docs/pesquisa_fundamentacao.excalidraw.md). |
 | `docs/pesquisa_fundamentacao.excalidraw.svg` | [Prévia do mapa](docs/pesquisa_fundamentacao.excalidraw.svg). |
 
 ## Fundamentação teórica
 
-Abra esta pasta como um vault no Obsidian com o plugin Excalidraw para editar o mapa e navegar pelas referências clicáveis. O arquivo `.excalidraw.md` preserva o desenho original e os metadados necessários ao plugin. A versão SVG permite visualizar o desenho; use o [índice de artigos](docs/articles/README.md) para acessar PDFs e fichamentos pelo GitHub.
+Os PDFs e fichamentos estão no [índice de artigos](docs/articles/README.md).
+
+Para editar o mapa abaixo, abra esta pasta como um vault no Obsidian com o plugin Excalidraw. O arquivo `.excalidraw.md` guarda o desenho e os metadados do plugin; o SVG permite consultá-lo pelo GitHub.
 
 ![Mapa da fundamentação teórica](docs/pesquisa_fundamentacao.excalidraw.svg)
 
 ## Desenvolvimento
 
-Registrar as decisões metodológicas e técnicas em `docs/`. Ao implementar os primeiros experimentos, documentar as dependências e os comandos necessários para reproduzi-los.
+Registre as decisões metodológicas e técnicas em `docs/`. Ao implementar os experimentos, inclua as dependências e os comandos de execução.
 
-Cada execução experimental deverá ser acompanhada de sua configuração, versão do código, ambiente, dados utilizados, sementes aleatórias quando aplicáveis e resultados observados. Resultados esperados e hipóteses devem ser identificados separadamente dos resultados medidos.
+Cada execução deve registrar a configuração, a versão do código, o ambiente, as entradas, as sementes aleatórias usadas e os resultados. Identifique as hipóteses e os resultados esperados para distingui-los do que foi medido.
 
 ## Entregas propostas
 
-- Implementação dos experimentos para avaliar estratégias de teste na interface de codificação de dados.
-- Comparação das estratégias de teste com base nas métricas e no protocolo experimental a serem definidos.
-- Relatório ou roteiro relacionando os tipos de falha investigados à capacidade de detecção observada para cada estratégia de teste.
+- Código dos experimentos e das suítes de teste para a interface de codificação de dados.
+- Comparação das suítes conforme as métricas e o protocolo, após os ajustes do piloto.
+- Relatório ou roteiro que relacione os tipos de falha à detecção observada em cada suíte.
 
-Essas entregas orientam o planejamento e ainda dependem da definição e validação da metodologia. Não representam resultados já obtidos.
+As entregas estão previstas no planejamento e dependem da implementação e da validação do protocolo no piloto.
 
-## Decisões metodológicas pendentes
+## Metodologia e próximos passos
 
-- Delimitar as técnicas de codificação e as falhas que serão investigadas.
-- Selecionar as estratégias de teste e as métricas de avaliação.
-- Definir o ambiente de desenvolvimento e o protocolo experimental.
-- Esclarecer se o ruído quântico fará parte dos experimentos e como será distinguido de defeitos na implementação da codificação de dados.
+O [protocolo de 02/10/2026](docs/metodologia_experimental.md) propõe comparar três suítes: exemplos explícitos, propriedades com geração de entradas e relações metamórficas. A avaliação mede a detecção de defeitos de implementação, sem ruído físico ou amostragem por shots. O protocolo explica essa escolha e a revisão da proposta anterior de incluir ruído.
 
-Esses pontos permanecem em aberto. A discussão sobre ruído quântico não altera, por si só, o foco da pergunta de pesquisa nas falhas da interface de codificação.
+O piloto deve definir o catálogo de mutantes, a configuração dos geradores, as versões das dependências, as tolerâncias, os orçamentos e o número de repetições. Essas escolhas precisam estar registradas e fixadas antes da avaliação final. O planejamento registra 18/10/2026 como prazo de conclusão do TCC.
