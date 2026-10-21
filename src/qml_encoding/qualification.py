@@ -42,8 +42,8 @@ from qml_encoding.oracles import expected_amplitude, expected_angle, expected_ba
 from qml_encoding.provenance import environment_manifest, source_hashes
 
 REPORT_SCHEMA_VERSION = "1.0"
-CONTRACT_VERSION = "1.0"
-CATALOG_VERSION = "1.0"
+CONTRACT_VERSION = "2.0"
+CATALOG_VERSION = "2.0"
 
 ENCODERS = MappingProxyType(
     {
@@ -234,7 +234,7 @@ def run_qualification(
             "phase_aligned_amplitude_absolute_tolerance": COMPARISON_ATOL,
             "probability_absolute_tolerance": COMPARISON_ATOL,
             "relative_tolerance": 0,
-            "logical_order": "q0 is the most significant logical bit",
+            "logical_order": "Qiskit native order |q(n-1) ... q0>; q0 is the least significant bit",
             "shots": None,
             "measurement_bases": [basis.value for basis in MeasurementBasis],
         },

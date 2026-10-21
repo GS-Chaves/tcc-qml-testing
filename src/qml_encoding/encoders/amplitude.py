@@ -20,28 +20,29 @@ def normalize_amplitudes(values: NDArray[np.float64]) -> NDArray[np.float64]:
 def _append_conditioned_rotation(
     circuit: QuantumCircuit, target: int, prefix: int, angle: float
 ) -> None:
-    """Aplica a rotação apenas no ramo selecionado pelo prefixo dos qubits anteriores."""
+    """Aplica a rotação ao nível lógico alvo, do qubit mais ao menos significativo."""
+    qubits = [circuit.num_qubits - 1 - index for index in range(target + 1)]
     if target == 0:
         # Mantém a raiz mesmo com ângulo zero, dando um alvo explícito ao mutante de omissão.
-        circuit.ry(angle, target)
+        circuit.ry(angle, qubits[-1])
         return
     if angle == 0.0:
         return
 
-    # q0 é o bit de maior peso do prefixo; X permite selecionar controles que eram zero.
+    # O prefixo começa em q(n-1); X permite selecionar controles que eram zero.
     zero_controls = [
-        control for control in range(target) if not (prefix >> (target - control - 1)) & 1
+        qubits[control] for control in range(target) if not (prefix >> (target - control - 1)) & 1
     ]
     for control in zero_controls:
         circuit.x(control)
-    circuit.append(RYGate(angle).control(target, annotated=False), list(range(target + 1)))
+    circuit.append(RYGate(angle).control(target, annotated=False), qubits)
     # Desfaz os X temporários para preservar os valores dos qubits de controle.
     for control in reversed(zero_controls):
         circuit.x(control)
 
 
 def amplitude_encode(features: NumericVector) -> QuantumCircuit:
-    """Prepara amplitudes reais normalizadas, com zeros ao fim e q0 à esquerda.
+    """Prepara amplitudes reais normalizadas na ordem nativa do Qiskit, com zeros ao fim.
 
     O circuito parte de um a cinco qubits em zero e preserva os sinais nas folhas.
     Não inclui medição nem reset.

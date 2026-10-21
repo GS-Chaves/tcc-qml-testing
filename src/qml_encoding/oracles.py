@@ -41,7 +41,7 @@ def _real_values(
 
 
 def expected_basis(bits: RealInput) -> NDArray[np.complex128]:
-    """Retorna o estado lógico de um a cinco bits, com q0 como mais significativo.
+    """Retorna o estado de um a cinco bits, com a primeira entrada mais significativa.
 
     Os bits formam um índice binário; só essa posição do vetor recebe amplitude 1.
     Por exemplo, [1, 0] gera índice 2 e estado [0, 0, 1, 0], na ordem 00, 01, 10, 11.
@@ -63,19 +63,19 @@ def expected_angle(angles: RealInput) -> NDArray[np.complex128]:
     """Calcula o estado esperado para um a cinco ângulos reais finitos, em radianos.
 
     Cada ângulo gera [cos(ângulo/2), sin(ângulo/2)], o estado de RY(ângulo)|0>.
-    O produto tensorial mantém q0 à esquerda e ordena dois qubits como 00, 01, 10, 11.
+    O produto tensorial mantém a primeira característica à esquerda, associada a q(n-1).
     """
     values = _real_values(angles, minimum_count=1, maximum_count=5)
     state = np.array([1.0], dtype=np.complex128)
     for angle in values:
         local_state = np.array([math.cos(angle / 2.0), math.sin(angle / 2.0)], dtype=np.complex128)
-        # Acrescentar o estado local à direita mantém q0 à esquerda: 00, 01, 10, 11.
+        # Acrescentar o estado local à direita preserva a ordem das características.
         state = np.asarray(np.kron(state, local_state), dtype=np.complex128)
     return state
 
 
 def expected_amplitude(features: RealInput) -> NDArray[np.complex128]:
-    """Normaliza de dois a 32 valores reais, preservando sinais e a ordem com q0 à esquerda.
+    """Normaliza de dois a 32 valores reais, preservando sinais e os índices das amplitudes.
 
     A norma usa Decimal com 80 dígitos, sem reutilizar o encoder. Os coeficientes
     voltam à precisão float64 e são armazenados em um vetor de tipo complexo.

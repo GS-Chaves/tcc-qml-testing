@@ -11,10 +11,18 @@ from qiskit.quantum_info import Statevector
 from qml_encoding.encoders import amplitude_encode, angle_encode, basis_encode
 
 
-def _logical_state(circuit):
-    """Lê o estado na ordem lógica em que q0 aparece à esquerda."""
-    raw_state = Statevector.from_instruction(circuit).data
-    return raw_state.reshape((2,) * circuit.num_qubits).transpose().reshape(-1)
+@pytest.mark.parametrize(
+    ("encoder", "features", "expected"),
+    [
+        (basis_encode, [1, 0], [0, 0, 1, 0]),
+        (angle_encode, [math.pi, 0], [0, 0, 1, 0]),
+        (amplitude_encode, [1, -1, 0], [1 / math.sqrt(2), -1 / math.sqrt(2), 0, 0]),
+    ],
+)
+def test_encoders_match_asymmetric_references_in_native_qiskit_order(encoder, features, expected):
+    """Confere estados conhecidos diretamente, sem permutar o vetor do simulador."""
+    actual = Statevector.from_instruction(encoder(features)).data
+    np.testing.assert_allclose(actual, expected, atol=1e-14)
 
 
 @pytest.mark.parametrize("qubit_count", range(1, 6))
@@ -23,7 +31,8 @@ def test_basis_prepares_every_binary_input(qubit_count):
     for bits in itertools.product((0, 1), repeat=qubit_count):
         expected = np.zeros(2**qubit_count)
         expected[int("".join(map(str, bits)), 2)] = 1
-        np.testing.assert_allclose(_logical_state(basis_encode(bits)), expected, atol=1e-14)
+        actual = Statevector.from_instruction(basis_encode(bits)).data
+        np.testing.assert_allclose(actual, expected, atol=1e-14)
 
 
 @pytest.mark.parametrize(
@@ -35,7 +44,8 @@ def test_angle_preserves_radians_sign_and_feature_order(angles):
     expected = np.array([1.0])
     for angle in angles:
         expected = np.kron(expected, [math.cos(angle / 2), math.sin(angle / 2)])
-    np.testing.assert_allclose(_logical_state(angle_encode(angles)), expected, atol=1e-14)
+    actual = Statevector.from_instruction(angle_encode(angles)).data
+    np.testing.assert_allclose(actual, expected, atol=1e-14)
 
 
 @pytest.mark.parametrize("length", range(2, 33))
@@ -48,7 +58,7 @@ def test_amplitude_prepares_every_supported_length(length):
     expected = np.pad(expected, (0, size - length))
     circuit = amplitude_encode(features)
     assert circuit.num_qubits == (length - 1).bit_length()
-    np.testing.assert_allclose(_logical_state(circuit), expected, atol=1e-13)
+    np.testing.assert_allclose(Statevector.from_instruction(circuit).data, expected, atol=1e-13)
 
 
 @pytest.mark.parametrize("qubit_count", range(1, 6))
@@ -57,19 +67,20 @@ def test_amplitude_handles_zero_branches_and_negative_leaves(qubit_count):
     for position in range(2**qubit_count):
         features = np.zeros(2**qubit_count)
         features[position] = -1
-        np.testing.assert_allclose(_logical_state(amplitude_encode(features)), features, atol=1e-13)
+        actual = Statevector.from_instruction(amplitude_encode(features)).data
+        np.testing.assert_allclose(actual, features, atol=1e-13)
 
 
 @pytest.mark.parametrize("scale", [1e308, 1e-300, np.nextafter(0.0, 1.0)])
 def test_amplitude_normalization_survives_extreme_finite_scales(scale):
     """Reproduz os extremos que causavam overflow ou underflow na PoC."""
     np.testing.assert_allclose(
-        _logical_state(amplitude_encode([scale, -scale, scale, scale])),
+        Statevector.from_instruction(amplitude_encode([scale, -scale, scale, scale])).data,
         [0.5, -0.5, 0.5, 0.5],
         atol=1e-14,
     )
     np.testing.assert_allclose(
-        _logical_state(amplitude_encode([scale, 0, 0, 0])),
+        Statevector.from_instruction(amplitude_encode([scale, 0, 0, 0])).data,
         [1, 0, 0, 0],
         atol=1e-14,
     )
@@ -98,11 +109,11 @@ def test_encoders_do_not_modify_inputs_or_add_nonunitary_operations(encoder, fea
     combined.compose(circuit.inverse(), inplace=True)
     expected = np.zeros(2**circuit.num_qubits)
     expected[0] = 1
-    np.testing.assert_allclose(_logical_state(combined), expected, atol=1e-13)
+    np.testing.assert_allclose(Statevector.from_instruction(combined).data, expected, atol=1e-13)
 
 
 def test_amplitude_preserves_small_subtree_weight():
     """Mantém ramos pequenos cuja norma por soma de quadrados poderia zerar."""
     features = np.array([1.0, 0.0, 1e-170, -1e-170])
-    actual = _logical_state(amplitude_encode(features))
+    actual = Statevector.from_instruction(amplitude_encode(features)).data
     np.testing.assert_allclose(actual[2:], features[2:], rtol=1e-13, atol=0)

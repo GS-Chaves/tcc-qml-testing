@@ -6,9 +6,9 @@ from qml_encoding.encoders.validation import NumericVector, validate_angle_input
 
 
 def angle_encode(angles: NumericVector) -> QuantumCircuit:
-    """Aplica RY em radianos no qubit de mesma posição, partindo do estado zero."""
+    """Aplica RY em radianos, associando a posição i ao qubit n - 1 - i em zero."""
     values = validate_angle_input(angles)
     circuit = QuantumCircuit(len(values), name="angle_encoding")
-    for qubit, angle in enumerate(values):
-        circuit.ry(float(angle), qubit)
+    for index, angle in enumerate(values):
+        circuit.ry(float(angle), circuit.num_qubits - 1 - index)
     return circuit

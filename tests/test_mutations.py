@@ -5,6 +5,7 @@ from typing import cast
 
 import numpy as np
 import pytest
+from qiskit.quantum_info import Statevector
 
 from qml_encoding.encoders.validation import NumericVector
 from qml_encoding.mutations import (
@@ -185,49 +186,65 @@ def test_scale_overflow_is_rejected_without_masking_the_defect() -> None:
         build_mutant(EncoderKind.ANGLE, (1e308,), MutationId.ANGLE_SCALE_FIRST_ANGLE)
 
 
+def test_rx_replacement_preserves_feature_order_in_native_statevector() -> None:
+    """Trocar o eixo mantém cada fator na posição da feature, sem inverter os ângulos."""
+    angles = (0.3, -0.7, 1.1)
+    circuit = build_mutant(EncoderKind.ANGLE, angles, MutationId.ANGLE_REPLACE_RY_WITH_RX)
+    expected = np.array([1.0 + 0.0j])
+    for angle in angles:
+        expected = np.kron(expected, [np.cos(angle / 2), -1j * np.sin(angle / 2)])
+    np.testing.assert_allclose(Statevector.from_instruction(circuit).data, expected, atol=1e-12)
+
+
 def test_angle_constants_determine_the_declared_perturbations() -> None:
-    """Relaciona os valores registrados no catálogo às rotações produzidas."""
-    first_angle = 0.5
-    scaled = logical_statevector(
-        build_mutant(EncoderKind.ANGLE, (first_angle,), MutationId.ANGLE_SCALE_FIRST_ANGLE)
-    )
-    offset = logical_statevector(
-        build_mutant(EncoderKind.ANGLE, (first_angle,), MutationId.ANGLE_OFFSET_FIRST_ANGLE)
-    )
+    """A escala e o deslocamento afetam somente o primeiro fator na ordem nativa."""
+    angles = (0.5, -0.8, 1.2)
+    scaled = Statevector.from_instruction(
+        build_mutant(EncoderKind.ANGLE, angles, MutationId.ANGLE_SCALE_FIRST_ANGLE)
+    ).data
+    offset = Statevector.from_instruction(
+        build_mutant(EncoderKind.ANGLE, angles, MutationId.ANGLE_OFFSET_FIRST_ANGLE)
+    ).data
     assert fidelity(
-        expected_angle((first_angle * FIRST_ANGLE_SCALE_FACTOR,)), scaled
+        expected_angle((angles[0] * FIRST_ANGLE_SCALE_FACTOR, *angles[1:])), scaled
     ) == pytest.approx(1.0)
     assert fidelity(
-        expected_angle((first_angle + FIRST_ANGLE_OFFSET_RADIANS,)), offset
+        expected_angle((angles[0] + FIRST_ANGLE_OFFSET_RADIANS, *angles[1:])), offset
     ) == pytest.approx(1.0)
 
 
 def test_amplitude_qubit_reversal_uses_bit_permutation_after_padding() -> None:
     """Distingue inversão de qubits de inversão dos valores e inclui o zero de padding."""
     values = (1.0, 2.0, 3.0)
-    actual = logical_statevector(
+    actual = Statevector.from_instruction(
         build_mutant(EncoderKind.AMPLITUDE, values, MutationId.AMPLITUDE_REVERSE_QUBIT_ORDER)
-    )
+    ).data
     expected = np.array((1.0, 3.0, 2.0, 0.0)) / np.sqrt(14.0)
     assert fidelity(expected, actual) == pytest.approx(1.0, abs=1e-12)
 
 
-def test_omitted_x_targets_q0_without_removing_another_qubits_gate() -> None:
-    """Uma porta em q1 deve permanecer quando não há X em q0 para remover."""
-    actual = logical_statevector(
-        build_mutant(EncoderKind.BASIS, (0, 1), MutationId.BASIS_OMIT_FIRST_X)
-    )
-    assert fidelity(expected_basis((0, 1)), actual) == pytest.approx(1.0)
+@pytest.mark.parametrize("qubit_count", range(1, 6))
+@pytest.mark.parametrize("first_bit", (0, 1))
+def test_omitted_x_targets_only_first_feature(qubit_count: int, first_bit: int) -> None:
+    """Zera somente o primeiro bit e preserva os demais, mesmo quando a omissão é inativa."""
+    bits = (first_bit,) + (1,) * (qubit_count - 1)
+    actual = Statevector.from_instruction(
+        build_mutant(EncoderKind.BASIS, bits, MutationId.BASIS_OMIT_FIRST_X)
+    ).data
+    expected = np.zeros(2**qubit_count)
+    expected[2 ** (qubit_count - 1) - 1] = 1.0
+    np.testing.assert_array_equal(actual, expected)
 
 
-def test_omitted_root_rotation_preserves_conditional_rotations() -> None:
-    """A remoção da raiz mantém a proporção interna do ramo de q0 igual a zero."""
-    actual = logical_statevector(
-        build_mutant(
-            EncoderKind.AMPLITUDE,
-            (1.0, -2.0, 3.0, 4.0),
-            MutationId.AMPLITUDE_OMIT_ROOT_ROTATION,
-        )
-    )
-    expected = np.array((1.0, -2.0, 0.0, 0.0)) / np.sqrt(5.0)
-    assert fidelity(expected, actual) == pytest.approx(1.0, abs=1e-12)
+@pytest.mark.parametrize("qubit_count", range(1, 6))
+def test_omitted_root_rotation_preserves_conditional_rotations(qubit_count: int) -> None:
+    """Sem a raiz, o ramo de índice mais significativo zero mantém suas proporções."""
+    values = np.arange(1, 2**qubit_count + 1, dtype=float)
+    values[1::2] *= -1
+    actual = Statevector.from_instruction(
+        build_mutant(EncoderKind.AMPLITUDE, values, MutationId.AMPLITUDE_OMIT_ROOT_ROTATION)
+    ).data
+    midpoint = len(values) // 2
+    expected = np.zeros(len(values))
+    expected[:midpoint] = values[:midpoint] / np.linalg.norm(values[:midpoint])
+    np.testing.assert_allclose(actual, expected, atol=1e-12)

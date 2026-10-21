@@ -1,4 +1,4 @@
-"""Verificações das observações exatas e da ordem lógica dos qubits."""
+"""Verificações das observações exatas na ordem nativa do Qiskit."""
 
 import math
 
@@ -18,21 +18,22 @@ from qml_encoding.observations import (
 
 
 @pytest.mark.parametrize("qubit_count", range(1, 6))
-def test_statevector_maps_qiskit_qubit_zero_to_logical_most_significant_bit(qubit_count):
-    """Confere a conversão de ordem em todos os tamanhos suportados."""
-    circuit = QuantumCircuit(qubit_count)
-    circuit.x(0)
-    expected = np.zeros(2**qubit_count)
-    expected[2 ** (qubit_count - 1)] = 1
-    np.testing.assert_allclose(logical_statevector(circuit), expected, atol=1e-12, rtol=0)
+def test_statevector_preserves_native_bit_significance_for_every_qubit(qubit_count):
+    """Confere todos os pesos binários sem converter a ordem do estado observado."""
+    for qubit in range(qubit_count):
+        circuit = QuantumCircuit(qubit_count)
+        circuit.x(qubit)
+        expected = np.zeros(2**qubit_count)
+        expected[2**qubit] = 1
+        np.testing.assert_allclose(logical_statevector(circuit), expected, atol=1e-12, rtol=0)
 
 
 def test_statevector_preserves_complex_relative_phase_and_global_phase():
-    """Mantém as fases ao reorganizar os eixos do estado simulado."""
+    """Mantém as fases e os índices nativos das amplitudes do estado simulado."""
     circuit = QuantumCircuit(2, global_phase=0.3)
     circuit.h(0)
     circuit.s(0)
-    expected = np.exp(0.3j) * np.array([1, 0, 1j, 0]) / math.sqrt(2)
+    expected = np.exp(0.3j) * np.array([1, 1j, 0, 0]) / math.sqrt(2)
     np.testing.assert_allclose(logical_statevector(circuit), expected, atol=1e-12, rtol=0)
 
 

@@ -56,7 +56,7 @@ def qualification_cases(
     cases: list[QualificationCase] = []
     for size in range(1, 6):
         for value in range(2**size):
-            # Bits com largura fixa enumeram todas as entradas, com q0 lógico à esquerda.
+            # Bits com largura fixa enumeram as entradas com a primeira posição mais significativa.
             bits = tuple(float(bit) for bit in f"{value:0{size}b}")
             cases.append(
                 QualificationCase(

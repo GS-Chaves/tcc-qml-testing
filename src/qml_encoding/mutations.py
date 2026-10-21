@@ -117,7 +117,7 @@ MUTATION_CATALOG: Mapping[MutationId, MutationSpec] = MappingProxyType(
                 id=MutationId.BASIS_REVERSE_FEATURES,
                 encoder=EncoderKind.BASIS,
                 description="Inverte a ordem dos bits antes de preparar o circuito.",
-                violated_contract="O bit de posição i deve ser associado ao qubit i.",
+                violated_contract="O bit de posição i deve ser associado ao qubit n - 1 - i.",
                 witness=(1, 0),
                 unchanged_input=(1, 1),
                 activation="O vetor de bits precisa ser diferente de sua inversão.",
@@ -126,8 +126,8 @@ MUTATION_CATALOG: Mapping[MutationId, MutationSpec] = MappingProxyType(
             MutationSpec(
                 id=MutationId.BASIS_OMIT_FIRST_X,
                 encoder=EncoderKind.BASIS,
-                description="Omite a porta X destinada ao qubit q0.",
-                violated_contract="Um bit 1 na primeira posição deve preparar q0 em 1.",
+                description="Omite a porta X destinada ao primeiro bit, no qubit n - 1.",
+                violated_contract="Um bit 1 na primeira posição deve preparar o qubit n - 1 em 1.",
                 witness=(1, 0),
                 unchanged_input=(0, 1),
                 activation="O primeiro bit deve ser 1 para existir uma porta a omitir.",
@@ -157,7 +157,7 @@ MUTATION_CATALOG: Mapping[MutationId, MutationSpec] = MappingProxyType(
                 id=MutationId.ANGLE_REVERSE_FEATURES,
                 encoder=EncoderKind.ANGLE,
                 description="Inverte a associação dos ângulos aos qubits.",
-                violated_contract="O ângulo de posição i deve controlar o qubit i.",
+                violated_contract="O ângulo de posição i deve controlar o qubit n - 1 - i.",
                 witness=(0.5, 1.2),
                 unchanged_input=(0.5, 0.5),
                 activation="As posições trocadas devem produzir estados físicos diferentes.",
@@ -198,9 +198,9 @@ MUTATION_CATALOG: Mapping[MutationId, MutationSpec] = MappingProxyType(
             MutationSpec(
                 id=MutationId.AMPLITUDE_REVERSE_QUBIT_ORDER,
                 encoder=EncoderKind.AMPLITUDE,
-                description="Inverte a ordem lógica dos qubits após preparar as amplitudes.",
+                description="Inverte a ordem dos qubits após preparar as amplitudes.",
                 violated_contract=(
-                    "O vetor de amplitudes deve seguir a base lógica com q0 à esquerda."
+                    "Cada componente deve ocupar seu índice na ordem nativa do Qiskit."
                 ),
                 witness=(1.0, 2.0, 3.0, 4.0),
                 unchanged_input=(1.0, 1.0, 1.0, 1.0),
@@ -210,8 +210,10 @@ MUTATION_CATALOG: Mapping[MutationId, MutationSpec] = MappingProxyType(
             MutationSpec(
                 id=MutationId.AMPLITUDE_OMIT_ROOT_ROTATION,
                 encoder=EncoderKind.AMPLITUDE,
-                description="Omite a rotação RY da raiz da árvore, aplicada em q0.",
-                violated_contract="A raiz deve distribuir as amplitudes entre os ramos de q0.",
+                description="Omite a rotação RY da raiz da árvore, aplicada no qubit n - 1.",
+                violated_contract=(
+                    "A raiz deve distribuir as amplitudes entre os ramos do qubit n - 1."
+                ),
                 witness=(1.0, 1.0, 1.0, 1.0),
                 unchanged_input=(1.0, 1.0, 0.0, 0.0),
                 activation="A rotação da raiz deve alterar o estado além de uma fase global.",
@@ -229,14 +231,16 @@ CONTROL_CATALOG: Mapping[ControlId, ControlSpec] = MappingProxyType(
                 id=ControlId.BASIS_DOUBLE_X,
                 encoder=EncoderKind.BASIS,
                 witness=(1, 0),
-                description="Acrescenta duas portas X consecutivas em q0.",
+                description="Acrescenta duas portas X consecutivas no qubit do primeiro bit.",
                 proof="X aplicada duas vezes é a identidade: X X = I.",
             ),
             ControlSpec(
                 id=ControlId.ANGLE_FULL_TURN,
                 encoder=EncoderKind.ANGLE,
                 witness=(0.5, 1.2),
-                description="Acrescenta uma rotação RY de uma volta completa em q0.",
+                description=(
+                    "Acrescenta uma rotação RY de uma volta completa no qubit do primeiro ângulo."
+                ),
                 proof="RY(2 pi) = -I, portanto a composição muda só a fase global.",
             ),
             ControlSpec(
@@ -255,7 +259,7 @@ def _remove_operation_on_qubit(
     circuit: QuantumCircuit, operation_type: type[Gate], qubit_index: int
 ) -> None:
     """Remove só a primeira porta correspondente; preserva o circuito se ela não existir."""
-    # Conferir o alvo evita que a ausência de X em q0 leve à remoção de X em q1.
+    # Conferir o alvo evita remover a porta de outra feature quando a porta desejada não existe.
     # Exigir uma porta de um único qubit também preserva as rotações controladas.
     for position, instruction in enumerate(circuit.data):
         if (
@@ -287,15 +291,16 @@ def build_mutant(
         if mutation is MutationId.BASIS_REVERSE_FEATURES:
             return basis_encode(bits[::-1])
         circuit = basis_encode(bits)
-        _remove_operation_on_qubit(circuit, XGate, 0)
+        _remove_operation_on_qubit(circuit, XGate, circuit.num_qubits - 1)
         return circuit
 
     if encoder is EncoderKind.ANGLE:
         angles = validate_angle_input(values)
         if mutation is MutationId.ANGLE_REPLACE_RY_WITH_RX:
             circuit = QuantumCircuit(len(angles), name=mutation.value)
-            for qubit, angle in enumerate(angles):
-                circuit.rx(float(angle), qubit)
+            for index, angle in enumerate(angles):
+                # Só o eixo muda; a associação entre feature e qubit permanece a do encoder.
+                circuit.rx(float(angle), circuit.num_qubits - 1 - index)
             return circuit
         if mutation is MutationId.ANGLE_NEGATE_ANGLES:
             return angle_encode(-angles)
@@ -317,7 +322,7 @@ def build_mutant(
         for left in range(circuit.num_qubits // 2):
             circuit.swap(left, circuit.num_qubits - left - 1)
     else:
-        _remove_operation_on_qubit(circuit, RYGate, 0)
+        _remove_operation_on_qubit(circuit, RYGate, circuit.num_qubits - 1)
     return circuit
 
 
@@ -334,15 +339,16 @@ def build_control(
 
     if encoder is EncoderKind.BASIS:
         circuit = basis_encode(validate_basis_input(values))
-        circuit.x(0)
-        circuit.x(0)
+        first_qubit = circuit.num_qubits - 1
+        circuit.x(first_qubit)
+        circuit.x(first_qubit)
         return circuit
     if encoder is EncoderKind.ANGLE:
         angles = validate_angle_input(values)
         circuit = angle_encode(angles)
         # Uma porta separada preserva a volta completa quando somar 2*pi perderia o incremento.
         # RY(2*pi) = -I muda só a fase global neste contrato de preparação de estados.
-        circuit.ry(FULL_TURN_RADIANS, 0)
+        circuit.ry(FULL_TURN_RADIANS, circuit.num_qubits - 1)
         return circuit
     amplitudes = validate_amplitude_input(values)
     return amplitude_encode(-amplitudes)

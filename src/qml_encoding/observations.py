@@ -1,4 +1,4 @@
-"""Observações exatas de estados puros na ordem lógica dos encoders."""
+"""Observações exatas de estados puros na ordem nativa do Qiskit."""
 
 import math
 from enum import StrEnum
@@ -52,9 +52,10 @@ def validate_state(state: ArrayLike) -> NDArray[np.complex128]:
 
 
 def logical_statevector(circuit: QuantumCircuit) -> NDArray[np.complex128]:
-    """Aplica um circuito unitário ao estado zero e devolve amplitudes na ordem lógica.
+    """Aplica um circuito unitário ao estado zero e preserva a ordem nativa do Qiskit.
 
-    O vetor coloca q0 à esquerda. Conferir o operador inteiro também rejeita
+    O vetor segue |q(n-1) ... q0>, com q0 como bit menos significativo.
+    Conferir o operador inteiro também rejeita
     transformações não unitárias que preservem a norma apenas do estado zero.
     A matriz tem 4**n elementos, justificando o limite de cinco qubits neste helper.
     """
@@ -74,11 +75,7 @@ def logical_statevector(circuit: QuantumCircuit) -> NDArray[np.complex128]:
         raise ValueError("State observation requires a fully unitary circuit.")
 
     # Multiplicar a matriz por |0...0> seleciona sua primeira coluna.
-    raw_state = operator.data[:, 0]
-    axes = tuple(reversed(range(qubit_count)))
-    # Inverte os eixos: q0 tem o menor peso no vetor nativo do Qiskit e o maior na ordem lógica.
-    logical_state = raw_state.reshape((2,) * qubit_count).transpose(axes).reshape(-1)
-    return validate_state(logical_state)
+    return validate_state(operator.data[:, 0])
 
 
 def fidelity(expected: ArrayLike, actual: ArrayLike) -> float:
@@ -124,7 +121,7 @@ def phase_aligned_error(expected: ArrayLike, actual: ArrayLike) -> float:
 def probabilities(
     state: ArrayLike, basis: MeasurementBasis = MeasurementBasis.Z
 ) -> NDArray[np.float64]:
-    """Retorna probabilidades conjuntas ideais na mesma base, com q0 à esquerda.
+    """Retorna probabilidades conjuntas ideais na ordem |q(n-1) ... q0>.
 
     Para X ou Y, muda as coordenadas para Z antes de elevar os módulos ao quadrado.
     A distribuição é dos resultados conjuntos, não de cada qubit isolado nem de shots.

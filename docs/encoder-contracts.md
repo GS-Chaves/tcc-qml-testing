@@ -24,19 +24,21 @@ Basis aceita booleanos e números exatamente iguais a zero ou um. Angle e Amplit
 
 ## Ordem lógica dos qubits
 
-Em Basis e Angle, a posição `i` da entrada corresponde ao qubit `qi`. Em Amplitude, a posição `i` determina a amplitude do estado da base cujo índice binário é `i`; não há um qubit por feature. Na representação externa do projeto, a ordem é `|q0 q1 ... q(n-1)>`, com q0 como bit mais significativo. Assim, `[1, 0]` em Basis corresponde ao índice 2 do vetor lógico e ao estado `|10>`. Em Amplitude com dois qubits, as quatro posições correspondem a `|00>`, `|01>`, `|10>` e `|11>`.
+Em Basis e Angle, a posição `i` da entrada corresponde ao qubit `q(n-1-i)`, onde `n` é o número de qubits. Em Amplitude, a posição `j` determina a amplitude do estado da base cujo índice binário é `j`; não há um qubit por feature. A ordem é `|q(n-1) ... q1 q0>`, com q0 como bit menos significativo, conforme o TCC e o vetor nativo do Qiskit. Assim, `[1, 0]` em Basis aplica X em q1 e corresponde ao índice 2 do vetor de estado, `|10>`. Em Amplitude com dois qubits, as quatro posições correspondem a `|00>`, `|01>`, `|10>` e `|11>`.
 
-O Qiskit usa q0 como bit menos significativo ao indexar o vetor nativo. Por isso, [logical_statevector](../src/qml_encoding/observations.py) converte a ordem do resultado antes das comparações. Ler diretamente `Statevector.data` e compará-lo ao vetor lógico sem essa conversão criaria um falso defeito. Diagramas de circuito, posição do qubit e ordem dos bits no resultado são convenções distintas. A [documentação de ordem de bits do Qiskit](https://quantum.cloud.ibm.com/docs/en/guides/bit-ordering) descreve essa diferença.
+O helper [logical_statevector](../src/qml_encoding/observations.py) preserva a ordem nativa, também usada por `Statevector.from_instruction(circuit).data`. Os dois resultados podem ser comparados diretamente às referências do projeto. Medindo cada qubit no bit clássico de mesma posição, Basis `[1, 0]` também produz a chave `10` nas contagens. Diagramas de circuito, posição do qubit e ordem dos bits no resultado são convenções distintas: q0 aparece no topo do diagrama padrão e à direita do ket. A [documentação de ordem de bits do Qiskit](https://quantum.cloud.ibm.com/docs/en/guides/bit-ordering) descreve essa diferença.
+
+Os relatórios identificam esta convenção por `CONTRACT_VERSION = "2.0"` e `CATALOG_VERSION = "2.0"`. Nas versões 1.0, os encoders usavam q0 como primeiro fator lógico e o helper invertia a ordem do vetor nativo. O formato dos relatórios permanece na versão 1.0; a versão do contrato distingue o significado das operações e dos qubits registrados.
 
 ## Basis
 
-`basis_encode(bits)` aceita de um a cinco bits exatos. Para cada bit 1, aplica X no qubit de mesma posição. O resultado esperado é o estado da base computacional indicado pelo vetor: `[1, 0, 1]` prepara `|101>`.
+`basis_encode(bits)` aceita de um a cinco bits exatos. Para cada bit 1 na posição `i`, aplica X em `q(n-1-i)`. O resultado esperado é o estado da base computacional indicado pelo vetor: `[1, 0, 1]` prepara `|101>`.
 
 Não se aceitam arredondamento, limiarização nem interpretação de texto como número. Por exemplo, `0.999` não significa 1 e a string `"1"` não significa um bit. O oráculo calcula o índice binário correspondente e constrói um vetor com uma única amplitude igual a 1.
 
 ## Angle
 
-`angle_encode(angles)` aceita de um a cinco reais finitos em radianos. A posição `i` determina exatamente uma porta `RY(angles[i])` em `qi`, a partir de zero. A especificação por qubit é:
+`angle_encode(angles)` aceita de um a cinco reais finitos em radianos. A posição `i` determina exatamente uma porta `RY(angles[i])` em `q(n-1-i)`, a partir de zero. A especificação por qubit é:
 
 ```text
 RY(theta)|0> = cos(theta/2)|0> + sin(theta/2)|1>
@@ -52,7 +54,7 @@ Qualquer real que permaneça finito após a conversão para `float64` pode ser u
 
 O estado esperado contém os valores divididos pela norma euclidiana, preservando sinais e posições. Por exemplo, `[1, -2, 3]` prepara `[1, -2, 3, 0] / sqrt(14)`. Acrescentar zeros não altera a norma; normalizar antes ou depois desse preenchimento produz o mesmo estado matemático.
 
-A implementação usa uma árvore de rotações. A raiz em q0 distribui o peso entre as duas metades do vetor. As rotações condicionadas seguintes distribuem cada ramo. Nas folhas, `atan2` considera os sinais dos dois coeficientes. Portas X permitem condicionar uma rotação a controles em zero. A raiz é representada explicitamente mesmo quando seu ângulo vale zero; isso permite identificar sua omissão pelo significado da operação.
+A implementação usa uma árvore de rotações. A raiz em `q(n-1)` distribui o peso entre as duas metades do vetor. As rotações condicionadas seguintes distribuem cada ramo, seguindo os qubits em ordem decrescente até q0. Nas folhas, `atan2` considera os sinais dos dois coeficientes. Portas X permitem condicionar uma rotação a controles em zero. A raiz é representada explicitamente mesmo quando seu ângulo vale zero; isso permite identificar sua omissão pelo significado da operação.
 
 A normalização primeiro divide pelo maior módulo e depois calcula a norma do vetor escalado. Isso evita que a soma direta dos quadrados de valores como `1e308` transborde ou que a de valores como `1e-300` se torne zero. O oráculo segue outro caminho: usa aritmética decimal de 80 dígitos para a norma, sem importar a normalização do encoder. O resultado final continua sendo convertido para precisão dupla; amplitudes de magnitude inferior ao que essa representação comporta podem se tornar zero.
 
@@ -65,7 +67,7 @@ Os dez identificadores pertencem a `MutationId` e o encoder pertence a `EncoderK
 Os dois mutantes de Basis são:
 
 - `BASIS_REVERSE_FEATURES`: troca a associação entre bits e qubits. `[1, 0]` revela o defeito; uma entrada simétrica, como `[1, 1]`, não o revela.
-- `BASIS_OMIT_FIRST_X`: remove a porta X de q0, se houver. A primeira posição precisa ser 1 para que a omissão altere a preparação.
+- `BASIS_OMIT_FIRST_X`: remove a porta X de `q(n-1)`, se houver. A primeira posição precisa ser 1 para que a omissão altere a preparação.
 
 Os cinco mutantes de Angle são:
 
@@ -79,13 +81,13 @@ Os três mutantes de Amplitude são:
 
 - `AMPLITUDE_ABSOLUTE_VALUES`: descarta os sinais. Vetores com sinais mistos podem mudar de estado sem mudar a distribuição em Z. Se todos os valores não nulos forem negativos, a mudança é apenas de fase global.
 - `AMPLITUDE_REVERSE_QUBIT_ORDER`: acrescenta SWAPs que invertem a ordem lógica dos qubits. Isso permuta os bits dos índices das amplitudes; não é a operação de inverter a lista de features. Vetores invariantes sob essa permutação não revelam o defeito.
-- `AMPLITUDE_OMIT_ROOT_ROTATION`: remove a RY de q0 que distribui os pesos iniciais. As demais rotações permanecem. Remover uma raiz com ângulo zero não altera o estado.
+- `AMPLITUDE_OMIT_ROOT_ROTATION`: remove a RY de `q(n-1)` que distribui os pesos iniciais. As demais rotações permanecem. Remover uma raiz com ângulo zero não altera o estado.
 
 Uma testemunha demonstra não equivalência do mutante, porque fornece um contraexemplo ao contrato. Um caso em que ele preserva o estado não prova equivalência geral. Esses defeitos foram construídos para o experimento; ainda não estão associados a incidentes reais de bibliotecas ou aplicações.
 
 ## Controles equivalentes
 
-`ControlId` e `build_control` mantêm os controles separados dos defeitos. `BASIS_DOUBLE_X` acrescenta duas portas X em q0, cuja composição é a identidade. `ANGLE_FULL_TURN` acrescenta uma RY de 2 pi, que muda somente a fase global. A composição evita o arredondamento de uma soma feita diretamente sobre um ângulo muito grande. `AMPLITUDE_GLOBAL_SIGN` troca o sinal de todas as features e produz o mesmo estado físico após normalização.
+`ControlId` e `build_control` mantêm os controles separados dos defeitos. `BASIS_DOUBLE_X` acrescenta duas portas X em `q(n-1)`, associado à primeira feature, cuja composição é a identidade. `ANGLE_FULL_TURN` acrescenta uma RY de 2 pi nesse mesmo qubit, que muda somente a fase global. A composição evita o arredondamento de uma soma feita diretamente sobre um ângulo muito grande. `AMPLITUDE_GLOBAL_SIGN` troca o sinal de todas as features e produz o mesmo estado físico após normalização.
 
 Essa equivalência vale para o contrato de preparação de estados a partir de zero e para observações físicas desses estados. Não afirma igualdade das matrizes dos circuitos em qualquer estado de entrada. Em particular, ao tornar uma operação controlada, uma fase antes global pode se tornar relativa entre os ramos de controle. Tal uso exige um contrato e uma qualificação próprios.
 
@@ -93,7 +95,7 @@ Controles equivalentes não entram no denominador de um mutation score. Uma reje
 
 ## O que a qualificação observa
 
-`logical_statevector` constrói a matriz completa com `Operator(circuit)`, verifica sua unitariedade e extrai a primeira coluna, correspondente à aplicação sobre `|0...0>`. Depois converte o vetor para a ordem lógica do projeto. Circuitos com bits clássicos ou operações não unitárias são rejeitados, inclusive quando a operação está dentro de uma instrução composta.
+`logical_statevector` constrói a matriz completa com `Operator(circuit)`, verifica sua unitariedade e extrai a primeira coluna, correspondente à aplicação sobre `|0...0>`. O vetor preserva a ordem nativa do Qiskit, que coincide com a ordem lógica do projeto. Circuitos com bits clássicos ou operações não unitárias são rejeitados, inclusive quando a operação está dentro de uma instrução composta.
 
 A matriz completa armazena `4^n` números complexos, enquanto um vetor de estado armazena `2^n`. Esse custo de observação é adequado ao limite de cinco qubits desta entrega, mas não representa o custo de executar o encoder em hardware nem o de um simulador que mantém apenas o vetor de estado. A verificação de unitariedade também realiza cálculos sobre essa matriz.
 
