@@ -45,7 +45,9 @@ def test_generation_has_explicit_bounds(seed, count):
 def test_report_qualifies_baseline_mutant_witnesses_and_equivalent_controls():
     report = run_qualification(cases_per_size=0)
     assert report["summary"]["qualified"]
-    assert report["summary"]["cases_by_category"]["mutant_witness"] == 10
+    assert report["summary"]["cases_by_category"]["mutant_witness"] == len(
+        mutations.MUTATION_CATALOG
+    )
     assert report["summary"]["cases_by_category"]["equivalent_control"] == 3
     assert report["configuration"]["shots"] is None
     assert all(record["status"] == ExecutionStatus.SUCCESS for record in report["records"])

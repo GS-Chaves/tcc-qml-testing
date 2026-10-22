@@ -9,10 +9,13 @@ from qiskit.quantum_info import Statevector
 
 from qml_encoding.encoders.validation import NumericVector
 from qml_encoding.mutations import (
+    ALL_MUTATION_CATALOG,
+    CONTRACT_MUTATION_CATALOG,
     CONTROL_CATALOG,
     FIRST_ANGLE_OFFSET_RADIANS,
     FIRST_ANGLE_SCALE_FACTOR,
     MUTATION_CATALOG,
+    MUTATION_CATEGORIES,
     ControlId,
     EncoderKind,
     EvidenceOrigin,
@@ -38,15 +41,18 @@ EXPECTED_STATE = {
 
 def test_catalog_covers_all_ids_with_immutable_evidence() -> None:
     """Confere a completude e a imutabilidade das evidências do catálogo."""
-    assert set(MUTATION_CATALOG) == set(MutationId)
+    assert set(ALL_MUTATION_CATALOG) == set(MutationId)
+    assert set(MUTATION_CATEGORIES) == set(MutationId)
+    assert set(MUTATION_CATALOG).isdisjoint(CONTRACT_MUTATION_CATALOG)
     assert set(CONTROL_CATALOG) == set(ControlId)
-    for mutation_id, specification in MUTATION_CATALOG.items():
+    for mutation_id, specification in ALL_MUTATION_CATALOG.items():
         assert specification.id is mutation_id
         assert specification.origin is EvidenceOrigin.SYNTHETIC
         assert specification.description
         assert specification.violated_contract
         assert specification.activation
         assert specification.interpretation
+        assert MUTATION_CATEGORIES[mutation_id]
     with pytest.raises(TypeError):
         MUTATION_CATALOG[MutationId.BASIS_REVERSE_FEATURES] = MUTATION_CATALOG[  # type: ignore[index]
             MutationId.BASIS_REVERSE_FEATURES
@@ -67,7 +73,7 @@ def test_each_mutant_has_a_non_equivalent_witness(specification: MutationSpec) -
     assert not {"reset", "measure"}.intersection(circuit.count_ops())
 
 
-@pytest.mark.parametrize("specification", MUTATION_CATALOG.values(), ids=lambda item: item.id)
+@pytest.mark.parametrize("specification", ALL_MUTATION_CATALOG.values(), ids=lambda item: item.id)
 def test_documented_unchanged_inputs_preserve_the_state(specification: MutationSpec) -> None:
     """Evita tratar uma entrada que não distingue o mutante como prova de equivalência."""
     assert specification.unchanged_input is not None
@@ -76,6 +82,23 @@ def test_documented_unchanged_inputs_preserve_the_state(specification: MutationS
         build_mutant(specification.encoder, specification.unchanged_input, specification.id)
     )
     assert fidelity(expected, actual) == pytest.approx(1.0, abs=1e-12)
+
+
+@pytest.mark.parametrize(
+    "specification", CONTRACT_MUTATION_CATALOG.values(), ids=lambda item: item.id
+)
+def test_contract_mutants_reject_witnesses_accepted_by_independent_oracles(
+    specification: MutationSpec,
+) -> None:
+    """Uma entrada válida indevidamente rejeitada é falha de contrato, não estado comparável."""
+    expected = EXPECTED_STATE[specification.encoder](specification.witness)
+    assert np.linalg.norm(expected) == pytest.approx(1.0)
+    values = np.asarray(specification.witness, dtype=float)
+    original = values.copy()
+    values.flags.writeable = False
+    with pytest.raises(ValueError, match="Injected defect"):
+        build_mutant(specification.encoder, values, specification.id)
+    np.testing.assert_array_equal(values, original)
 
 
 @pytest.mark.parametrize(
@@ -171,7 +194,7 @@ def test_control_rejects_strings_and_cross_encoder_ids_before_input_validation()
         build_control(EncoderKind.BASIS, invalid_input, ControlId.ANGLE_FULL_TURN)
 
 
-@pytest.mark.parametrize("specification", MUTATION_CATALOG.values(), ids=lambda item: item.id)
+@pytest.mark.parametrize("specification", ALL_MUTATION_CATALOG.values(), ids=lambda item: item.id)
 def test_each_mutation_rejects_nonfinite_original_input(specification: MutationSpec) -> None:
     """Impede que a transformação esconda uma entrada originalmente inválida."""
     values = list(specification.witness)
@@ -248,3 +271,50 @@ def test_omitted_root_rotation_preserves_conditional_rotations(qubit_count: int)
     expected = np.zeros(len(values))
     expected[:midpoint] = values[:midpoint] / np.linalg.norm(values[:midpoint])
     np.testing.assert_allclose(actual, expected, atol=1e-12)
+
+
+@pytest.mark.parametrize("qubit_count", range(1, 6))
+def test_last_x_omission_covers_the_final_feature(qubit_count: int) -> None:
+    bits = [1] * qubit_count
+    actual = logical_statevector(
+        build_mutant(EncoderKind.BASIS, bits, MutationId.BASIS_OMIT_LAST_X)
+    )
+    assert fidelity(expected_basis([*bits[:-1], 0]), actual) == pytest.approx(1.0)
+
+
+@pytest.mark.parametrize("dimension", range(1, 6))
+def test_middle_rotation_omission_reaches_interior_features(dimension: int) -> None:
+    angles = [0.3 + 0.2 * index for index in range(dimension)]
+    expected_angles = angles.copy()
+    expected_angles[dimension // 2] = 0.0
+    actual = logical_statevector(
+        build_mutant(EncoderKind.ANGLE, angles, MutationId.ANGLE_OMIT_MIDDLE_ROTATION)
+    )
+    assert fidelity(expected_angle(expected_angles), actual) == pytest.approx(1.0)
+
+
+def test_unit_conversion_applies_to_all_features() -> None:
+    angles = (0.3, -0.7, 1.1)
+    actual = logical_statevector(
+        build_mutant(EncoderKind.ANGLE, angles, MutationId.ANGLE_DEGREES_TO_RADIANS)
+    )
+    assert fidelity(expected_angle(np.deg2rad(angles)), actual) == pytest.approx(1.0)
+
+
+@pytest.mark.parametrize("dimension", range(2, 33))
+def test_padding_defect_moves_zeros_only_when_padding_exists(dimension: int) -> None:
+    values = np.arange(1, dimension + 1, dtype=float)
+    padding = (1 << (dimension - 1).bit_length()) - dimension
+    actual = logical_statevector(
+        build_mutant(EncoderKind.AMPLITUDE, values, MutationId.AMPLITUDE_PREPEND_PADDING)
+    )
+    expected = np.concatenate((np.zeros(padding), values))
+    expected /= np.linalg.norm(expected)
+    assert fidelity(expected, actual) == pytest.approx(1.0)
+
+
+def test_dropped_component_can_also_reject_an_otherwise_valid_vector() -> None:
+    values = (0.0, 0.0, 1.0)
+    assert np.linalg.norm(expected_amplitude(values)) == pytest.approx(1.0)
+    with pytest.raises(ValueError, match="nonzero"):
+        build_mutant(EncoderKind.AMPLITUDE, values, MutationId.AMPLITUDE_DROP_LAST_COMPONENT)

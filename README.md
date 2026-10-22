@@ -12,13 +12,13 @@ O título e a pergunta vêm do documento `Tema-do-TCC.txt` e ainda são provisó
 
 ## Estado do projeto
 
-O projeto contém implementações de Basis, Angle e Amplitude em Qiskit, dez mutantes controlados, três controles equivalentes e um procedimento de qualificação em simulação ideal. O ambiente usa Python 3.13 e dependências registradas em `uv.lock`.
+O projeto contém implementações de Basis, Angle e Amplitude em Qiskit, 17 mutantes sintéticos, três controles equivalentes, as suítes S1/S2/S3 e um executor de campanha em simulação ideal. O ambiente usa Python 3.13 e dependências registradas em `uv.lock`.
 
 O [README dos encoders](src/qml_encoding/encoders/README.md) explica o uso. Os [contratos](docs/encoder-contracts.md) documentam as representações, os defeitos e as condições das evidências. A [avaliação da POC original](docs/encoder-poc-review.md) registra os problemas identificados antes desta implementação.
 
 Os circuitos seguem a ordem de qubits do TCC e do vetor nativo do Qiskit: em Basis e Angle, a entrada de índice `i` atua em `q(n-1-i)`; em Amplitude, a componente de índice `j` ocupa a amplitude de índice `j`. Por exemplo, Basis `[1, 0]` aplica X em q1 e prepara `|10>`, com vetor `[0, 0, 1, 0]`, diretamente em `Statevector.from_instruction` e em `logical_statevector`.
 
-A qualificação verifica os objetos que serão usados na pesquisa. Estratégias de teste, datasets e protocolo de comparação experimental ainda precisam ser definidos.
+A qualificação verifica os objetos usados na pesquisa. A comparação usa exemplos fixos (S1), entradas geradas com classes estruturadas e sorteio uniforme (S2) e relações metamórficas (S3). O executor registra planos pareados, orçamento de chamadas, elegibilidade por dimensão e controles. O [guia das suítes](docs/suites-s1-s2-s3.md) descreve suas regras; o [guia da campanha](docs/campanha_experimental.md) explica a coleta e os artefatos. A validação do mecanismo e uma execução de piloto não substituem a avaliação final do TCC.
 
 ## Organização
 
@@ -28,6 +28,7 @@ A monografia é escrita no **Overleaf**. O código e os materiais de apoio ficam
 | --- | --- |
 | `src/` | Código do projeto. |
 | `tests/` | Testes e verificações das implementações. |
+| `configs/` | Configuração do piloto e configuração final produzida pela calibração. |
 | `experiments/` | Configurações, execução e registros dos experimentos. |
 | `docs/` | [Protocolo experimental](docs/metodologia_experimental.md), [guia da fundamentação](docs/pesquisa_fundamentacao.md), registro das buscas e documentação do projeto. |
 | `docs/articles/` | [Artigos e fichamentos](docs/articles/README.md), com uma pasta por artigo. |
@@ -53,7 +54,7 @@ instalados no computador.
 Na raiz do repositório, construa a imagem e execute a qualificação:
 
 ```sh
-docker compose build
+docker compose build --build-arg SOURCE_COMMIT="$(git rev-parse HEAD)"
 docker compose run --rm app
 ```
 
@@ -85,10 +86,43 @@ Após alterar código, testes ou dependências, execute `docker compose build` n
 A imagem usa Python 3.13 e instala as dependências de execução e desenvolvimento
 do `uv.lock` com `uv sync --frozen`. O Dockerfile segue a
 [integração oficial do uv com Docker](https://docs.astral.sh/uv/guides/integration/docker/).
-O histórico Git fica fora da imagem: os campos `git_commit`, `git_branch` e
-`git_dirty` dos relatórios serão `null`. A proveniência registra as versões do
-ambiente e os hashes dos arquivos Python do pacote; nesse modo, não inclui hashes
-dos testes, do `pyproject.toml`, do `uv.lock` ou de `.python-version`.
+O histórico Git fica fora da imagem. O argumento `SOURCE_COMMIT` informa a revisão
+de origem no build, registrada em `source_revision.json`; os hashes das fontes
+identificam o conteúdo efetivamente executado. Um commit informado não comprova
+que o checkout estava limpo. Os campos de proveniência indisponíveis permanecem
+explicitamente ausentes ou nulos no manifesto.
+
+### Campanha: piloto, calibração e avaliação final
+
+O piloto usa cinco sementes, teto de 12 chamadas por suíte e estrato, e timeout
+de dez segundos por tentativa, conforme `configs/campaign-pilot.json`. Cada
+execução exige uma pasta nova ou vazia. S3 consome duas chamadas por par
+aplicável; S1 pode esgotar sua lista antes do teto. Os custos efetivos ficam
+registrados, sem duplicar casos fixos para completar o orçamento.
+
+```sh
+docker compose run --rm app run-campaign \
+  --config configs/campaign-pilot.json --output experiments/campaign/pilot
+docker compose run --rm app calibrate-campaign \
+  --pilot experiments/campaign/pilot --output configs/campaign-final.json
+docker compose run --rm app run-campaign \
+  --config configs/campaign-final.json --pilot experiments/campaign/pilot \
+  --output experiments/campaign/final
+```
+
+O Compose monta `configs/`, preservando a configuração calibrada fora do container.
+A calibração exige um piloto completo e gera a configuração congelada com sementes
+diferentes, acompanhada de `campaign-final.decision.json`. A execução final exige
+o diretório do piloto, confere seu manifesto, recalcula a decisão de calibração e
+verifica a igualdade de fontes e ambiente. Revise a decisão e suas justificativas
+antes da coleta. Mudanças no protocolo exigem novo piloto e nova configuração,
+preservando a execução anterior; os resultados finais não orientam esses ajustes.
+
+Os artefatos incluem configuração, manifesto, elegibilidade, planos, resultados
+por chamada e tentativa, além dos relatórios derivados. Consulte
+[campanha experimental](docs/campanha_experimental.md) para os critérios de
+completude e interpretação. Os comandos descrevem o fluxo reproduzível; a
+existência deles não comprova que uma execução foi concluída ou validada.
 
 ### Com Python local
 
@@ -104,7 +138,7 @@ uv build
 uv run qualify-encoders --output experiments/encoder-qualification/my-run
 ```
 
-O último comando exige uma pasta nova e produz evidências em JSON e CSV. O manifesto final contém os hashes dos arquivos. O código de saída é 1 quando a qualificação falha. Uma execução anterior não é sobrescrita.
+O último comando exige uma pasta nova e produz evidências em JSON e CSV. O manifesto final contém os hashes dos arquivos. O código de saída é 1 quando a qualificação falha. Uma execução anterior não é sobrescrita. Para a campanha local, use `uv run run-campaign` e `uv run calibrate-campaign` com os mesmos argumentos do exemplo Docker.
 
 Registrar as decisões metodológicas e técnicas em `docs/`. Novos experimentos devem documentar as dependências e os comandos necessários para reproduzi-los.
 
@@ -116,13 +150,14 @@ Cada execução deve registrar a configuração, a versão do código, o ambient
 - Comparação das suítes conforme as métricas e o protocolo, após os ajustes do piloto.
 - Relatório ou roteiro que relacione os tipos de falha à detecção observada em cada suíte.
 
-As entregas estão previstas no planejamento e dependem da implementação e da validação do protocolo no piloto.
+O código implementa o mecanismo das entregas; as conclusões comparativas dependem da validação do protocolo, do piloto e da coleta final registrada.
 
 ## Metodologia e próximos passos
 
 - Avaliar a representatividade do catálogo sintético e decidir se o recorte inicial de três encoders e até cinco qubits deve ser ampliado.
-- Selecionar as estratégias de teste e as métricas de avaliação.
-- Definir o protocolo experimental sobre a base já qualificada e decidir sobre integrações com ferramentas de teste.
-- Esclarecer se o ruído quântico fará parte dos experimentos e como será distinguido de defeitos na implementação da codificação de dados.
+- Validar os controles, a completude dos dados e os limites de orçamento e timeout no piloto.
+- Congelar a configuração final, mantendo sementes distintas do piloto e justificativas para os parâmetros.
+- Analisar detecção e custo por encoder, dimensão e família, com comparação pareada entre S2/S3 e eficácia fixa de S1.
+- Delimitar as conclusões à simulação ideal e ao catálogo sintético; ruído e hardware exigem outro protocolo.
 
-O piloto deve definir o catálogo de mutantes, a configuração dos geradores, as versões das dependências, as tolerâncias, os orçamentos e o número de repetições. Essas escolhas precisam estar registradas e fixadas antes da avaliação final. O planejamento registra 18/10/2026 como prazo de conclusão do TCC.
+O piloto deve apoiar a revisão do catálogo, dos geradores, das tolerâncias, do orçamento e das repetições. Essas escolhas precisam estar registradas e fixadas antes da avaliação final, preservando as evidências de qualquer alteração.

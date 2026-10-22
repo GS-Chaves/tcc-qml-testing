@@ -3,3 +3,4 @@ services:
     build: .
     volumes:
       - ./experiments:/app/experiments
+      - ./configs:/app/configs

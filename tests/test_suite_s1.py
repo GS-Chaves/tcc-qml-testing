@@ -57,3 +57,48 @@ def test_catalog_witnesses_reveal_their_mutants_against_the_oracle(mutation_id):
     assert score < 1.0 - 1e-9, (
         f"A testemunha de {mutation_id.value} não revelou o mutante pela fidelidade."
     )
+
+
+def test_s1_covers_every_declared_stratum_without_duplicate_inputs():
+    """A cobertura deve ser real: repetição de uma entrada não aumenta sua variedade."""
+    expected_sizes = {
+        EncoderKind.BASIS: {1, 2, 3, 4},
+        EncoderKind.ANGLE: {1, 2, 3, 4},
+        EncoderKind.AMPLITUDE: {2, 3, 4, 5, 8, 9, 16},
+    }
+    for encoder, sizes in expected_sizes.items():
+        assert {len(case.values) for case in S1_CASES if case.encoder is encoder} == sizes
+        for size in sizes:
+            cases = [
+                case for case in S1_CASES if case.encoder is encoder and len(case.values) == size
+            ]
+            required = 2 if encoder is EncoderKind.BASIS and size == 1 else 4
+            assert len(cases) >= required
+            assert len({case.values for case in cases}) == len(cases)
+            assert all(case.note and case.class_label != "fixed" for case in cases)
+            assert len({case.class_label for case in cases}) == len(cases)
+
+
+def test_s1_has_positional_variation_in_every_nontrivial_basis_stratum():
+    for size in (2, 3, 4):
+        values = [
+            case.values
+            for case in S1_CASES
+            if case.encoder is EncoderKind.BASIS and len(case.values) == size
+        ]
+        assert (1.0,) + (0.0,) * (size - 1) in values
+        assert (0.0,) * (size - 1) + (1.0,) in values
+        assert any(value != tuple(reversed(value)) for value in values)
+
+
+def test_s1_exercises_signed_sparse_and_scaled_amplitudes_in_every_stratum():
+    for size in (2, 3, 4, 5, 8, 9, 16):
+        cases = [
+            case
+            for case in S1_CASES
+            if case.encoder is EncoderKind.AMPLITUDE and len(case.values) == size
+        ]
+        assert any(sum(value != 0 for value in case.values) == 1 for case in cases)
+        assert any(min(case.values) < 0 < max(case.values) for case in cases)
+        assert any(max(abs(value) for value in case.values) >= 1e150 for case in cases)
+        assert any(0 < max(abs(value) for value in case.values) <= 1e-150 for case in cases)

@@ -1,6 +1,6 @@
 # Contratos e qualificação dos encoders
 
-Esta implementação fornece os encoders e mutantes usados como objetos de estudo do TCC. O contrato descreve a representação esperada; a qualificação verifica a implementação de referência e demonstra que cada mutante possui ao menos uma entrada que viola esse contrato. A comparação experimental entre estratégias de teste exige um protocolo adicional.
+Esta implementação fornece os encoders e mutantes usados como objetos de estudo do TCC. O contrato descreve a representação esperada; a qualificação verifica a implementação de referência e as evidências dos mutantes. A elegibilidade é determinada separadamente em cada dimensão. A comparação entre S1/S2/S3 é executada por `qml_encoding.campaign`, conforme o [protocolo experimental](metodologia_experimental.md).
 
 O recorte acompanha a [fundamentação do projeto](pesquisa_fundamentacao.md): correção da representação de dados na interface entre preparação clássica e circuito quântico. Executar sem exceção e produzir norma unitária são condições necessárias, mas não demonstram que o dado foi representado corretamente.
 
@@ -28,7 +28,7 @@ Em Basis e Angle, a posição `i` da entrada corresponde ao qubit `q(n-1-i)`, on
 
 O helper [logical_statevector](../src/qml_encoding/observations.py) preserva a ordem nativa, também usada por `Statevector.from_instruction(circuit).data`. Os dois resultados podem ser comparados diretamente às referências do projeto. Medindo cada qubit no bit clássico de mesma posição, Basis `[1, 0]` também produz a chave `10` nas contagens. Diagramas de circuito, posição do qubit e ordem dos bits no resultado são convenções distintas: q0 aparece no topo do diagrama padrão e à direita do ket. A [documentação de ordem de bits do Qiskit](https://quantum.cloud.ibm.com/docs/en/guides/bit-ordering) descreve essa diferença.
 
-Os relatórios identificam esta convenção por `CONTRACT_VERSION = "2.0"` e `CATALOG_VERSION = "2.0"`. Nas versões 1.0, os encoders usavam q0 como primeiro fator lógico e o helper invertia a ordem do vetor nativo. O formato dos relatórios permanece na versão 1.0; a versão do contrato distingue o significado das operações e dos qubits registrados.
+Os relatórios identificam esta convenção por `CONTRACT_VERSION = "2.0"`. O catálogo ampliado usa `CATALOG_VERSION = "3.0"`. Nas versões 1.0, os encoders usavam q0 como primeiro fator lógico e o helper invertia a ordem do vetor nativo. O formato da qualificação permanece na versão 1.0; a versão do contrato distingue o significado das operações e dos qubits registrados.
 
 ## Basis
 
@@ -62,28 +62,69 @@ Nesta entrega, o circuito é construído com portas explícitas, sem `Initialize
 
 ## Catálogo de defeitos
 
-Os dez identificadores pertencem a `MutationId` e o encoder pertence a `EncoderKind`. A API `build_mutant` exige esses enums e recusa a combinação de um mutante com outro encoder antes de processar os dados. `MutationSpec` e o catálogo são imutáveis. Cada registro contém descrição, contrato violado, testemunha, exemplo de entrada inativa, condição de ativação, interpretação e origem `EvidenceOrigin.SYNTHETIC`.
+Os 17 identificadores pertencem a `MutationId` e o encoder pertence a `EncoderKind`. A API `build_mutant` exige esses enums e recusa a combinação de um mutante com outro encoder antes de processar os dados. `MutationSpec` e os catálogos são imutáveis. Cada registro contém descrição, contrato violado, testemunha, exemplo de entrada inativa, condição de ativação, interpretação e origem `EvidenceOrigin.SYNTHETIC`.
 
-Os dois mutantes de Basis são:
+`MUTATION_CATALOG` reúne 15 defeitos com testemunhas que produzem estados distintos. `CONTRACT_MUTATION_CATALOG` reúne dois defeitos cuja testemunha é a rejeição indevida de uma entrada válida. `ALL_MUTATION_CATALOG` é a união usada na campanha. `MUTATION_CATEGORIES` identifica famílias para análise: ordem de características, omissão de porta, eixo de rotação, sinais relativos, parâmetro de ângulo, unidade de ângulo, validação de entrada, padding e omissão de característica. A separação dos catálogos preserva a qualificação histórica por fidelidade sem tentar atribuir fidelidade a uma execução que lançou exceção.
+
+Os três mutantes de Basis são:
 
 - `BASIS_REVERSE_FEATURES`: troca a associação entre bits e qubits. `[1, 0]` revela o defeito; uma entrada simétrica, como `[1, 1]`, não o revela.
 - `BASIS_OMIT_FIRST_X`: remove a porta X de `q(n-1)`, se houver. A primeira posição precisa ser 1 para que a omissão altere a preparação.
+- `BASIS_OMIT_LAST_X`: remove a porta X de q0 quando o último bit é 1. Exercita a posição final; em n=1 é uma duplicata exata de omitir o primeiro X e fica fora do denominador desse estrato.
 
-Os cinco mutantes de Angle são:
+Os oito mutantes de Angle são:
 
 - `ANGLE_REPLACE_RY_WITH_RX`: muda o eixo de todas as rotações. Em entradas como `[0.5, 1.2]`, altera o estado e preserva as probabilidades em Z.
 - `ANGLE_NEGATE_ANGLES`: troca o sinal de todos os ângulos. Pode alterar fases relativas sem alterar as probabilidades em Z. Ângulos nulos não ativam o defeito.
 - `ANGLE_REVERSE_FEATURES`: troca a posição das features. Valores iguais, ou estados locais equivalentes, podem ocultar a troca.
 - `ANGLE_SCALE_FIRST_ANGLE`: multiplica o primeiro ângulo por `FIRST_ANGLE_SCALE_FACTOR`, atualmente 2. Zero não ativa a transformação. Se a multiplicação gerar infinito, a validação rejeita o resultado e essa execução precisa ser registrada como rejeitada.
 - `ANGLE_OFFSET_FIRST_ANGLE`: soma `FIRST_ANGLE_OFFSET_RADIANS`, atualmente 0,05, ao primeiro ângulo. É uma perturbação pequena, com testemunha não equivalente, mas pode desaparecer por arredondamento em valores muito grandes.
+- `ANGLE_OMIT_MIDDLE_ROTATION`: omite a rotação da característica de índice `len(angles)//2`; nas dimensões 3 a 5 atinge uma posição interna. Um ângulo zero nessa posição torna a omissão inativa.
+- `ANGLE_DEGREES_TO_RADIANS`: multiplica todos os valores por π/180, como se a entrada estivesse em graus. O contrato já recebe radianos; o vetor zero não revela a conversão indevida.
+- `ANGLE_REJECT_NEGATIVE`: rejeita qualquer ângulo negativo. É um defeito de aceitação, com testemunha válida na própria faixa `[-π,π]` da campanha; pertence a `CONTRACT_MUTATION_CATALOG`.
 
-Os três mutantes de Amplitude são:
+Os seis mutantes de Amplitude são:
 
 - `AMPLITUDE_ABSOLUTE_VALUES`: descarta os sinais. Vetores com sinais mistos podem mudar de estado sem mudar a distribuição em Z. Se todos os valores não nulos forem negativos, a mudança é apenas de fase global.
 - `AMPLITUDE_REVERSE_QUBIT_ORDER`: acrescenta SWAPs que invertem a ordem lógica dos qubits. Isso permuta os bits dos índices das amplitudes; não é a operação de inverter a lista de features. Vetores invariantes sob essa permutação não revelam o defeito.
 - `AMPLITUDE_OMIT_ROOT_ROTATION`: remove a RY de `q(n-1)` que distribui os pesos iniciais. As demais rotações permanecem. Remover uma raiz com ângulo zero não altera o estado.
+- `AMPLITUDE_PREPEND_PADDING`: coloca os zeros antes das características. Altera índices em dimensões não potência de dois e é equivalente ao original quando não há padding.
+- `AMPLITUDE_DROP_LAST_COMPONENT`: substitui a última componente por zero. Pode alterar o estado ou rejeitar indevidamente o vetor quando só essa componente é não nula. Uma última componente já nula torna a transformação inativa.
+- `AMPLITUDE_REJECT_NON_POWER_TWO`: exige indevidamente dimensão potência de dois. Rejeita entradas que deveriam receber padding; pertence a `CONTRACT_MUTATION_CATALOG`.
 
 Uma testemunha demonstra não equivalência do mutante, porque fornece um contraexemplo ao contrato. Um caso em que ele preserva o estado não prova equivalência geral. Esses defeitos foram construídos para o experimento; ainda não estão associados a incidentes reais de bibliotecas ou aplicações.
+
+A ampliação preserva os dez defeitos anteriores e acrescenta localização interna/final, confusão de unidade, posição do padding, descarte de característica e rejeição indevida de entradas válidas. Não foi acrescentada uma simples escala global antes de `amplitude_encode` como suposto erro de normalização: a normalização posterior eliminaria esse fator e não produziria um defeito semântico qualificável.
+
+## Elegibilidade por dimensão
+
+`qualify_mutants(grid, tolerance=1e-10)`, de `mutation_qualification.py`, compara
+sondagens próprias com os oráculos matemáticos. Essas entradas não vêm de S1/S2/S3;
+a semente de qualificação é `104729`. Basis usa o domínio binário finito, Angle
+usa exemplos e sondagens em `[-π,π]`, e Amplitude usa vetores esparsos, ordenados,
+com sinais variados e sondagens reproduzíveis. O registro contém ID, encoder,
+dimensão, família, estado da qualificação, testemunha, justificativa, fidelidade
+quando aplicável e modo de detecção.
+
+| Estado | Significado e efeito no denominador |
+| --- | --- |
+| `eligible` | Há uma testemunha de infidelidade acima do limiar, dimensão incorreta ou rejeição indevida declarada. Entra no denominador daquele estrato. |
+| `equivalent` | Um argumento sobre o código e a dimensão mostra equivalência ao original em todo o estrato. É excluído. |
+| `duplicate` | Um argumento mostra identidade com outro mutante, indicado em `equivalent_to_mutant`. É excluído para evitar dupla contagem. |
+| `unresolved` | As sondagens não acharam testemunha; isso não prova equivalência. É registrado separadamente e excluído. |
+| `invalid` | Dimensão fora do contrato ou falha inesperada da qualificação. Impede uma campanha válida até resolução. |
+
+As equivalências explícitas abrangem inversão de características Basis/Angle em
+n=1, inversão de qubits Amplitude em d=2 e os defeitos de padding/restrição de
+tamanho em dimensões potência de dois. A omissão do último X em Basis n=1 é
+duplicata da omissão do primeiro X, mas continua sendo defeituosa em relação ao
+original. Sobreviver às sondagens nunca cria automaticamente uma prova de
+equivalência ou duplicação.
+
+Rejeições deliberadas usam `InjectedInputRejection`, uma subclasse de
+`ValueError`, para distinguir o defeito do catálogo de uma falha inesperada do
+mecanismo de injeção. O registro de rejeição tem `fidelity=None`. Essa análise
+complementa as testemunhas do catálogo semântico e antecede a aplicação das suítes.
 
 ## Controles equivalentes
 
@@ -91,7 +132,7 @@ Uma testemunha demonstra não equivalência do mutante, porque fornece um contra
 
 Essa equivalência vale para o contrato de preparação de estados a partir de zero e para observações físicas desses estados. Não afirma igualdade das matrizes dos circuitos em qualquer estado de entrada. Em particular, ao tornar uma operação controlada, uma fase antes global pode se tornar relativa entre os ramos de controle. Tal uso exige um contrato e uma qualificação próprios.
 
-Controles equivalentes não entram no denominador de um mutation score. Uma rejeição de entrada também não deve ser convertida silenciosamente em sobrevivência ou detecção de um estado defeituoso.
+Controles equivalentes não entram no denominador de um mutation score. Uma rejeição indevida de entrada válida tem seu próprio modo de detecção; não recebe uma fidelidade artificial. Erros de infraestrutura e timeouts permanecem separados. Referência e controles passam pela mesma agenda antes dos mutantes; um controle que falha ou não conclui invalida a campanha.
 
 ## O que a qualificação observa
 
@@ -101,13 +142,17 @@ A matriz completa armazena `4^n` números complexos, enquanto um vetor de estado
 
 `validate_state` rejeita arrays mascarados, vetores não finitos, dimensões fora de um a cinco qubits e norma diferente de 1 além de `STATE_ATOL = 1e-12`. Não renormaliza um resultado inválido para fazê-lo passar.
 
+Nas suítes, `observe_encoded` acrescenta a verificação da dimensão **exigida pela entrada**, antes da fidelidade. Um vetor normalizado com tamanho permitido em geral ainda pode ter o tamanho errado para aquele caso. Essa verificação é aplicada também às duas saídas de S3.
+
 `fidelity` calcula `|<expected|actual>|²` e aceita equivalência até fase global. `phase_aligned_error` também compara as amplitudes depois de alinhar essa fase. A tolerância de comparação do módulo é `COMPARISON_ATOL = 1e-10`. Essas tolerâncias tratam precisão numérica e devem aparecer nas evidências; não representam um nível de significância estatística.
 
 `probabilities` calcula as distribuições conjuntas em Z, X ou Y, aplicando a mesma base a todos os qubits. A distribuição em Z, sozinha, não determina o estado. Mesmo observar essas três bases homogêneas não constitui tomografia completa de um estado arbitrário de vários qubits.
 
 Os [casos de qualificação](../src/qml_encoding/cases.py) incluem todos os 62 vetores de Basis de um a cinco bits, exemplos calculáveis de Angle, todos os comprimentos de Amplitude entre dois e 32, entradas geradas com semente e extremos numéricos. Por padrão, a semente é 1729 e são gerados oito casos por tamanho em Angle e Amplitude. O catálogo de mutantes acrescenta as testemunhas e os casos inativos. Os testes também exercitam entradas rejeitadas e controles equivalentes.
 
-Antes de avaliar mutantes, o encoder original também é qualificado em todas as entradas do catálogo, inclusive as dos controles. Se qualquer caso original falhar, os mutantes não são executados. Uma execução finita bem-sucedida é evidência de qualificação para os casos registrados, não uma prova formal de correção em todo o domínio.
+Antes de avaliar os mutantes semânticos no qualificador histórico, o encoder original também é qualificado em todas as entradas desse catálogo, inclusive as dos controles. Se qualquer caso original falhar, os mutantes não são executados. Uma execução finita bem-sucedida é evidência de qualificação para os casos registrados, não uma prova formal de correção em todo o domínio.
+
+A qualificação complementar em `suites/invalid_inputs.py` exige a exceção exata para 49 entradas inválidas e verifica aceitação/correção de 15 entradas válidas. Ela inclui tipos, precedência de validações, valores extremos, limites de tamanho e ângulos válidos fora da faixa da campanha. Seus resultados ficam separados dos escores das três suítes.
 
 Para reproduzir a verificação a partir da raiz:
 
@@ -130,7 +175,7 @@ O campo `elapsed_seconds` inclui o cálculo do oráculo, a construção do circu
 
 Esta qualificação não mede a eficácia de uma estratégia independente por usar as próprias testemunhas construídas para distinguir os mutantes. Elas servem para validar o objeto de estudo e interpretar o defeito. A avaliação de estratégias deve manter essa finalidade separada da geração dos testes avaliados, declarar o conjunto de entradas e fixar o orçamento de execução.
 
-Assertions por exemplos, propriedades e relações metamórficas podem coexistir na mesma suíte. A comparação exige definir suas configurações concretas e critérios de falha, em vez de assumir categorias exclusivas. Também precisa declarar o tratamento de mutantes equivalentes, entradas que não ativam o defeito, execuções inválidas e timeouts.
+Assertions por exemplos, propriedades e relações metamórficas podem coexistir em sistemas de teste. Neste estudo, S1/S2/S3 têm configurações concretas documentadas em [suítes](suites-s1-s2-s3.md). O [executor](../src/qml_encoding/campaign.py) preserva planos e entradas, aplica orçamento por chamada, separa modos de detecção e registra esgotamento de plano, inaplicabilidade e timeout. A qualificação por dimensão evita usar um mutante inativo ou equivalente em um estrato para inflar o denominador.
 
 As observações atuais não usam shots nem ruído. Em uma etapa com medições amostrais, frequências variarão entre execuções e o protocolo precisará definir número de shots, repetições, sementes quando aplicáveis, critérios estatísticos e tratamento de falsos positivos. Simulação com ruído constitui outro cenário e requer a identificação do modelo utilizado. O acesso direto ao estado completo não deve ser descrito como uma medição disponível em hardware.
 

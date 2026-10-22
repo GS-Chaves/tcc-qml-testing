@@ -18,6 +18,9 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 COPY src/ ./src/
 COPY tests/ ./tests/
+COPY configs/ ./configs/
+ARG SOURCE_COMMIT=unknown
+RUN python -c 'import json,sys; open("source_revision.json", "w").write(json.dumps({"declared_commit":sys.argv[1]}))' "$SOURCE_COMMIT"
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --group dev
 
