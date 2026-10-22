@@ -1,0 +1,61 @@
+{
+  "source_commit": "7720991c9be566bb10ec88839cb119ef2da54fcf",
+  "docker_image": "sha256:67619b3f8bb6d65a664c88c683ccef775772926c429131891a4691a14e630f53",
+  "pytest": {
+    "passed": 702,
+    "failed": 0
+  },
+  "ruff": "passed",
+  "format": "passed",
+  "mypy": "passed (22 source files)",
+  "package_build": "sdist and wheel passed",
+  "legacy_qualification": {
+    "passed": 545,
+    "total": 545
+  },
+  "complementary_contracts": {
+    "invalid_correct_exception": 49,
+    "valid_accepted_and_correct": 15
+  },
+  "pilot_trials": 1560,
+  "final_trials": 24960,
+  "controls": {
+    "trials": 7200,
+    "false_positives": 0,
+    "incomplete": 0,
+    "passed": true
+  },
+  "timeouts": 0,
+  "eligible_instances_by_stratum": {
+    "equivalent": 11,
+    "eligible": 74,
+    "duplicate": 1
+  },
+  "totals_mutants_only": {
+    "S2": {
+      "trials": 5920,
+      "detected": 5920,
+      "calls": 94720,
+      "seconds": 76.11844216084864
+    },
+    "S3": {
+      "trials": 5920,
+      "detected": 5157,
+      "calls": 94127,
+      "seconds": 69.68479342307546
+    },
+    "S1": {
+      "trials": 5920,
+      "detected": 5920,
+      "calls": 28640,
+      "seconds": 24.741674248230993
+    }
+  },
+  "s3_survival_instances_across_seeds": {
+    "amplitude_absolute_values": 560,
+    "amplitude_omit_root_rotation": 90,
+    "amplitude_drop_last_component": 107,
+    "amplitude_reverse_qubit_order": 6
+  },
+  "counts_warning": "74 eligible instances across dimensions are not 74 independent mutation operators; corpus has 17 operators. Seeds reuse the same corpus."
+}

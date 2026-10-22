@@ -14,6 +14,8 @@ O observador implementado usa `Operator` do Qiskit, verifica a unitariedade do c
 
 O piloto inicial usa cinco sementes separadas da coleta final. A regra de calibração de orçamento, tolerâncias, timeout e repetições foi registrada em [Campanha experimental reproduzível](campanha_experimental.md#regra-de-calibração-e-congelamento), antes de coletar resultados finais. O teto comum é por chamadas de encoder; S1 pode esgotar sua lista antes dele, e S3 consome duas chamadas novas por par aplicável. O programa salva entradas, decisões, custos, controles e modos de detecção; a síntese é reconstruída dos registros brutos. Essas escolhas detalham o protocolo anterior e não alteram a pergunta de pesquisa nem acrescentam ruído, treinamento ou um quarto braço experimental.
 
+A [avaliação executada em 22/10](../results/2026-10-22/README.md) registra o piloto e a coleta final de 80 sementes, com teto de 16 chamadas, tolerância de fidelidade `1e-10`, norma `1e-12` e timeout de 10 segundos. O limite de 80 ficou abaixo da estimativa de 89 da regra de planejamento, o que é relatado como limitação. Os resultados não substituem a discussão de representatividade ou a fundamentação da contribuição científica.
+
 A revisão de 21/10 substitui a rejeição geral de booleanos pela aceitação de representações booleanas de bits em Basis, explicita a aceitação de bits exatos em ponto flutuante e diferencia `TypeError` de `ValueError` na interface dos encoders. Também substitui a restrição do domínio de Angle a `[-π, π]` pela aceitação de ângulos reais finitos compatíveis com `float64`, mantendo `[-π, π]` como faixa experimental da comparação. Essas são mudanças explícitas em relação ao protocolo anterior. A adequação das verificações de contrato deverá ser conferida antes da coleta; esta revisão documental não constitui evidência de execução dos casos adicionais.
 
 ## Decisões e escopo
@@ -27,7 +29,7 @@ A tabela reúne as escolhas acordadas com o autor, incluindo a revisão de 21/10
 | Contratos gerais | Bits diretamente; ângulos em radianos com escala identidade; normalização interna e preenchimento com zeros em Amplitude | Definido |
 | Representações de Basis | Valores exatos zero e um em representações inteiras, booleanas ou de ponto flutuante | Revisado em 21/10/2026 |
 | Faixa de Angle na comparação | Entradas de origem e transformadas em `[-π, π]`; a interface também aceita ângulos finitos fora dessa faixa, sujeitos à conversão para `float64` | Revisado em 21/10/2026 |
-| Dimensões piloto | Basis e Angle: 1, 2, 3 e 4 qubits; Amplitude: dimensões 2, 3, 4, 5, 8, 9 e 16 | Grade inicial acordada para o piloto |
+| Dimensões principais | Basis e Angle: 1, 2, 3 e 4 qubits; Amplitude: dimensões 2, 3, 4, 5, 8, 9 e 16 | Grade adotada na campanha em 22/10/2026 |
 | Dados | Sintéticos, com casos conhecidos, fronteiras e geração aleatória | Definido; dados reais poderão ser considerados em trabalhos futuros |
 | Comparação | Suítes completas por exemplos, propriedades e relações metamórficas | Definido, com prioridade à simplicidade |
 | Observação | Vetor de estado em simulação ideal | Definido, sem segunda etapa por medições |
@@ -206,6 +208,7 @@ Os mutantes serão classificados da seguinte forma:
 
 - **Inválido ou incompetente:** um erro na construção ou importação da mutação impede o experimento. Será excluído, com registro do motivo.
 - **Equivalente comprovado:** preserva o comportamento do contrato no domínio experimental e na dimensão considerados. Ficará fora do denominador de detecção e poderá servir como controle; essa classificação não afirma equivalência em todo o domínio da interface.
+- **Duplicado comprovado:** transforma toda entrada do estrato da mesma forma que outro mutante elegível identificado. Ficará fora do denominador, com prova e referência ao representante, sem ser confundido com equivalência ao original.
 - **Não equivalente demonstrado:** há pelo menos uma entrada válida pertencente ao domínio experimental da configuração e uma justificativa independente que revela a diferença. A entrada testemunha não será acrescentada automaticamente às suítes finais.
 - **Equivalência não resolvida:** ficará em uma lista separada, fora do corpus principal, até que sua situação seja esclarecida. Sobreviver às suítes comparadas não será critério para essa classificação.
 - **Não exercitado:** não foi ativado pela suíte, mas permanecerá no denominador.

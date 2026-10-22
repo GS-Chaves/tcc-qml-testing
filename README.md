@@ -20,6 +20,8 @@ Os circuitos seguem a ordem de qubits do TCC e do vetor nativo do Qiskit: em Bas
 
 A qualificação verifica os objetos usados na pesquisa. A comparação usa exemplos fixos (S1), entradas geradas com classes estruturadas e sorteio uniforme (S2) e relações metamórficas (S3). O executor registra planos pareados, orçamento de chamadas, elegibilidade por dimensão e controles. O [guia das suítes](docs/suites-s1-s2-s3.md) descreve suas regras; o [guia da campanha](docs/campanha_experimental.md) explica a coleta e os artefatos. A validação do mecanismo e uma execução de piloto não substituem a avaliação final do TCC.
 
+A [campanha de 22/10/2026](results/2026-10-22/README.md) foi concluída com piloto separado e configuração congelada: 24.960 tentativas finais, 80 sementes, sem falsos positivos nos controles ou timeout. A análise distingue resultados medidos, interpretações e limites; os dados brutos estão preservados para reconstrução dos relatórios.
+
 ## Organização
 
 A monografia é escrita no **Overleaf**. O código e os materiais de apoio ficam no **GitHub**.
@@ -30,6 +32,7 @@ A monografia é escrita no **Overleaf**. O código e os materiais de apoio ficam
 | `tests/` | Testes e verificações das implementações. |
 | `configs/` | Configuração do piloto e configuração final produzida pela calibração. |
 | `experiments/` | Configurações, execução e registros dos experimentos. |
+| `results/` | Evidências arquivadas e análises de campanhas concluídas. |
 | `docs/` | [Protocolo experimental](docs/metodologia_experimental.md), [guia da fundamentação](docs/pesquisa_fundamentacao.md), registro das buscas e documentação do projeto. |
 | `docs/articles/` | [Artigos e fichamentos](docs/articles/README.md), com uma pasta por artigo. |
 | `docs/pesquisa_fundamentacao.excalidraw.md` | [Mapa editável da fundamentação](docs/pesquisa_fundamentacao.excalidraw.md). |
@@ -104,15 +107,17 @@ registrados, sem duplicar casos fixos para completar o orçamento.
 docker compose run --rm app run-campaign \
   --config configs/campaign-pilot.json --output experiments/campaign/pilot
 docker compose run --rm app calibrate-campaign \
-  --pilot experiments/campaign/pilot --output configs/campaign-final.json
+  --pilot experiments/campaign/pilot --output configs/campaign-final-local.json
 docker compose run --rm app run-campaign \
-  --config configs/campaign-final.json --pilot experiments/campaign/pilot \
+  --config configs/campaign-final-local.json --pilot experiments/campaign/pilot \
   --output experiments/campaign/final
 ```
 
 O Compose monta `configs/`, preservando a configuração calibrada fora do container.
 A calibração exige um piloto completo e gera a configuração congelada com sementes
-diferentes, acompanhada de `campaign-final.decision.json`. A execução final exige
+diferentes, acompanhada de `campaign-final-local.decision.json`. A configuração
+versionada `campaign-final.json` pertence ao piloto arquivado de 22/10; o nome
+`-local` evita sobrescrevê-la ao realizar uma nova coleta. A execução final exige
 o diretório do piloto, confere seu manifesto, recalcula a decisão de calibração e
 verifica a igualdade de fontes e ambiente. Revise a decisão e suas justificativas
 antes da coleta. Mudanças no protocolo exigem novo piloto e nova configuração,
