@@ -1,6 +1,6 @@
 # Artigos, livro, documentação e fichamentos
 
-Acervo conferido em **21/09/2026** contra as **17 referências** do referencial teórico: **17 documentos principais integrais**, sendo **15 PDFs e 2 páginas de documentação em HTML**. A contagem não inclui os cinco documentos complementares do livro de Ammann e Offutt.
+Acervo com **18 fontes e 18 documentos principais integrais**, sendo **16 PDFs e 2 páginas de documentação em HTML**. A conferência de **21/09/2026** cobriu as 17 referências do referencial teórico; em **03/11/2026**, foi acrescentada uma fonte sobre Mach-Zehnder para a explicação didática em planejamento. A contagem não inclui os cinco documentos complementares do livro de Ammann e Offutt. A inclusão no acervo não significa que a nova fonte já tenha sido inserida no texto do TCC.
 
 Cada pasta reúne a fonte e sua ficha. Os títulos são completos; nos nomes de arquivos, dois-pontos foram substituídos por hífen para compatibilidade entre sistemas. As fichas originais foram preservadas; as novas registram referência, versão, procedência e relação com o referencial.
 
@@ -25,14 +25,17 @@ Cada pasta reúne a fonte e sua ficha. Os títulos são completos; nos nomes de 
 | Javadi-Abhari et al. (2024) — Quantum computing with Qiskit | Integral — preprint arXiv v1 (2024) | [Ler](Quantum%20computing%20with%20Qiskit/Quantum%20computing%20with%20Qiskit.md) | [PDF (16 p.)](Quantum%20computing%20with%20Qiskit/Quantum%20computing%20with%20Qiskit.pdf) |
 | IBM (s.d.a) — Quantum Information | Integral — documentação oficial, acesso em 21/09/2026 | [Ler](Quantum%20Information/Quantum%20Information.md) | [HTML integral](Quantum%20Information/Quantum%20Information.html) |
 | IBM (s.d.b) — Statevector | Integral — documentação oficial, acesso em 21/09/2026 | [Ler](Statevector/Statevector.md) | [HTML integral](Statevector/Statevector.html) |
+| Marshman e Singh (2016) — Interactive tutorial to improve student understanding of single photon experiments involving a Mach-Zehnder Interferometer | Integral — preprint arXiv v1; apoio à explicação em planejamento | [Ler](Interactive%20tutorial%20to%20improve%20student%20understanding%20of%20single%20photon%20experiments%20involving%20a%20Mach-Zehnder%20Interferometer/Interactive%20tutorial%20to%20improve%20student%20understanding%20of%20single%20photon%20experiments%20involving%20a%20Mach-Zehnder%20Interferometer.md) | [PDF (15 p.)](Interactive%20tutorial%20to%20improve%20student%20understanding%20of%20single%20photon%20experiments%20involving%20a%20Mach-Zehnder%20Interferometer/Interactive%20tutorial%20to%20improve%20student%20understanding%20of%20single%20photon%20experiments%20involving%20a%20Mach-Zehnder%20Interferometer.pdf) |
 
 ## Histórico da conferência
 
 Na primeira etapa, as **14 referências originais** ficaram completas: seis já estavam no repositório, sete foram baixadas e o livro de Ammann e Offutt (2017) foi fornecido pelo usuário e validado. Na etapa complementar, foram acrescentadas **três novas fontes citadas**: o preprint de Qiskit e duas páginas da documentação oficial IBM. Os documentos e fichas das 14 referências anteriores foram preservados. As duas etapas constam do inventário.
 
+Em **03/11/2026**, foi acrescentado o preprint de Marshman e Singh (2016), com ficha de procedência, avaliação crítica e relação com a explicação planejada. As 17 fontes anteriores foram preservadas; esta etapa conferiu a nova aquisição.
+
 ## Versões e conferência
 
-O texto de Schuld, Sinayskiy e Petruccione é o preprint integral arXiv:1409.3097v1, de 2014, associado ao artigo publicado em 2015. MorphQ é a cópia disponibilizada pelos autores. Quantum computing with Qiskit é o preprint arXiv:2405.08810v1, de 14/05/2024, com 16 páginas. Os demais artigos estão em versões publicadas, obtidas das editoras ou de páginas universitárias, conforme a ficha de cada fonte.
+O texto de Schuld, Sinayskiy e Petruccione é o preprint integral arXiv:1409.3097v1, de 2014, associado ao artigo publicado em 2015. MorphQ é a cópia disponibilizada pelos autores. Quantum computing with Qiskit é o preprint arXiv:2405.08810v1, de 14/05/2024, com 16 páginas. Marshman e Singh (2016) é o preprint arXiv:1602.06162v1, de 19/02/2016, com 15 páginas; a versão publicada tem paginação distinta. Os demais artigos estão em versões publicadas, obtidas das editoras ou de páginas universitárias, conforme a ficha de cada fonte.
 
 Os PDFs foram abertos e conferidos quanto à identificação e à quantidade de páginas. O inventário registra o caminho, a versão, a origem e o SHA-256 de cada arquivo. As duas páginas IBM foram arquivadas integralmente em HTML, com as seções citadas presentes; usam **s.d.a** e **s.d.b**, pois a data de acesso em 2026 não foi tomada como ano de publicação. Os documentos e as fichas das 14 referências anteriores foram preservados.
 
