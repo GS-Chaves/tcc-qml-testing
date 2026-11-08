@@ -1,0 +1,36 @@
+name: Encoder qualification
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.13"
+      - uses: astral-sh/setup-uv@94527f2e458b27549849d47d273a16bec83a01e9 # v7
+        with:
+          version: "0.12.10"
+      - name: Install locked dependencies
+        run: uv sync --frozen
+      - name: Check formatting and static analysis
+        run: |
+          uv run --frozen ruff format --check .
+          uv run --frozen ruff check .
+          uv run --frozen mypy
+      - name: Run regression tests
+        run: uv run --frozen pytest
+      - name: Qualify encoders and mutants
+        run: uv run --frozen qualify-encoders --output "$RUNNER_TEMP/encoder-qualification"
+      - name: Build distribution
+        run: uv build --no-sources

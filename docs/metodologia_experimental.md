@@ -1,18 +1,22 @@
 # Metodologia experimental para avaliação de testes de encoders
 
-Este protocolo define como avaliar a eficácia de testes na interface de codificação clássico-quântica, a partir das decisões tomadas em **2 de outubro de 2026**. O estudo abrange três encoders pequenos, dados sintéticos e simulação ideal com acesso ao vetor de estado. O planejamento daquela data previa concluir o TCC até **18 de outubro de 2026**.
+Este protocolo define como avaliar a eficácia de testes na interface de codificação clássico-quântica, a partir das decisões tomadas em **2 de outubro de 2026**, com revisão dos contratos de entrada em **21 de outubro de 2026**, conforme a metodologia atualizada no TCC. O estudo abrange três encoders pequenos, dados sintéticos e simulação ideal com acesso ao vetor de estado. O planejamento de 02/10 previa concluir o TCC até **18 de outubro de 2026**.
 
-O documento orienta a implementação e a redação da metodologia no Overleaf, sem apresentar experimentos executados ou resultados. As seções seguintes distinguem as decisões já tomadas em 02/10, as propostas de implementação e os parâmetros previstos para definição no piloto. As referências fundamentam os conceitos e os cuidados metodológicos; as escolhas do experimento estão descritas neste protocolo.
+O documento orienta a implementação e a redação da metodologia no Overleaf, sem apresentar experimentos executados ou resultados. As seções seguintes distinguem as decisões do projeto, as propostas de implementação e os parâmetros previstos para definição no piloto. As referências fundamentam os conceitos e os cuidados metodológicos; as escolhas do experimento estão descritas neste protocolo.
+
+A revisão de 21/10 substitui a rejeição geral de booleanos pela aceitação de representações booleanas de bits em Basis, explicita a aceitação de bits exatos em ponto flutuante e diferencia `TypeError` de `ValueError` na interface dos encoders. Também substitui a restrição do domínio de Angle a `[-π, π]` pela aceitação de ângulos reais finitos compatíveis com `float64`, mantendo `[-π, π]` como faixa experimental da comparação. Essas são mudanças explícitas em relação ao protocolo anterior. A adequação das verificações de contrato deverá ser conferida antes da coleta; esta revisão documental não constitui evidência de execução dos casos adicionais.
 
 ## Decisões e escopo
 
-A tabela reúne as escolhas acordadas com o autor em 02/10/2026 e as propostas que ainda dependem do piloto ou da implementação.
+A tabela reúne as escolhas acordadas com o autor, incluindo a revisão de 21/10/2026, e as propostas que ainda dependem do piloto ou da implementação.
 
 | Elemento | Definição | Situação |
 | --- | --- | --- |
 | Objeto | Encoder, incluindo validação e pré-processamento sob sua responsabilidade, até o estado preparado | Definido |
 | Encoders | Basis; Angle com uma RY por característica; Amplitude com valores reais | Definido |
 | Contratos gerais | Bits diretamente; ângulos em radianos com escala identidade; normalização interna e preenchimento com zeros em Amplitude | Definido |
+| Representações de Basis | Valores exatos zero e um em representações inteiras, booleanas ou de ponto flutuante | Revisado em 21/10/2026 |
+| Faixa de Angle na comparação | Entradas de origem e transformadas em `[-π, π]`; a interface também aceita ângulos finitos fora dessa faixa, sujeitos à conversão para `float64` | Revisado em 21/10/2026 |
 | Dimensões piloto | Basis e Angle: 1, 2, 3 e 4 qubits; Amplitude: dimensões 2, 3, 4, 5, 8, 9 e 16 | Grade inicial acordada para o piloto |
 | Dados | Sintéticos, com casos conhecidos, fronteiras e geração aleatória | Definido; dados reais poderão ser considerados em trabalhos futuros |
 | Comparação | Suítes completas por exemplos, propriedades e relações metamórficas | Definido, com prioridade à simplicidade |
@@ -44,7 +48,9 @@ A comparação não parte de uma expectativa de superioridade entre as suítes. 
 
 ### Formato e ordem dos dados
 
-Propõe-se receber listas ou arrays numéricos unidimensionais. A interface rejeitará strings, números complexos e booleanos, sem truncamento de valores. Basis aceitará os inteiros zero e um; Angle e Amplitude aceitarão inteiros e valores reais de ponto flutuante. Cada execução registrará a dimensão solicitada. A avaliação ficará restrita às grades de tamanhos definidas, sem permitir conclusões sobre tamanhos maiores.
+O protocolo prevê a aceitação de sequências numéricas unidimensionais, como listas e tuplas, e arrays NumPy de tipos compatíveis com a implementação. Basis aceitará valores exatamente iguais a zero ou um, representados por inteiros, booleanos ou números de ponto flutuante. `False` e `True` corresponderão, respectivamente, aos bits zero e um. Valores próximos, como `0.999`, serão rejeitados, sem arredondamento ou limiarização para produzir um bit válido. Angle e Amplitude aceitarão números reais inteiros ou de ponto flutuante e rejeitarão booleanos quando esse tipo ainda for identificável na entrada recebida. Vetores de strings e números complexos serão rejeitados pelos três encoders. A exclusão de entradas complexas é uma delimitação deste estudo, sobretudo para Amplitude; os vetores de estado da biblioteca continuarão a utilizar amplitudes complexas.
+
+A validação considerará a representação recebida pelo encoder: `[True, 1.0]` ainda contém um booleano identificável, enquanto `np.array([True, 1.0])` já contém valores de ponto flutuante após a conversão feita pelo chamador. Cada execução registrará a dimensão solicitada. A avaliação ficará restrita às grades de tamanhos definidas, sem permitir conclusões sobre tamanhos maiores.
 
 As implementações originais e os mutantes receberão uma entrada clássica e devolverão um circuito sem medições. O executor converterá o circuito em vetor de estado ideal. Cada encoder fará sua própria validação e seu pré-processamento; as referências analíticas serão calculadas fora dele.
 
@@ -52,7 +58,7 @@ A primeira característica corresponderá ao primeiro fator escrito no ket, conf
 
 ### Basis Encoding
 
-Para `b = (b₀, …, bₙ₋₁)`, cada valor deve ser exatamente zero ou um, e o tamanho deve ser positivo. Não haverá conversão prévia de dados gerais para representação binária. O estado esperado é:
+Para `b = (b₀, …, bₙ₋₁)`, cada valor deve ser exatamente zero ou um, e o tamanho deve ser positivo. Os bits serão fornecidos diretamente, sem discretização de atributos ou binarização prévia. As representações `True`, `1` e `1.0` corresponderão ao mesmo bit lógico, assim como `False`, `0` e `0.0`. Essa aceitação de representações não introduzirá conversão de inteiros gerais em cadeias binárias: cada componente do vetor deverá representar individualmente um bit. O estado esperado é:
 
 `E_B(b) = |b₀⟩ ⊗ … ⊗ |bₙ₋₁⟩`.
 
@@ -60,11 +66,11 @@ Partindo do estado zero, a preparação aplica X ao qubit `n - 1 - i` quando `b�
 
 ### Angle Encoding
 
-Cada entrada já será um ângulo real finito em radianos, pertencente a `[-π, π]`. A transformação clássica será a identidade, `s(x) = x`. O encoder aplicará uma RY por característica, sem portas de emaranhamento:
+Cada componente da entrada já representará um ângulo em radianos. A interface aceitará valores reais finitos cuja conversão para `float64` permaneça finita, inclusive valores fora de `[-π, π]`. A transformação clássica será a identidade, `s(x) = x`; assim, não haverá conversão de graus, normalização de atributos, ajuste de escala com dados de treinamento ou redução modular dos ângulos. Os cálculos estarão sujeitos à precisão numérica registrada no experimento. O encoder aplicará uma RY por característica, sem portas de emaranhamento:
 
 `E_A(θ) = ⊗ᵢ [cos(θᵢ/2)|0⟩ + sin(θᵢ/2)|1⟩]`, na ordem `i = 0, …, n - 1`.
 
-O piloto utilizará `n ∈ {1, 2, 3, 4}`. Ângulos fora do intervalo serão rejeitados, sem redução módulo um período. Essa validação se aplica à entrada; os testes deverão observar os efeitos de um defeito interno que aplique um parâmetro errado.
+A comparação entre S1, S2 e S3 utilizará o intervalo fechado `[-π, π]` como faixa experimental, incluindo os extremos. Essa escolha delimitará as entradas da campanha e o alcance dos resultados, sem restringir o domínio da interface. Valores finitos fora dessa faixa continuarão válidos para o encoder e poderão integrar verificações complementares de contrato, relatadas separadamente da comparação. O piloto utilizará `n ∈ {1, 2, 3, 4}`.
 
 Na parametrização `cos(x)|0⟩ + sin(x)|1⟩` apresentada por Weigold et al., o ângulo de RY seria `2x` [1]. Essa distinção será mantida na implementação da fórmula acima.
 
@@ -80,11 +86,15 @@ O contrato admite vetores reais não nulos, mas a implementação terá precisã
 
 O vetor nulo será rejeitado. Entradas de norma pequena só poderão ser rejeitadas se um limiar de admissibilidade estiver definido no contrato. A normalização deverá evitar overflow e underflow desnecessários. O oráculo independente usará outra rotina de normalização.
 
-### Entradas inválidas
+### Verificação dos contratos de entrada
 
-Haverá uma verificação separada do contrato clássico, com casos de formato incorreto, entrada vazia, valores não finitos, complexos, valores não binários em Basis, ângulos fora do intervalo e vetor nulo ou dimensão menor que dois em Amplitude. Propõe-se que a rejeição documentada utilize `ValueError`.
+A verificação dos contratos incluirá formatos inadequados, arrays multidimensionais, entradas vazias, tipos não aceitos e componentes não finitas. Também serão examinados valores diferentes de zero e um em Basis e vetores nulos ou com dimensão inferior a dois em Amplitude. Na interface dos encoders, a rejeição utilizará `TypeError` para incompatibilidades de tipo e `ValueError` para violações de forma, tamanho ou valor, conforme a condição identificada pela validação. Em Angle e Amplitude, valores reais cuja conversão para `float64` produza valores não finitos também serão rejeitados por `ValueError`. Quando uma entrada violar múltiplas condições, prevalecerá a primeira verificação executada. As condições verificadas e as exceções esperadas serão documentadas e conferidas antes da coleta. Uma exceção arbitrária em outra etapa do sistema não será tomada como cumprimento desse contrato. Essa política se refere à interface dos encoders; oráculos e outros auxiliares possuem validações próprias.
+
+Cada caso inválido registrará a condição exercitada e o tipo de exceção esperado. A aprovação exigirá a rejeição especificada para esse caso; a ausência de rejeição ou uma exceção de tipo diferente será registrada como divergência do contrato. A precedência das verificações também será documentada nos casos que violarem múltiplas condições.
 
 Serão registradas tanto a aceitação de entradas proibidas quanto a rejeição de entradas válidas. Essa verificação será comum às três suítes e relatada separadamente da comparação principal, que usará entradas válidas. As relações metamórficas só serão aplicadas quando suas precondições forem atendidas. Uma exceção esperada para entrada inválida não contará como detecção em entrada válida.
+
+As verificações comuns de contrato também incluirão casos válidos que deverão ser aceitos: representações booleanas e de ponto flutuante exatas de bits em Basis e ângulos finitos fora de `[-π, π]` em Angle. Esses casos serão identificados separadamente dos casos inválidos e dos resultados da comparação principal. Já a rejeição indevida de uma entrada válida pertencente ao domínio experimental da configuração avaliada poderá caracterizar um defeito do corpus principal.
 
 ## Ambiente e referência independente
 
@@ -115,8 +125,12 @@ Propõe-se combinar casos estruturados e valores gerados. O manifesto de configu
 | Encoder | Casos estruturados | Geração proposta |
 | --- | --- | --- |
 | Basis | Todos zero; todos um; um único bit um em cada posição; padrões alternados e assimétricos | Vetores binários; registrar repetições e quantidade de entradas distintas |
-| Angle | Zero, `±π/2`, `±π`; características diferentes; casos próximos das fronteiras | Mistura declarada de valores estruturados e amostragem uniforme no intervalo válido |
+| Angle | Zero, `±π/2`, `±π`; componentes distintas e vizinhanças internas dos extremos da faixa experimental | Mistura declarada de casos estruturados e amostragem uniforme em `[-π, π]`, faixa adotada para a comparação |
 | Amplitude | Vetores com uma componente não nula; componentes distintas; sinais mistos; vetores esparsos; diferentes normas; dimensões com e sem preenchimento | Mistura declarada de padrões estruturados e componentes uniformes em `[-1, 1]`; reamostrar vetor nulo e registrar descartes |
+
+Em Angle, essas classes examinarão sinal, escala, eixo de rotação, posição e comportamento nos extremos da faixa experimental. As entradas de origem de S1, S2 e S3 permanecerão em `[-π, π]`; as transformações de S3 também preservarão essa faixa. Verificações complementares fora dela serão registradas separadamente e não integrarão os scores ou o orçamento da comparação principal.
+
+O domínio lógico de Basis contém apenas `2ⁿ` cadeias de bits: na grade inicial, são de duas a dezesseis possibilidades por tamanho. As representações booleanas, inteiras ou de ponto flutuante de uma mesma cadeia não serão contadas como novas entradas lógicas na comparação; sua aceitação será examinada nas verificações comuns de contrato.
 
 O desenvolvimento e o piloto usarão sementes distintas das usadas na avaliação final. As entradas efetivas também serão salvas, pois a semente, sozinha, não garante a reprodução entre versões de bibliotecas. S2 e S3 compartilharão os fluxos de entradas de origem, respeitando os diferentes custos por caso.
 
@@ -142,12 +156,14 @@ A suíte usará pares de entradas e comparará a segunda saída com uma transfor
 | --- | --- | --- |
 | Basis | Inverter o bit `i` | Aplicar X ao fator correspondente, qubit `n - 1 - i` |
 | Basis | Trocar duas posições | Permutar os mesmos fatores do estado; exige ao menos duas posições |
-| Angle | Negar `θᵢ` | Aplicar Z ao fator correspondente |
-| Angle | Somar `δ` a `θᵢ` | Aplicar RY(`δ`) ao fator correspondente; manter `θᵢ + δ` no domínio |
+| Angle | Negar `θᵢ`, preservando a faixa experimental `[-π, π]` | Aplicar Z ao fator correspondente |
+| Angle | Somar `δ` a `θᵢ` | Aplicar RY(`δ`) ao fator correspondente; manter `θᵢ + δ` na faixa experimental `[-π, π]` |
 | Amplitude | Multiplicar por `c > 0` | Mesmo estado; propõem-se fatores moderados, como `1/2` e `2` |
 | Amplitude | Permutar componentes | Permutar as amplitudes nos primeiros `d` índices, mantendo os índices de preenchimento fixos |
 
-Para o deslocamento angular, propõe-se usar `δ = π/2` quando `θᵢ ≤ π/2`, e `δ = -π/2` caso contrário. Com `θᵢ ∈ [-π, π]`, a entrada transformada continua válida. O manifesto fixará os índices escolhidos e a alternância entre as relações.
+Para entradas de origem com `θᵢ ∈ [-π, π]`, a regra proposta para o deslocamento angular na campanha é usar `δ = π/2` quando `θᵢ ≤ π/2`, e `δ = -π/2` caso contrário. Essa escolha mantém o ângulo transformado na faixa experimental `[-π, π]`. A relação decorre da composição das rotações em torno do mesmo eixo; sua validade matemática não estabelece uma restrição adicional ao domínio da interface. O manifesto fixará os índices escolhidos e a alternância entre as relações.
+
+Um ângulo finito fora dessa faixa poderá ser válido para a interface, embora não pertença à configuração da relação adotada na campanha. A classificação como relação não aplicável será distinguida de uma rejeição contratual pelo encoder ou de uma reprovação do teste.
 
 As transformações esperadas serão implementadas fora do código sob teste. Em Amplitude, a permutação das componentes de entrada exigirá a permutação correspondente das amplitudes. Uma permutação arbitrária de componentes não se reduz, em geral, a uma permutação de qubits. As comparações entre estados respeitarão a equivalência por fase global.
 
@@ -166,7 +182,11 @@ Cada mutante conterá um defeito deliberado, introduzido por uma pequena altera�
 | Amplitude | Permutar índices; descartar componente; preencher incorretamente; alterar normalização; remover sinal ou alterar sinal relativo |
 | Interface clássica | Aceitar formato ou valor proibido; rejeitar entrada válida; inferir dimensão incorretamente |
 
-A avaliação terá dois corpora, com contagens separadas. O principal reunirá os mutantes cuja não equivalência tenha sido demonstrada em pelo menos uma entrada válida. Os defeitos que se manifestem apenas na aceitação de entradas proibidas formarão o corpus de contratos e ficarão fora do denominador principal. Já a rejeição indevida de uma entrada válida poderá ser detectada na comparação principal.
+A faixa experimental de Angle limitará as entradas fornecidas pelas suítes, mas não os parâmetros internos produzidos pelos defeitos. Um mutante que substitua uma rotação de parâmetro `θᵢ` por outra de parâmetro `2θᵢ` poderá produzir um ângulo fora de `[-π, π]`. Esse comportamento será avaliado em relação ao estado especificado para a entrada original, sem rejeição motivada exclusivamente pela saída do parâmetro dessa faixa. Eventuais exceções serão registradas conforme o protocolo de execução.
+
+A avaliação terá dois corpora, com contagens separadas. O principal reunirá apenas os defeitos cuja não equivalência possa ser demonstrada por alguma entrada válida pertencente ao domínio experimental da configuração avaliada. Em Angle, a testemunha da campanha principal deverá pertencer a `[-π, π]`; uma divergência demonstrada apenas fora dessa faixa será evidência sobre o contrato geral da interface, sem estabelecer a elegibilidade do mutante para essa comparação. Os defeitos que se manifestem apenas na aceitação de entradas proibidas formarão o corpus de contratos e ficarão fora do denominador principal. Já a rejeição indevida de uma entrada válida pertencente ao domínio experimental da configuração avaliada poderá ser detectada na comparação principal.
+
+A equivalência será examinada no domínio experimental e na dimensão considerados, distinguindo-se essa classificação de uma eventual equivalência em todo o domínio da interface.
 
 O catálogo de mutantes registrará identificador, encoder, tamanho, categoria, alteração, localização, condição de ativação e justificativa. Cada registro indicará se reproduz um defeito real documentado ou se adapta uma categoria da literatura. A taxonomia de falhas híbridas ajudará a justificar as escolhas, sem estabelecer a frequência desses defeitos em encoders [5].
 
@@ -175,11 +195,11 @@ As regras de seleção e a quantidade por categoria serão fixadas antes da aval
 Os mutantes serão classificados da seguinte forma:
 
 - **Inválido ou incompetente:** um erro na construção ou importação da mutação impede o experimento. Será excluído, com registro do motivo.
-- **Equivalente comprovado:** preserva o comportamento do contrato no domínio considerado. Ficará fora do denominador de detecção e poderá servir como controle.
-- **Não equivalente demonstrado:** há pelo menos uma entrada válida e uma justificativa independente que revela a diferença. A entrada testemunha não será acrescentada automaticamente às suítes finais.
+- **Equivalente comprovado:** preserva o comportamento do contrato no domínio experimental e na dimensão considerados. Ficará fora do denominador de detecção e poderá servir como controle; essa classificação não afirma equivalência em todo o domínio da interface.
+- **Não equivalente demonstrado:** há pelo menos uma entrada válida pertencente ao domínio experimental da configuração e uma justificativa independente que revela a diferença. A entrada testemunha não será acrescentada automaticamente às suítes finais.
 - **Equivalência não resolvida:** ficará em uma lista separada, fora do corpus principal, até que sua situação seja esclarecida. Sobreviver às suítes comparadas não será critério para essa classificação.
 - **Não exercitado:** não foi ativado pela suíte, mas permanecerá no denominador.
-- **Exceção em entrada válida:** pode indicar a detecção de um mutante válido; não basta para classificá-lo como incompetente e excluí-lo.
+- **Exceção em entrada válida:** pode indicar a detecção de um mutante válido no domínio experimental da configuração; não basta para classificá-lo como incompetente e excluí-lo.
 - **Timeout ou falha de infraestrutura:** será registrado separadamente, sem contar automaticamente como detecção semântica.
 
 Alterações que introduzam apenas uma fase global são equivalentes para o contrato de estado preparado. Multiplicar todo o vetor de Amplitude por `-1`, por exemplo, preserva o estado físico. Se a biblioteca desfizer uma alteração na normalização, a classificação deverá considerar esse efeito real.
@@ -192,7 +212,7 @@ O orçamento principal será um teto `B` de chamadas ao encoder para cada combin
 
 O piloto definirá tetos pequenos, compatíveis com o número de exemplos disponíveis. As três suítes terão o mesmo teto em cada estrato. Serão informadas as chamadas efetivas, os pares completos e as entradas distintas, junto aos resultados de eficácia. Se a lista de S1 terminar antes de atingir o teto, não será repetida para simular maior diversidade. A comparação por prefixos do orçamento só usará verificações completas.
 
-Basis possui apenas `2ⁿ` entradas. Nos tamanhos propostos, enumerá-las pode saturar a detecção. Esse efeito de teto será registrado; os resultados não motivarão a retirada de casos para produzir diferenças entre as suítes.
+Basis possui apenas `2ⁿ` entradas lógicas por tamanho. Representações booleanas, inteiras ou de ponto flutuante da mesma cadeia não ampliarão essa contagem. Nos tamanhos propostos, enumerá-las pode saturar a detecção. Esse efeito de teto será registrado; os resultados não motivarão a retirada de casos para produzir diferenças entre as suítes.
 
 As suítes usarão os mesmos mutantes e condições. Todas serão executadas até o fim, mesmo após uma detecção, para permitir a comparação do custo completo. O índice da primeira detecção também poderá ser registrado. A ordem das suítes será alternada ou aleatorizada de forma reproduzível para reduzir os efeitos de aquecimento e carga da máquina. A avaliação não exigirá execução paralela.
 
@@ -200,11 +220,11 @@ Se um teste ou o ambiente falhar, a coleta afetada será interrompida até a cor
 
 ## Métricas e análise
 
-Para cada encoder e dimensão, `M` representa os mutantes gerados; `I`, os inválidos; `E`, os equivalentes comprovados; e `U`, os ainda não qualificados. O conjunto elegível será `A = M \ (I ∪ E ∪ U)`, formado pelos mutantes válidos cuja não equivalência foi demonstrada. Se `K_s,r` é o conjunto de elegíveis detectados pela suíte `s` na repetição `r`, o score de mutação será:
+Para cada encoder e dimensão, `M` representa os candidatos à comparação principal, sem o corpus complementar de contratos; `I`, os inválidos; `E`, os equivalentes comprovados no domínio experimental; e `U`, os ainda não qualificados. O conjunto elegível será `A = M \ (I ∪ E ∪ U)`, formado pelos mutantes válidos cuja não equivalência foi demonstrada no domínio experimental da configuração. Se `K_s,r` é o conjunto de elegíveis detectados pela suíte `s` na repetição `r`, o score de mutação será:
 
 `MS_s,r = |K_s,r| / |A|`, quando o denominador for diferente de zero.
 
-As suítes terão o mesmo denominador. Um mutante poderá ser detectado por asserção ou por exceção inesperada em entrada válida. A detecção total será apresentada separadamente da detecção com evidência de violação em um estado retornado. Essa distinção impedirá que um grande número de exceções seja interpretado como eficácia contra falhas silenciosas. Se houver mais de um modo de detecção, o mutante contará uma única vez no total, mas poderá aparecer em mais de uma contagem por modo.
+As suítes terão o mesmo denominador. Um mutante poderá ser detectado por asserção ou por exceção inesperada em entrada válida pertencente ao domínio experimental da configuração. A detecção total será apresentada separadamente da detecção com evidência de violação em um estado retornado. Essa distinção impedirá que um grande número de exceções seja interpretado como eficácia contra falhas silenciosas. Se houver mais de um modo de detecção, o mutante contará uma única vez no total, mas poderá aparecer em mais de uma contagem por modo.
 
 Os mutantes não exercitados permanecerão no denominador. Inválidos, equivalentes e não qualificados serão contados, com justificativa para cada exclusão. A triagem será independente das três suítes e ficará definida antes da avaliação final. Mutantes elegíveis que excedam o timeout também permanecerão no denominador; sem uma detecção válida, serão marcados como inconclusivos. Uma detecção anterior ao timeout continuará contando, mas a execução e seu custo ficarão registrados como incompletos. Essas contagens acompanharão o score.
 
@@ -233,9 +253,10 @@ O piloto servirá para validar as implementações e as referências, estimar o 
 | --- | --- |
 | Versões e ambiente | Dependências compatíveis e registradas; instruções de reprodução verificadas |
 | Implementações e oráculos | Casos calculados manualmente e propriedades básicas conferidos; convenção de índices validada |
+| Contratos de entrada | Casos válidos e inválidos identificados separadamente; aceitação, condições de rejeição, precedência das validações e exceções esperadas por caso conferidas |
 | Tolerâncias | Controles corretos e equivalentes aprovados com margem numérica justificada |
-| Corpus de entradas | Classes, distribuições, proporções, lista de S1 e regras de transformação documentadas |
-| Mutantes | Catálogo, validade, equivalência conhecida, regras de seleção e distribuição por categoria registrados |
+| Corpus de entradas | Classes, distribuições, proporções, lista de S1 e regras de transformação documentadas; faixa experimental de Angle preservada nas origens e transformações |
+| Mutantes | Catálogo, validade, equivalência conhecida no domínio experimental, testemunhas nesse domínio, regras de seleção e distribuição por categoria registrados |
 | Orçamento e repetições | Estimativa do tempo completo compatível com o cronograma; quantidade de casos e sementes congelada |
 | Timeout | Limite escolhido a partir do custo observado, igual entre condições comparáveis |
 | Análise | Denominadores, agregações e procedimento de incerteza registrados antes dos resultados finais |
@@ -251,6 +272,7 @@ Cada registro conterá encoder, tamanho, suíte, identificador do mutante, categ
 A monografia deverá discutir os seguintes limites:
 
 - Uma implementação por família e circuitos pequenos restringem a generalização.
+- Os resultados estarão restritos aos contratos, às faixas de entrada e aos tamanhos avaliados. Em Angle, a comparação em `[-π, π]` não demonstrará eficácia das suítes em todo o domínio finito aceito pela interface.
 - Dados sintéticos e mutantes escolhidos não estimam prevalência ou detecção de todas as falhas reais.
 - Compartilhar simulador e infraestrutura pode introduzir erros comuns; referências analíticas independentes reduzem parte desse risco, sem eliminá-lo.
 - Suítes completas variam em geração e oráculo; uma diferença observada não identifica, isoladamente, a contribuição causal de cada componente.
@@ -288,4 +310,4 @@ As páginas indicadas referem-se aos PDFs locais, com indicação da paginação
 7. **NumPy, documentação oficial**, consultada em 02/10/2026: [geração aleatória](https://numpy.org/doc/stable/reference/random/generator.html). Fundamenta o mecanismo proposto para gerar entradas, a complementar com versão e dados efetivos.
 8. **pytest, documentação oficial**, consultada em 02/10/2026: [introdução e execução de testes](https://docs.pytest.org/en/stable/getting-started.html). Fundamenta a escolha do executor de verificações.
 
-O [guia de fundamentação](pesquisa_fundamentacao.md) e o referencial já redigido registram a etapa em que as escolhas experimentais ainda estavam abertas. Este protocolo documenta as decisões e propostas de 02/10/2026; os materiais anteriores preservam o contexto em que foram escritos.
+O [guia de fundamentação](pesquisa_fundamentacao.md) e o referencial já redigido registram a etapa em que as escolhas experimentais ainda estavam abertas. Este protocolo documenta as decisões e propostas de 02/10/2026, com a revisão dos contratos e de suas consequências experimentais em 21/10/2026; os materiais anteriores preservam o contexto em que foram escritos.

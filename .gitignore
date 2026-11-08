@@ -26,3 +26,8 @@ __pycache__/
 htmlcov/
 *.log
 tmp/
+dist/
+build/
+*.egg-info/
+
+experiments/*

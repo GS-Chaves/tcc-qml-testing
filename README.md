@@ -12,7 +12,13 @@ O título e a pergunta vêm do documento `Tema-do-TCC.txt` e ainda são provisó
 
 ## Estado do projeto
 
-O escopo definido em 02/10/2026 prevê três encoders — Basis, Angle com rotações RY e Amplitude —, dados sintéticos e implementação em Python com Qiskit. Os testes observarão o vetor de estado em simulação ideal. O [protocolo experimental](docs/metodologia_experimental.md) descreve o estudo e os parâmetros que ainda dependem do piloto. A implementação e a coleta de resultados estão pendentes.
+O projeto contém implementações de Basis, Angle e Amplitude em Qiskit, dez mutantes controlados, três controles equivalentes e um procedimento de qualificação em simulação ideal. O ambiente usa Python 3.13 e dependências registradas em `uv.lock`.
+
+O [README dos encoders](src/qml_encoding/encoders/README.md) explica o uso. Os [contratos](docs/encoder-contracts.md) documentam as representações, os defeitos e as condições das evidências. A [avaliação da POC original](docs/encoder-poc-review.md) registra os problemas identificados antes desta implementação.
+
+Os circuitos seguem a ordem de qubits do TCC e do vetor nativo do Qiskit: em Basis e Angle, a entrada de índice `i` atua em `q(n-1-i)`; em Amplitude, a componente de índice `j` ocupa a amplitude de índice `j`. Por exemplo, Basis `[1, 0]` aplica X em q1 e prepara `|10>`, com vetor `[0, 0, 1, 0]`, diretamente em `Statevector.from_instruction` e em `logical_statevector`.
+
+A qualificação verifica os objetos que serão usados na pesquisa. Estratégias de teste, datasets e protocolo de comparação experimental ainda precisam ser definidos.
 
 ## Organização
 
@@ -38,7 +44,69 @@ Para editar o mapa abaixo, abra esta pasta como um vault no Obsidian com o plugi
 
 ## Desenvolvimento
 
-Registre as decisões metodológicas e técnicas em `docs/`. Ao implementar os experimentos, inclua as dependências e os comandos de execução.
+### Com Docker
+
+Tenha Docker e Docker Compose instalados e o motor Docker em execução. No macOS,
+abra o Docker Desktop. Python e uv são instalados na imagem; não precisam estar
+instalados no computador.
+
+Na raiz do repositório, construa a imagem e execute a qualificação:
+
+```sh
+docker compose build
+docker compose run --rm app
+```
+
+O comando padrão grava `qualification.json`, `qualification.csv` e `manifest.json`
+em `experiments/encoder-qualification/docker-run/`. A pasta `experiments/` é
+compartilhada com o computador, então os resultados permanecem após a remoção do
+container. A qualificação termina ao concluir e propaga seu código de saída.
+
+Cada execução exige uma pasta nova. Para escolher outro nome ou passar opções:
+
+```sh
+docker compose run --rm app qualify-encoders \
+  --output experiments/encoder-qualification/revisao-pr-01
+```
+
+A imagem também inclui as ferramentas de desenvolvimento:
+
+```sh
+docker compose run --rm app pytest -v
+docker compose run --rm app ruff check .
+docker compose run --rm app ruff format --check .
+docker compose run --rm app mypy
+```
+
+Para experimentar os exemplos do [README dos encoders](src/qml_encoding/encoders/README.md),
+abra o interpretador com `docker compose run --rm app python`. Use `exit()` para sair.
+Após alterar código, testes ou dependências, execute `docker compose build` novamente.
+
+A imagem usa Python 3.13 e instala as dependências de execução e desenvolvimento
+do `uv.lock` com `uv sync --frozen`. O Dockerfile segue a
+[integração oficial do uv com Docker](https://docs.astral.sh/uv/guides/integration/docker/).
+O histórico Git fica fora da imagem: os campos `git_commit`, `git_branch` e
+`git_dirty` dos relatórios serão `null`. A proveniência registra as versões do
+ambiente e os hashes dos arquivos Python do pacote; nesse modo, não inclui hashes
+dos testes, do `pyproject.toml`, do `uv.lock` ou de `.python-version`.
+
+### Com Python local
+
+Na raiz do repositório:
+
+```sh
+uv sync --frozen
+uv run pytest
+uv run ruff check .
+uv run ruff format --check .
+uv run mypy
+uv build
+uv run qualify-encoders --output experiments/encoder-qualification/my-run
+```
+
+O último comando exige uma pasta nova e produz evidências em JSON e CSV. O manifesto final contém os hashes dos arquivos. O código de saída é 1 quando a qualificação falha. Uma execução anterior não é sobrescrita.
+
+Registrar as decisões metodológicas e técnicas em `docs/`. Novos experimentos devem documentar as dependências e os comandos necessários para reproduzi-los.
 
 Cada execução deve registrar a configuração, a versão do código, o ambiente, as entradas, as sementes aleatórias usadas e os resultados. Identifique as hipóteses e os resultados esperados para distingui-los do que foi medido.
 
@@ -52,6 +120,9 @@ As entregas estão previstas no planejamento e dependem da implementação e da 
 
 ## Metodologia e próximos passos
 
-O [protocolo de 02/10/2026](docs/metodologia_experimental.md) propõe comparar três suítes: exemplos explícitos, propriedades com geração de entradas e relações metamórficas. A avaliação mede a detecção de defeitos de implementação, sem ruído físico ou amostragem por shots. O protocolo explica essa escolha e a revisão da proposta anterior de incluir ruído.
+- Avaliar a representatividade do catálogo sintético e decidir se o recorte inicial de três encoders e até cinco qubits deve ser ampliado.
+- Selecionar as estratégias de teste e as métricas de avaliação.
+- Definir o protocolo experimental sobre a base já qualificada e decidir sobre integrações com ferramentas de teste.
+- Esclarecer se o ruído quântico fará parte dos experimentos e como será distinguido de defeitos na implementação da codificação de dados.
 
 O piloto deve definir o catálogo de mutantes, a configuração dos geradores, as versões das dependências, as tolerâncias, os orçamentos e o número de repetições. Essas escolhas precisam estar registradas e fixadas antes da avaliação final. O planejamento registra 18/10/2026 como prazo de conclusão do TCC.
