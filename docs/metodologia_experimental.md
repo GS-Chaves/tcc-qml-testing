@@ -2,7 +2,19 @@
 
 Este protocolo define como avaliar a eficácia de testes na interface de codificação clássico-quântica, a partir das decisões tomadas em **2 de outubro de 2026**, com revisão dos contratos de entrada em **21 de outubro de 2026**, conforme a metodologia atualizada no TCC. O estudo abrange três encoders pequenos, dados sintéticos e simulação ideal com acesso ao vetor de estado. O planejamento de 02/10 previa concluir o TCC até **18 de outubro de 2026**.
 
-O documento orienta a implementação e a redação da metodologia no Overleaf, sem apresentar experimentos executados ou resultados. As seções seguintes distinguem as decisões do projeto, as propostas de implementação e os parâmetros previstos para definição no piloto. As referências fundamentam os conceitos e os cuidados metodológicos; as escolhas do experimento estão descritas neste protocolo.
+O documento orienta a implementação e a redação da metodologia no Overleaf. A revisão de 22/10/2026 implementa o executor comparativo e explicita as decisões operacionais em [Campanha experimental reproduzível](campanha_experimental.md). Resultados efetivamente medidos ficam nos artefatos das execuções; as referências fundamentam conceitos e cuidados metodológicos, sem validar a implementação por si mesmas.
+
+### Atualização operacional de 22/10/2026
+
+A grade inicial de 15 estratos passou a ser coberta integralmente pelas três suítes. S1 contém 69 exemplos definidos por classes; S2 usa três classes estruturadas e uma uniforme em cada ciclo de quatro casos. S3 intercala origens e relações e varia posições, pares e escalas de forma reproduzível. O compartilhamento S2/S3 é verificado pelos valores efetivos, além de identificadores e sementes. A qualificação complementar confere tipos exatos de exceção e aceitação de entradas válidas, incluindo ângulos fora da faixa experimental.
+
+O catálogo passou a incluir 17 operadores, com elegibilidade independente por dimensão e distinção entre equivalência ao original, duplicidade entre mutantes, ausência de evidência e erro de qualificação. A ausência de detecção por uma suíte não estabelece equivalência. Testes dos próprios julgadores e do executor precedem a campanha.
+
+O observador implementado usa `Operator` do Qiskit, verifica a unitariedade do circuito e extrai a primeira coluna. Isso concretiza e substitui a possibilidade anterior de usar diretamente `Statevector.from_instruction`; os tempos incluem a construção e a validação da matriz. A equivalência exigida pelo contrato continua sendo a do estado preparado a partir de zero.
+
+O piloto inicial usa cinco sementes separadas da coleta final. A regra de calibração de orçamento, tolerâncias, timeout e repetições foi registrada em [Campanha experimental reproduzível](campanha_experimental.md#regra-de-calibração-e-congelamento), antes de coletar resultados finais. O teto comum é por chamadas de encoder; S1 pode esgotar sua lista antes dele, e S3 consome duas chamadas novas por par aplicável. O programa salva entradas, decisões, custos, controles e modos de detecção; a síntese é reconstruída dos registros brutos. Essas escolhas detalham o protocolo anterior e não alteram a pergunta de pesquisa nem acrescentam ruído, treinamento ou um quarto braço experimental.
+
+A [avaliação executada em 22/10](../results/2026-10-22/README.md) registra o piloto e a coleta final de 80 sementes, com teto de 16 chamadas, tolerância de fidelidade `1e-10`, norma `1e-12` e timeout de 10 segundos. O limite de 80 ficou abaixo da estimativa de 89 da regra de planejamento, o que é relatado como limitação. Os resultados não substituem a discussão de representatividade ou a fundamentação da contribuição científica.
 
 A revisão de 21/10 substitui a rejeição geral de booleanos pela aceitação de representações booleanas de bits em Basis, explicita a aceitação de bits exatos em ponto flutuante e diferencia `TypeError` de `ValueError` na interface dos encoders. Também substitui a restrição do domínio de Angle a `[-π, π]` pela aceitação de ângulos reais finitos compatíveis com `float64`, mantendo `[-π, π]` como faixa experimental da comparação. Essas são mudanças explícitas em relação ao protocolo anterior. A adequação das verificações de contrato deverá ser conferida antes da coleta; esta revisão documental não constitui evidência de execução dos casos adicionais.
 
@@ -17,7 +29,7 @@ A tabela reúne as escolhas acordadas com o autor, incluindo a revisão de 21/10
 | Contratos gerais | Bits diretamente; ângulos em radianos com escala identidade; normalização interna e preenchimento com zeros em Amplitude | Definido |
 | Representações de Basis | Valores exatos zero e um em representações inteiras, booleanas ou de ponto flutuante | Revisado em 21/10/2026 |
 | Faixa de Angle na comparação | Entradas de origem e transformadas em `[-π, π]`; a interface também aceita ângulos finitos fora dessa faixa, sujeitos à conversão para `float64` | Revisado em 21/10/2026 |
-| Dimensões piloto | Basis e Angle: 1, 2, 3 e 4 qubits; Amplitude: dimensões 2, 3, 4, 5, 8, 9 e 16 | Grade inicial acordada para o piloto |
+| Dimensões principais | Basis e Angle: 1, 2, 3 e 4 qubits; Amplitude: dimensões 2, 3, 4, 5, 8, 9 e 16 | Grade adotada na campanha em 22/10/2026 |
 | Dados | Sintéticos, com casos conhecidos, fronteiras e geração aleatória | Definido; dados reais poderão ser considerados em trabalhos futuros |
 | Comparação | Suítes completas por exemplos, propriedades e relações metamórficas | Definido, com prioridade à simplicidade |
 | Observação | Vetor de estado em simulação ideal | Definido, sem segunda etapa por medições |
@@ -100,7 +112,7 @@ As verificações comuns de contrato também incluirão casos válidos que dever
 
 Qiskit construirá os circuitos e fornecerá seus vetores de estado. Recomenda-se usar NumPy para calcular as referências analíticas e gerar entradas, e pytest para organizar as verificações [6–8]. O controlador dos experimentos registrará o resultado de cada caso e continuará a suíte após a primeira reprovação.
 
-O vetor de estado poderá ser obtido com `qiskit.quantum_info.Statevector.from_instruction`, sem backend de hardware, credenciais de nuvem ou amostragem por shots. O uso de bibliotecas adicionais deverá ser justificado pelas necessidades da implementação. QuCheck, MorphQ e QMutPy não são dependências obrigatórias; seus artigos fundamentam o desenho do estudo.
+O vetor de estado é obtido da primeira coluna de `qiskit.quantum_info.Operator`, após verificar unitariedade, sem backend de hardware, credenciais de nuvem ou amostragem por shots. A matriz completa tem `4**n` elementos, e esse custo faz parte da observação medida. O contrato compara somente o estado preparado a partir de zero, não o operador inteiro com uma referência. QuCheck, MorphQ e QMutPy não são dependências obrigatórias; seus artigos fundamentam o desenho do estudo.
 
 A compatibilidade entre as versões de Python, Qiskit, NumPy e pytest será verificada antes do piloto, quando serão fixadas as versões exatas. As documentações foram consultadas em 02/10/2026. Também será registrada a versão efetivamente usada, pois as páginas de documentação podem mudar.
 
@@ -196,6 +208,7 @@ Os mutantes serão classificados da seguinte forma:
 
 - **Inválido ou incompetente:** um erro na construção ou importação da mutação impede o experimento. Será excluído, com registro do motivo.
 - **Equivalente comprovado:** preserva o comportamento do contrato no domínio experimental e na dimensão considerados. Ficará fora do denominador de detecção e poderá servir como controle; essa classificação não afirma equivalência em todo o domínio da interface.
+- **Duplicado comprovado:** transforma toda entrada do estrato da mesma forma que outro mutante elegível identificado. Ficará fora do denominador, com prova e referência ao representante, sem ser confundido com equivalência ao original.
 - **Não equivalente demonstrado:** há pelo menos uma entrada válida pertencente ao domínio experimental da configuração e uma justificativa independente que revela a diferença. A entrada testemunha não será acrescentada automaticamente às suítes finais.
 - **Equivalência não resolvida:** ficará em uma lista separada, fora do corpus principal, até que sua situação seja esclarecida. Sobreviver às suítes comparadas não será critério para essa classificação.
 - **Não exercitado:** não foi ativado pela suíte, mas permanecerá no denominador.

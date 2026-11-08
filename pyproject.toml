@@ -15,6 +15,8 @@ dependencies = [
 
 [project.scripts]
 qualify-encoders = "qml_encoding.qualification:main"
+run-campaign = "qml_encoding.campaign:main"
+calibrate-campaign = "qml_encoding.campaign_calibration:main"
 
 [dependency-groups]
 dev = [

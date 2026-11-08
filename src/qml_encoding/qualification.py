@@ -43,7 +43,7 @@ from qml_encoding.provenance import environment_manifest, source_hashes
 
 REPORT_SCHEMA_VERSION = "1.0"
 CONTRACT_VERSION = "2.0"
-CATALOG_VERSION = "2.0"
+CATALOG_VERSION = "3.0"
 
 ENCODERS = MappingProxyType(
     {

@@ -1,9 +1,9 @@
-"""S1: lista fixa e ordenada de exemplos com referência conhecida.
+"""S1: grade fixa de classes escolhidas a partir dos contratos, sem sorteios.
 
-Cobre, por encoder, as classes de entrada previstas no contrato: tamanhos
-extremos, sinais mistos, ângulos notáveis e amplitudes cujo comprimento não é
-potência de dois. Cada caso é comparado contra o oráculo independente de
-qml_encoding.oracles através de qml_encoding.suites.common.evaluate_case.
+A grade principal inclui Basis/Angle n=1..4 e Amplitude d=2,3,4,5,8,9,16.
+Basis n=1 esgota suas duas entradas possíveis; não duplica entradas para aparentar
+quatro casos distintos. Os outros estratos têm ao menos quatro casos. As classes
+são definidas por propriedades da entrada, independentemente dos mutantes.
 """
 
 import math
@@ -15,75 +15,89 @@ from qml_encoding.suites.common import DEFAULT_FIDELITY_TOLERANCE, SuiteResult, 
 
 @dataclass(frozen=True, slots=True)
 class FixedCase:
-    """Um caso de S1: entrada fixa, encoder e por que ela foi escolhida.
-
-    Atributos:
-        id: identificador estável do caso nos relatórios e nas evidências.
-        encoder: contrato do encoder exercitado por esta entrada.
-        values: entrada usada, na mesma ordem lógica aceita pelo encoder.
-        note: razão didática da escolha, sem papel na execução do teste.
-    """
+    """Entrada fixa com classe e justificativa explícitas para rastreabilidade."""
 
     id: str
     encoder: EncoderKind
     values: tuple[float, ...]
     note: str
+    class_label: str = "fixed"
 
 
-S1_CASES: tuple[FixedCase, ...] = (
-    FixedCase("s1-basis-single-zero", EncoderKind.BASIS, (0.0,), "Um qubit, estado |0>."),
-    FixedCase("s1-basis-single-one", EncoderKind.BASIS, (1.0,), "Um qubit, estado |1>."),
-    FixedCase(
-        "s1-basis-three-bits-index-five",
-        EncoderKind.BASIS,
-        (1.0, 0.0, 1.0),
-        "Três qubits, índice 5 de 8; cobre uma entrada assimétrica.",
-    ),
-    FixedCase(
-        "s1-basis-five-bits-all-ones",
-        EncoderKind.BASIS,
-        (1.0, 1.0, 1.0, 1.0, 1.0),
-        "Maior tamanho aceito pelo contrato, índice 31 de 32.",
-    ),
-    FixedCase("s1-angle-zero", EncoderKind.ANGLE, (0.0,), "RY(0) preserva |0>, caso degenerado."),
-    FixedCase("s1-angle-pi", EncoderKind.ANGLE, (math.pi,), "RY(pi) leva exatamente a |1>."),
-    FixedCase(
-        "s1-angle-equal-superposition-pair",
-        EncoderKind.ANGLE,
-        (math.pi / 2, math.pi / 2),
-        "Dois qubits em superposição igual; útil para conferir o produto tensorial.",
-    ),
-    FixedCase(
-        "s1-angle-mixed-signs-three-qubits",
-        EncoderKind.ANGLE,
-        (-math.pi / 3, math.pi / 4, -1.1),
-        "Três ângulos com sinais alternados, fora dos múltiplos notáveis de pi.",
-    ),
-    FixedCase(
-        "s1-amplitude-equal-pair",
-        EncoderKind.AMPLITUDE,
-        (1.0, 1.0),
-        "Menor entrada aceita, já potência de dois.",
-    ),
-    FixedCase(
-        "s1-amplitude-mixed-signs-needs-padding",
-        EncoderKind.AMPLITUDE,
-        (1.0, -2.0, 3.0),
-        "Sinais mistos e comprimento 3, que exige preenchimento até 4.",
-    ),
-    FixedCase(
-        "s1-amplitude-single-negative-component",
-        EncoderKind.AMPLITUDE,
-        (0.0, -5.0),
-        "Só uma amplitude não nula, negativa; o estado deve virar |1> com fase -1.",
-    ),
-    FixedCase(
-        "s1-amplitude-large-magnitude",
-        EncoderKind.AMPLITUDE,
-        (1e150, 1e150, 1e150, 1e150),
-        "Valores grandes que poderiam transbordar numa norma calculada sem cuidado.",
-    ),
-)
+def _fixed_cases() -> tuple[FixedCase, ...]:
+    """Expande uma tabela finita de regras determinísticas, sem consultar mutantes."""
+    cases: list[FixedCase] = []
+    for size in (1, 2, 3, 4):
+        basis_classes = [
+            ("all_zero", (0.0,) * size, "Fronteira inferior do índice binário."),
+            ("all_one", (1.0,) * size, "Fronteira superior do índice binário."),
+        ]
+        if size > 1:
+            basis_classes.extend(
+                [
+                    ("first_bit", (1.0,) + (0.0,) * (size - 1), "Primeira posição ativa."),
+                    ("last_bit", (0.0,) * (size - 1) + (1.0,), "Última posição ativa."),
+                ]
+            )
+        cases.extend(
+            FixedCase(f"s1-basis-{size}-{label}", EncoderKind.BASIS, values, note, label)
+            for label, values, note in basis_classes
+        )
+        angle_classes = (
+            ("zero", (0.0,) * size, "Identidade em todas as posições."),
+            ("negative_boundary", (-math.pi,) * size, "Extremo inferior da campanha."),
+            ("positive_boundary", (math.pi,) * size, "Extremo superior da campanha."),
+            (
+                "sparse_notable",
+                (0.0,) * (size - 1) + (math.pi / 2,),
+                "Uma rotação notável na última posição; demais posições são zero.",
+            ),
+            (
+                "ordered_mixed",
+                tuple(
+                    (-1.0) ** (index + 1) * (index + 1) * math.pi / (2 * (size + 1))
+                    for index in range(size)
+                ),
+                "Magnitudes crescentes e sinais alternados, preservando a ordem lógica.",
+            ),
+        )
+        cases.extend(
+            FixedCase(f"s1-angle-{size}-{label}", EncoderKind.ANGLE, values, note, label)
+            for label, values, note in angle_classes
+        )
+    for size in (2, 3, 4, 5, 8, 9, 16):
+        ordered = tuple((-1.0) ** index * (index + 1) / size for index in range(size))
+        amplitude_classes = (
+            ("unit_first", (1.0,) + (0.0,) * (size - 1), "Uma componente não nula."),
+            (
+                "signed_sparse",
+                (1.0,) + (0.0,) * (size - 2) + (-0.5,),
+                "Extremidades não nulas com sinais e magnitudes diferentes.",
+            ),
+            (
+                "ordered_mixed",
+                ordered,
+                "Magnitudes crescentes, sinais alternados e ordem explícita.",
+            ),
+            (
+                "large_equal",
+                (1e150,) * size,
+                "Escala grande e amplitudes iguais; testa normalização numericamente estável.",
+            ),
+            (
+                "tiny_ordered",
+                tuple(1e-150 * value for value in ordered),
+                "Escala pequena não nula; mantém sinais e magnitudes relativas.",
+            ),
+        )
+        cases.extend(
+            FixedCase(f"s1-amplitude-{size}-{label}", EncoderKind.AMPLITUDE, values, note, label)
+            for label, values, note in amplitude_classes
+        )
+    return tuple(cases)
+
+
+S1_CASES: tuple[FixedCase, ...] = _fixed_cases()
 
 
 def run_s1(*, tolerance: float = DEFAULT_FIDELITY_TOLERANCE) -> tuple[SuiteResult, ...]:

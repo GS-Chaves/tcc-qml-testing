@@ -1,127 +1,154 @@
 # Suítes S1, S2 e S3 — avaliação dos encoders
 
-## Separação de finalidades
+## Finalidades e implementações
 
-`qml_encoding.qualification` (Roberto) responde "o encoder e seus mutantes
-estão corretos?". As suítes deste documento respondem outra pergunta: "um
-conjunto de testes é capaz de perceber desvios do contrato?". As duas coisas
-usam o mesmo catálogo de mutantes, mas não devem ser misturadas nos números
-finais de detecção, conforme já alertado em `encoder-contracts.md`.
+`qml_encoding.qualification` verifica a preparação dos encoders e as testemunhas
+do catálogo semântico. `qml_encoding.mutation_qualification` determina a
+elegibilidade de cada mutante em cada dimensão, com entradas próprias e referências
+matemáticas independentes. As suítes medem detecção em seus próprios casos. Uma
+qualificação de testemunha não é um resultado de S1, S2 ou S3.
 
-## Reaproveitamento explícito
+`qml_encoding.campaign` materializa os planos, aplica orçamento e registra a
+execução comparativa. O [protocolo](metodologia_experimental.md) e o
+[guia da campanha](campanha_experimental.md) definem a interpretação dos resultados.
+Os testes automatizados do repositório validam o mecanismo; as conclusões empíricas
+devem apontar para uma execução completa, com manifesto e dados brutos.
 
-As suítes **não duplicam** os oráculos nem as observações. Elas chamam
-diretamente:
+S1 e S2 usam `expected_basis`, `expected_angle` e `expected_amplitude`, de
+`oracles.py`. Esses oráculos são independentes da construção dos encoders. S3
+calcula a previsão a partir do estado observado da origem e da transformação
+matemática da relação. As três usam observação de estado ideal e fidelidade
+invariante a fase global, com verificações comuns em `suites/common.py`.
 
-- `qml_encoding.oracles.expected_basis/expected_angle/expected_amplitude` —
-  resultado matemático esperado, independente dos encoders.
-- `qml_encoding.observations.logical_statevector/fidelity/validate_state` —
-  extração do estado real do circuito e comparação tolerante a fase global.
+## S1 — casos fixos por estrato
 
-Reaproveitar evita duas implementações divergentes do mesmo contrato;
-o trabalho original desta parte está em S1, S2 e S3, que ainda não existiam.
+`S1_CASES` contém **69 casos**, definidos por regras finitas a partir dos contratos.
+A grade principal é Basis/Angle `n ∈ {1,2,3,4}` e Amplitude
+`d ∈ {2,3,4,5,8,9,16}`. Todos os estratos dessa grade têm casos fixos:
 
-## S1 — lista fixa (`s1_fixed.py`)
+| Encoder | Classes fixas | Quantidade |
+| --- | --- | ---: |
+| Basis | Todos zero, todos um, primeira posição ativa e última posição ativa. Em n=1 há somente as duas entradas distintas possíveis. | 14 |
+| Angle | Zero, fronteiras −π/+π, rotação notável esparsa, magnitudes ordenadas com sinais alternados. | 20 |
+| Amplitude | Componente unitária, extremos esparsos com sinais mistos, componentes ordenadas com sinais mistos, escala grande igual e escala pequena ordenada. | 35 |
 
-Doze casos fixos, ordenados e documentados (`S1_CASES`), cobrindo por encoder:
-tamanho mínimo e máximo, sinais mistos, valores que exigem preenchimento
-(Amplitude) e magnitudes grandes que poderiam causar perda numérica numa
-implementação ingênua da norma. `run_s1()` compara cada caso contra o
-oráculo via fidelidade (tolerância `COMPARISON_ATOL = 1e-10`, a mesma usada em
-`observations.py`).
+A lista é independente das testemunhas do catálogo. Em Basis, primeira e última
+posições ativas fornecem casos assimétricos para `n>1`; o padrão palindrômico
+`(1,0,1)` não é usado como evidência de assimetria. `class_label` e `note`
+registram a classe e a justificativa de cada caso.
 
-## S2 — geradores reproduzíveis (`s2_generated.py`)
+A grade principal é menor que o domínio completo da interface. Os limites de
+cinco características em Basis/Angle e 32 em Amplitude permanecem exercitados
+pela qualificação complementar. `run_s1()` executa a lista completa; o executor
+da campanha aplica o teto de chamadas por estrato. Repetir a mesma lista não
+produz novas observações independentes de eficácia: as repetições de S1 servem
+para medir variação temporal.
 
-`generate_s2_cases(seed, samples_per_size)` usa `numpy.random.default_rng`
-(mesmo padrão de `cases.py`) para sortear bits, ângulos e amplitudes por
-tamanho. A semente padrão é `2024` (diferente da semente `1729` usada na
-qualificação, para não confundir as duas finalidades). Os tamanhos sorteados
-(`BASIS_SIZES`, `ANGLE_SIZES`, `AMPLITUDE_SIZES`) seguem a grade do piloto
-definida em `docs/metodologia_experimental.md`: `{1,2,3,4}` para Basis e
-Angle, `{2,3,4,5,8,9,16}` para Amplitude; os ângulos são sorteados dentro do
-domínio `[-π, π]` do contrato. Entradas de amplitude
-todas nulas são descartadas e re-sorteadas; isso é o único descarte do
-processo e não altera a quantidade final de casos. As entradas efetivamente
-usadas são o próprio retorno de `generate_s2_cases`, preservado como tupla
-imutável — é isso que deve ser registrado como evidência de uma execução.
-`run_s2()` soma a comparação por fidelidade; dimensão e norma já são
-verificadas dentro de `observations.validate_state`, chamado por
-`evaluate_case`.
+## S2 — mistura estruturada e uniforme
 
-## S3 — seis relações metamórficas (`s3_metamorphic.py`)
+`generate_s2_cases(seed, samples_per_size)` usa fluxos independentes por
+`(semente, encoder, dimensão)`. Aumentar a quantidade preserva os prefixos e
+reordenar os estratos preserva suas entradas. Os valores efetivos, a semente,
+`GENERATOR_VERSION`, a classe e a revisão do código identificam o corpus.
 
-Diferente de S1/S2, S3 não compara contra o oráculo: ela prevê o estado da
-entrada **transformada** a partir do estado já observado da entrada de
-**origem**, e compara essa previsão com o que o encoder realmente produziu.
-As origens vêm de todo S1 e de uma amostra de S2 (parâmetro
-`samples_per_size`, calculado com a mesma semente de S2 por padrão).
+Cada bloco de quatro amostras percorre três classes estruturadas e uma uniforme:
 
-As seis relações seguem a tabela de `docs/metodologia_experimental.md`
-(protocolo decidido em 02/10/2026). Em Angle, a transformação atua sobre uma
-única característica (a de índice 0), não sobre o vetor inteiro, no mesmo
-padrão de `basis_bit_flip`:
+| Encoder | Classes estruturadas (75% por bloco completo) | Classe uniforme (25%) |
+| --- | --- | --- |
+| Basis | Fronteiras, bit único ativo, extremos diferentes. | Bits equiprováveis. |
+| Angle | Fronteiras exatas ±π, ângulo notável esparso, magnitudes ordenadas e sinais alternados. | Valores em `[-π,π)`. |
+| Amplitude | Componente única, duas componentes com sinais opostos, magnitudes ordenadas com sinais alternados. | Valores em `[-1,1)`. |
 
-| Encoder   | Relação                       | Pré-condição                                             |
-|-----------|-------------------------------|----------------------------------------------------------|
-| Basis     | `basis_bit_flip`              | Sempre aplicável (sempre existe a posição 0).            |
-| Basis     | `basis_swap_positions`        | Precisa de ≥2 qubits e bits extremos diferentes.         |
-| Angle     | `angle_negate`                | Sempre aplicável (negação preserva finitude).            |
-| Angle     | `angle_bounded_shift`         | O ângulo da característica 0 precisa estar em `[-π, π]`. |
-| Amplitude | `amplitude_positive_scale`    | A escala não pode gerar overflow (perde finitude).       |
-| Amplitude | `amplitude_permute_components`| Precisa de ≥2 componentes.                               |
+Prefixos incompletos seguem a ordem declarada em `CLASS_CYCLE_BY_ENCODER`; nesse
+caso as proporções efetivas podem diferir de 75%/25% e são recuperáveis dos planos.
+O vetor Amplitude inteiramente nulo é ressorteado na classe uniforme. As classes
+estruturadas também produzem entradas válidas e não nulas. Escalas extremas são
+tratadas por S1 e pela qualificação complementar.
 
-Quando a pré-condição falha, o resultado é marcado `applicable=False` e
-`passed=None` — **não é uma falha de teste**, é um caso não aplicável, exatamente
-a distinção pedida na divisão de trabalho.
+A semente padrão da API exploratória é `2024`, com cinco casos por tamanho. A
+campanha recebe suas sementes e quantidades do arquivo de configuração. Esse
+gerador substitui o sorteio exclusivamente uniforme; as sementes antigas não
+identificam as novas entradas. `run_s2()` aplica o oráculo a cada entrada gerada.
 
-A fundamentação matemática de cada previsão:
+## S3 — relações e transformações parametrizadas
 
-- **`basis_bit_flip`**: inverter o bit na posição mais significativa
-  equivale a um XOR do índice binário do estado com o peso dessa posição.
-- **`basis_swap_positions`**: troca os bits nos pesos extremos do índice,
-  só quando eles diferem (caso contrário a troca não teria efeito observável).
-- **`angle_negate`**: nega só o ângulo da característica 0. Como
-  `RY(-θ)|0> = cos(θ/2)|0> - sin(θ/2)|1> = Z·RY(θ)|0>`, a previsão aplica a
-  matriz de Z só ao qubit dessa característica (via a mesma convenção de peso
-  usada em Basis), deixando os demais qubits intactos.
-- **`angle_bounded_shift`**: soma δ = +π/2 ou −π/2 ao ângulo da característica
-  0, escolhendo o sinal que mantém `θ + δ` dentro de `[-π, π]` (δ = +π/2
-  quando θ ≤ π/2, senão δ = −π/2). Como `RY(θ + δ) = RY(δ)·RY(θ)`, a previsão
-  aplica a matriz de `RY(δ)` só ao qubit dessa característica.
-- **`amplitude_positive_scale`**: escalar por um positivo não muda a direção
-  do vetor normalizado, então o estado previsto é idêntico ao de origem.
-- **`amplitude_permute_components`**: como a amplitude de índice *i*
-  corresponde diretamente à componente *i* (sem reordenar qubits), permutar a
-  entrada permuta exatamente essas posições do estado, preservando os zeros
-  de preenchimento.
+S3 mantém duas relações por encoder. Posições, pares e permutações são explícitos
+em `evaluate_relation` e registrados em `MetamorphicResult`:
 
-Observação importante: o contrato de Angle hoje implementado em
-`validate_angle_input` ainda não rejeita ângulos fora de `[-π, π]` (só exige
-finitude). A restrição de domínio é a meta descrita no protocolo oficial,
-ainda não codificada nos encoders. `angle_bounded_shift` já assume esse
-domínio como pré-condição, para ficar correta no dia em que essa validação
-for implementada; até lá, uma entrada de origem fora de `[-π, π]` só é
-marcada como não aplicável por esta relação, sem ser rejeitada pelo encoder.
+| Relação | Transformação e previsão | Condições de aplicação |
+| --- | --- | --- |
+| `basis_bit_flip` | Inverte o bit da posição escolhida e aplica X ao mesmo fator do estado observado. | Posição existente. |
+| `basis_swap_positions` | Troca dois bits e aplica SWAP aos mesmos fatores do estado inteiro. | Posições distintas e bits diferentes; pelo menos dois bits. |
+| `angle_negate` | Nega um ângulo e aplica Z ao fator correspondente. | Origem e transformação dentro da faixa da campanha. |
+| `angle_bounded_shift` | Soma δ=+π/2 ou −π/2 ao ângulo escolhido e aplica RY(δ) ao mesmo fator. | Sinal de δ escolhido para preservar `[-π,π]`. |
+| `amplitude_positive_scale` | Multiplica por escalar positivo e prevê o mesmo estado físico. | Escala finita positiva, sem overflow, apagamento por underflow ou perda relevante de precisão na transformação. |
+| `amplitude_permute_components` | Permuta as características e as amplitudes correspondentes, mantendo os zeros de preenchimento. | Permutação válida; pelo menos duas componentes. |
 
-## Entradas inválidas (`invalid_inputs.py`)
+Na inversão do bit de índice `i`, o peso é `w = 2^(n-1-i)` e cada amplitude
+observada de índice `j` é movida para `j XOR w`. A troca de posições permuta os
+bits correspondentes dos índices. Ambas preservam **todas** as amplitudes
+complexas e suas fases, mesmo quando um mutante produz superposição. Escolher
+a maior amplitude e reconstruir um estado de base não implementa essas relações.
 
-Casos fora do contrato de cada encoder (bits fracionários, ângulos não
-finitos, vetores vazios ou maiores que o permitido, amplitude toda nula).
-`run_invalid_inputs()` só confere se a rejeição ocorre com `TypeError` ou
-`ValueError`; esse resultado (`InvalidInputResult`) tem um tipo próprio e
-nunca é somado às comparações de estado de S1/S2/S3.
+A previsão Angle usa `RY(-θ)|0> = Z RY(θ)|0>` e
+`RY(θ+δ) = RY(δ) RY(θ)`. A relação atua na característica selecionada. As
+execuções variam posições e pares, incluindo posições internas, em vez de
+restringir a transformação à primeira característica.
 
-## Limitações conhecidas
+`run_s3()` é uma execução exploratória sem orçamento: usa S1 e um prefixo
+reproduzível de S2, intercala relações por origem e varia os parâmetros. Na
+campanha, `materialize_plans()` usa **as entradas de S2 já geradas**, intercaladas
+com origens de S1, e alterna as relações ao longo da agenda. Os planos são
+compartilhados entre referência, controles e mutantes, sem adaptação aos resultados.
+O pareamento se refere às entradas compartilhadas; a quantidade efetivamente
+consumida pode diferir devido ao custo de cada suíte.
 
-- As seis relações de S3 foram verificadas manualmente contra exemplos
-  analíticos (ver `tests/test_suite_s3.py`) e contra as testemunhas do
-  catálogo de mutantes (ver `tests/test_suite_s1.py`), mas isso não é uma
-  prova de que detectam qualquer defeito possível nos encoders.
-- `angle_full_turn_shift` e `amplitude_positive_scale` são relações que
-  **preservam** o estado (ou a fase global); por construção, uma
-  implementação que já falhe nesse invariante seria pega, mas um defeito que
-  preserve ambos os invariantes não seria revelado por elas isoladamente —
-  por isso as suítes são pensadas para atuar junto com S1 e S2, não isoladas.
-- Um caso marcado como não aplicável não significa que o encoder está
-  correto para aquela entrada; significa apenas que esta relação específica
-  não tem o que afirmar sobre ela.
+Um par aplicável custa duas chamadas, origem e derivada. Uma relação não
+aplicável registra `applicable=False`, `passed=None` e o motivo, sem chamar o
+encoder. Ela não conta como aprovação nem como detecção. Se faltar orçamento
+para completar um par, a campanha não inicia esse par.
+
+A interface Angle aceita reais finitos fora de `[-π,π]`. A restrição usada nas
+relações delimita a campanha, sem redefinir o domínio válido do encoder.
+
+## Verificação das saídas e casos de contrato
+
+`observe_encoded` exige `QuantumCircuit`, quantidade de qubits compatível com a
+entrada, saída unitária, valores finitos e norma aceitável. Para Basis/Angle, a
+dimensão esperada é `2**n`; para Amplitude, a próxima potência de dois de `d`.
+Duas saídas de dimensão igualmente errada não fazem uma relação passar.
+A fidelidade compara o estado correto ou a previsão relacional à saída observada,
+com tolerância de infidelidade explícita, padrão `1e-10`. A tolerância de norma
+continua sendo `STATE_ATOL = 1e-12`.
+
+`EncoderExecutionError` identifica exceções produzidas ao chamar o encoder;
+`InvalidOutputError` identifica violações conhecidas na saída. A campanha registra
+esses modos separadamente da diferença semântica e de timeout. Falhas no oráculo
+ou na infraestrutura interrompem a comparação em vez de virar detecção.
+
+`invalid_inputs.py` contém **49 casos inválidos e 15 casos válidos complementares**.
+Os inválidos exigem o tipo exato de exceção: `TypeError` para incompatibilidades
+de tipo e `ValueError` para forma, tamanho ou valor, observando a precedência das
+validações. Há casos com booleanos, strings, complexos, arrays mascarados,
+`dtype=object`, NaN/infinito e combinação de violações.
+
+Os casos válidos conferem aceitação e estado: tipos admitidos, booleanos em Basis,
+ângulos fora da faixa experimental, escalas extremas e tamanhos máximos. Os
+resultados de `run_invalid_inputs()` e `run_valid_inputs()` são qualificação
+complementar e ficam fora dos escores comparativos de S1/S2/S3.
+
+## Validação e limites da interpretação
+
+Os testes do repositório verificam julgadores, relações, pré-condições, dimensões,
+controles equivalentes e injeção efetiva de mutantes. A qualificação Basis também
+é exaustiva em todas as 62 entradas de um a cinco bits. Esses testes apoiam a
+confiabilidade do mecanismo, mas não substituem a coleta registrada da campanha.
+
+S3 pode ser satisfeita por comportamentos incorretos. A escala positiva de
+Amplitude é satisfeita por um encoder constante; remover sinais relativos
+preserva escala positiva e permutação. Essas limitações são características das
+relações escolhidas e devem aparecer na análise por mutante, família e estrato.
+
+O catálogo é sintético, a simulação é ideal e o estado completo está acessível.
+Os resultados desse recorte não demonstram desempenho em hardware, robustez a
+ruído ou representatividade de todos os defeitos reais de aplicações QML.

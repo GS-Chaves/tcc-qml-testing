@@ -1,0 +1,30 @@
+{
+  "rule_version": "coverage-controls-precision-v1",
+  "budget_candidates": [
+    8,
+    12,
+    16,
+    24,
+    32
+  ],
+  "budget_rule": "smallest candidate visiting all generated classes and applicable relations in pooled pilot plans; Basis n=1 requires both logical bits and B1",
+  "selected_budget": 16,
+  "tolerance_rule": "keep fidelity tolerance if controls have 10x margin; norm uses 1e-12",
+  "selected_tolerance": 1e-10,
+  "seed_rule": "ceil((s / 0.025)^2), s = max pilot sample score SD (ddof=1); rounded up to multiple of 4, minimum 24, maximum 80; descriptive planning, no precision guarantee",
+  "estimated_seed_count": 89,
+  "selected_seed_count": 80,
+  "seed_cap_reached": true,
+  "timeout_rule": "max(pilot timeout, 20 * largest complete pilot trial)",
+  "selected_timeout_seconds": 10.0,
+  "pilot_measurements": {
+    "max_control_infidelity": 2.6645352591003757e-15,
+    "max_control_norm_error": 1.1102230246251565e-15,
+    "max_complete_elapsed_seconds": 0.08488187499460764,
+    "score_seed_count": 5,
+    "incomplete_trials": 0,
+    "max_score_std": 0.23570226039551587
+  },
+  "pilot_manifest_sha256": "c9a528086b3788c21be33d111e11fd22c08330ab5c57db8119d18bb9983c8d92",
+  "interpretation": "Seeds measure input-generation variability for this fixed corpus; they are not independent new faults or new encoder implementations. The 0.025 planning target concerns a mean score, not the paired difference or a confidence interval."
+}

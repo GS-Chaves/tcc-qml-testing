@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from enum import StrEnum
 from types import MappingProxyType
 
+import numpy as np
 from qiskit import QuantumCircuit
 from qiskit.circuit import Gate
 from qiskit.circuit.library import RYGate, XGate
@@ -25,6 +26,10 @@ FULL_TURN_RADIANS = 2.0 * math.pi
 Witness = tuple[int | float, ...]
 
 
+class InjectedInputRejection(ValueError):
+    """Rejeição indevida deliberada, distinguível de falhas no mecanismo de injeção."""
+
+
 class EncoderKind(StrEnum):
     """Identifica o contrato do encoder usado no experimento."""
 
@@ -38,14 +43,21 @@ class MutationId(StrEnum):
 
     BASIS_REVERSE_FEATURES = "basis_reverse_features"
     BASIS_OMIT_FIRST_X = "basis_omit_first_x"
+    BASIS_OMIT_LAST_X = "basis_omit_last_x"
     ANGLE_REPLACE_RY_WITH_RX = "angle_replace_ry_with_rx"
     ANGLE_NEGATE_ANGLES = "angle_negate_angles"
     ANGLE_REVERSE_FEATURES = "angle_reverse_features"
     ANGLE_SCALE_FIRST_ANGLE = "angle_scale_first_angle"
     ANGLE_OFFSET_FIRST_ANGLE = "angle_offset_first_angle"
+    ANGLE_OMIT_MIDDLE_ROTATION = "angle_omit_middle_rotation"
+    ANGLE_DEGREES_TO_RADIANS = "angle_degrees_to_radians"
+    ANGLE_REJECT_NEGATIVE = "angle_reject_negative"
     AMPLITUDE_ABSOLUTE_VALUES = "amplitude_absolute_values"
     AMPLITUDE_REVERSE_QUBIT_ORDER = "amplitude_reverse_qubit_order"
     AMPLITUDE_OMIT_ROOT_ROTATION = "amplitude_omit_root_rotation"
+    AMPLITUDE_PREPEND_PADDING = "amplitude_prepend_padding"
+    AMPLITUDE_DROP_LAST_COMPONENT = "amplitude_drop_last_component"
+    AMPLITUDE_REJECT_NON_POWER_TWO = "amplitude_reject_non_power_two"
 
 
 class EvidenceOrigin(StrEnum):
@@ -71,7 +83,8 @@ class MutationSpec:
         encoder: Contrato do encoder ao qual a transformação pertence.
         description: Explicação da transformação feita no código.
         violated_contract: Requisito cuja violação deve ser revelada por uma entrada adequada.
-        witness: Entrada que deve produzir um estado diferente do previsto pelo contrato.
+        witness: Entrada que produz estado diferente no catálogo semântico, ou rejeição
+            indevida no catálogo separado de violações do domínio de entrada.
         unchanged_input: Exemplo opcional que preserva o estado físico; não prova equivalência
             em todo o domínio de entradas.
         activation: Descrição das condições de ativação, sem executar uma verificação.
@@ -134,6 +147,18 @@ MUTATION_CATALOG: Mapping[MutationId, MutationSpec] = MappingProxyType(
                 interpretation="A omissão é inativa quando o primeiro bit já é zero.",
             ),
             MutationSpec(
+                id=MutationId.BASIS_OMIT_LAST_X,
+                encoder=EncoderKind.BASIS,
+                description="Omite a porta X destinada ao último bit, no qubit zero.",
+                violated_contract="A última característica também deve ser codificada.",
+                witness=(0, 1),
+                unchanged_input=(1, 0),
+                activation="O último bit deve ser 1 para existir uma porta a omitir.",
+                interpretation=(
+                    "Exercita o fim do laço; em dimensão 1 coincide com omitir o primeiro X."
+                ),
+            ),
+            MutationSpec(
                 id=MutationId.ANGLE_REPLACE_RY_WITH_RX,
                 encoder=EncoderKind.ANGLE,
                 description="Substitui todas as rotações RY por RX.",
@@ -184,6 +209,28 @@ MUTATION_CATALOG: Mapping[MutationId, MutationSpec] = MappingProxyType(
                 interpretation="Em valores muito grandes o deslocamento pode ser arredondado.",
             ),
             MutationSpec(
+                id=MutationId.ANGLE_OMIT_MIDDLE_ROTATION,
+                encoder=EncoderKind.ANGLE,
+                description="Omite a rotação da característica de índice len(angles) // 2.",
+                violated_contract="Cada característica deve preparar seu fator RY correspondente.",
+                witness=(0.3, 0.7, -0.4),
+                unchanged_input=(0.3, 0.0, -0.4),
+                activation="A rotação central deve ser fisicamente distinta da identidade.",
+                interpretation=(
+                    "Em dimensões 3 a 5 afeta uma posição interna, sem alterar a primeira."
+                ),
+            ),
+            MutationSpec(
+                id=MutationId.ANGLE_DEGREES_TO_RADIANS,
+                encoder=EncoderKind.ANGLE,
+                description="Aplica indevidamente a conversão de graus para radianos à entrada.",
+                violated_contract="Os valores recebidos já estão em radianos.",
+                witness=(0.5, 1.2),
+                unchanged_input=(0.0, 0.0),
+                activation="Ao menos um ângulo deve distinguir theta de theta * pi / 180.",
+                interpretation="Representa confusão de unidade, aplicada a todas as features.",
+            ),
+            MutationSpec(
                 id=MutationId.AMPLITUDE_ABSOLUTE_VALUES,
                 encoder=EncoderKind.AMPLITUDE,
                 description="Descarta os sinais antes da preparação das amplitudes.",
@@ -219,7 +266,86 @@ MUTATION_CATALOG: Mapping[MutationId, MutationSpec] = MappingProxyType(
                 activation="A rotação da raiz deve alterar o estado além de uma fase global.",
                 interpretation="Remover uma raiz de ângulo zero não altera o estado.",
             ),
+            MutationSpec(
+                id=MutationId.AMPLITUDE_PREPEND_PADDING,
+                encoder=EncoderKind.AMPLITUDE,
+                description="Acrescenta os zeros de padding antes das características.",
+                violated_contract="Zeros devem completar o vetor ao fim, sem deslocar índices.",
+                witness=(1.0, 2.0, 3.0),
+                unchanged_input=(1.0, 2.0),
+                activation="A quantidade de características não deve ser potência de dois.",
+                interpretation="Em potências de dois não há padding: a implementação é idêntica.",
+            ),
+            MutationSpec(
+                id=MutationId.AMPLITUDE_DROP_LAST_COMPONENT,
+                encoder=EncoderKind.AMPLITUDE,
+                description="Substitui a última componente por zero antes de normalizar.",
+                violated_contract="Toda componente da entrada deve participar da preparação.",
+                witness=(1.0, 2.0, 3.0),
+                unchanged_input=(1.0, 2.0, 0.0),
+                activation="A última componente deve ser não nula.",
+                interpretation=(
+                    "Altera razões entre amplitudes; se só a última for não nula, "
+                    "rejeita a entrada."
+                ),
+            ),
         )
+    }
+)
+
+# Estes defeitos têm testemunhas de rejeição, não de fidelidade. O catálogo semântico acima
+# continua compatível com a qualificação histórica de estados; a campanha usa a união.
+CONTRACT_MUTATION_CATALOG: Mapping[MutationId, MutationSpec] = MappingProxyType(
+    {
+        specification.id: specification
+        for specification in (
+            MutationSpec(
+                id=MutationId.ANGLE_REJECT_NEGATIVE,
+                encoder=EncoderKind.ANGLE,
+                description="Rejeita qualquer ângulo negativo, embora seja uma entrada válida.",
+                violated_contract="Ângulos reais finitos negativos são aceitos pelo contrato.",
+                witness=(-0.5, 1.2),
+                unchanged_input=(0.5, 1.2),
+                activation="Ao menos uma característica deve ser negativa.",
+                interpretation="O defeito viola o domínio de entrada, antes da preparação.",
+            ),
+            MutationSpec(
+                id=MutationId.AMPLITUDE_REJECT_NON_POWER_TWO,
+                encoder=EncoderKind.AMPLITUDE,
+                description="Exige indevidamente uma quantidade de amplitudes potência de dois.",
+                violated_contract="Dimensões entre 2 e 32 são aceitas e recebem padding ao fim.",
+                witness=(1.0, 2.0, 3.0),
+                unchanged_input=(1.0, 2.0),
+                activation="A quantidade de características não deve ser potência de dois.",
+                interpretation="Em potências de dois o teste indevido não rejeita nenhuma entrada.",
+            ),
+        )
+    }
+)
+
+ALL_MUTATION_CATALOG: Mapping[MutationId, MutationSpec] = MappingProxyType(
+    {**MUTATION_CATALOG, **CONTRACT_MUTATION_CATALOG}
+)
+
+MUTATION_CATEGORIES: Mapping[MutationId, str] = MappingProxyType(
+    {
+        MutationId.BASIS_REVERSE_FEATURES: "feature_order",
+        MutationId.BASIS_OMIT_FIRST_X: "gate_omission",
+        MutationId.BASIS_OMIT_LAST_X: "gate_omission",
+        MutationId.ANGLE_REPLACE_RY_WITH_RX: "rotation_axis",
+        MutationId.ANGLE_NEGATE_ANGLES: "relative_sign",
+        MutationId.ANGLE_REVERSE_FEATURES: "feature_order",
+        MutationId.ANGLE_SCALE_FIRST_ANGLE: "angle_parameter",
+        MutationId.ANGLE_OFFSET_FIRST_ANGLE: "angle_parameter",
+        MutationId.ANGLE_OMIT_MIDDLE_ROTATION: "gate_omission",
+        MutationId.ANGLE_DEGREES_TO_RADIANS: "angle_unit",
+        MutationId.ANGLE_REJECT_NEGATIVE: "input_validation",
+        MutationId.AMPLITUDE_ABSOLUTE_VALUES: "relative_sign",
+        MutationId.AMPLITUDE_REVERSE_QUBIT_ORDER: "feature_order",
+        MutationId.AMPLITUDE_OMIT_ROOT_ROTATION: "gate_omission",
+        MutationId.AMPLITUDE_PREPEND_PADDING: "padding",
+        MutationId.AMPLITUDE_DROP_LAST_COMPONENT: "feature_omission",
+        MutationId.AMPLITUDE_REJECT_NON_POWER_TWO: "input_validation",
     }
 )
 
@@ -283,7 +409,7 @@ def build_mutant(
         raise TypeError("encoder must be an EncoderKind member.")
     if not isinstance(mutation, MutationId):
         raise TypeError("mutation must be a MutationId member.")
-    if MUTATION_CATALOG[mutation].encoder is not encoder:
+    if ALL_MUTATION_CATALOG[mutation].encoder is not encoder:
         raise ValueError("The mutation does not belong to the selected encoder.")
 
     if encoder is EncoderKind.BASIS:
@@ -291,11 +417,16 @@ def build_mutant(
         if mutation is MutationId.BASIS_REVERSE_FEATURES:
             return basis_encode(bits[::-1])
         circuit = basis_encode(bits)
-        _remove_operation_on_qubit(circuit, XGate, circuit.num_qubits - 1)
+        target = 0 if mutation is MutationId.BASIS_OMIT_LAST_X else circuit.num_qubits - 1
+        _remove_operation_on_qubit(circuit, XGate, target)
         return circuit
 
     if encoder is EncoderKind.ANGLE:
         angles = validate_angle_input(values)
+        if mutation is MutationId.ANGLE_REJECT_NEGATIVE:
+            if np.any(angles < 0):
+                raise InjectedInputRejection("Injected defect: negative angles rejected.")
+            return angle_encode(angles)
         if mutation is MutationId.ANGLE_REPLACE_RY_WITH_RX:
             circuit = QuantumCircuit(len(angles), name=mutation.value)
             for index, angle in enumerate(angles):
@@ -306,6 +437,13 @@ def build_mutant(
             return angle_encode(-angles)
         if mutation is MutationId.ANGLE_REVERSE_FEATURES:
             return angle_encode(angles[::-1])
+        if mutation is MutationId.ANGLE_OMIT_MIDDLE_ROTATION:
+            circuit = angle_encode(angles)
+            middle = len(angles) // 2
+            _remove_operation_on_qubit(circuit, RYGate, circuit.num_qubits - 1 - middle)
+            return circuit
+        if mutation is MutationId.ANGLE_DEGREES_TO_RADIANS:
+            return angle_encode(angles * (math.pi / 180.0))
         # A validação devolveu uma cópia; estas alterações não modificam a entrada do chamador.
         if mutation is MutationId.ANGLE_SCALE_FIRST_ANGLE:
             angles[0] = float(angles[0]) * FIRST_ANGLE_SCALE_FACTOR
@@ -314,6 +452,16 @@ def build_mutant(
         return angle_encode(angles)
 
     amplitudes = validate_amplitude_input(values)
+    if mutation is MutationId.AMPLITUDE_REJECT_NON_POWER_TWO:
+        if len(amplitudes) & (len(amplitudes) - 1):
+            raise InjectedInputRejection("Injected defect: non-power-of-two dimension rejected.")
+        return amplitude_encode(amplitudes)
+    if mutation is MutationId.AMPLITUDE_PREPEND_PADDING:
+        padding = (1 << (len(amplitudes) - 1).bit_length()) - len(amplitudes)
+        return amplitude_encode(np.pad(amplitudes, (padding, 0)))
+    if mutation is MutationId.AMPLITUDE_DROP_LAST_COMPONENT:
+        amplitudes[-1] = 0.0
+        return amplitude_encode(amplitudes)
     if mutation is MutationId.AMPLITUDE_ABSOLUTE_VALUES:
         return amplitude_encode(abs(amplitudes))
     circuit = amplitude_encode(amplitudes)
