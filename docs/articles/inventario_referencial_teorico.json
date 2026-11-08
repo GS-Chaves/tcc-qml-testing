@@ -1,17 +1,17 @@
 {
   "checked_on": "2026-09-21",
-  "scope": "As 17 referências bibliográficas do referencial teórico: 14 da primeira conferência e 3 incorporadas na etapa complementar de Qiskit, estado e fidelidade.",
+  "scope": "As 17 referências conferidas em 21/09/2026, acrescidas de uma fonte sobre Mach-Zehnder em 03/11/2026 para a explicação didática em planejamento; sua incorporação ao texto do TCC ainda não foi realizada.",
   "summary": {
-    "references": 17,
-    "complete_texts": 17,
+    "references": 18,
+    "complete_texts": 18,
     "already_in_repository": 6,
-    "new_complete_texts": 11,
+    "new_complete_texts": 12,
     "partial_references": 0,
-    "downloaded_complete_texts": 10,
+    "downloaded_complete_texts": 11,
     "user_provided_complete_texts": 1,
-    "primary_pdf_documents": 15,
+    "primary_pdf_documents": 16,
     "primary_html_documents": 2,
-    "counting_note": "Contagem cumulativa de fontes: seis preexistentes, dez obtidas por download e uma fornecida pelo usuário. Os 17 documentos principais são 15 PDFs e 2 páginas HTML; os cinco documentos complementares do livro de Ammann e Offutt não entram nesses totais."
+    "counting_note": "Contagem cumulativa: seis fontes preexistentes, onze obtidas por download e uma fornecida pelo usuário. Os 18 documentos principais são 16 PDFs e 2 páginas HTML; os cinco documentos complementares do livro de Ammann e Offutt não entram nesses totais. A atualização de 03/11/2026 conferiu somente a nova aquisição."
   },
   "references": [
     {
@@ -497,6 +497,32 @@
       ],
       "note_path": "docs/articles/Statevector/Statevector.md",
       "added_in_stage": "complemento_qiskit_estado_fidelidade"
+    },
+    {
+      "key": "marshman2016",
+      "short": "Marshman e Singh",
+      "year": "2016",
+      "reference": "MARSHMAN, Emily; SINGH, Chandralekha. Interactive tutorial to improve student understanding of single photon experiments involving a Mach-Zehnder Interferometer. European Journal of Physics, v. 37, n. 2, art. 024001, 2016. DOI: 10.1088/0143-0807/37/2/024001.",
+      "url": "https://doi.org/10.1088/0143-0807/37/2/024001",
+      "title": "Interactive tutorial to improve student understanding of single photon experiments involving a Mach-Zehnder Interferometer",
+      "checked_on": "2026-11-03",
+      "status": "complete_preprint",
+      "planned_use": "Modelo de Mach-Zehnder como apoio didático; ainda não incorporado ao texto do TCC.",
+      "files": [
+        {
+          "path": "docs/articles/Interactive tutorial to improve student understanding of single photon experiments involving a Mach-Zehnder Interferometer/Interactive tutorial to improve student understanding of single photon experiments involving a Mach-Zehnder Interferometer.pdf",
+          "size_bytes": 759626,
+          "sha256": "6e242d6d022eb9529428ad5004005f7247ab2d47b0fc465df5f9e20665b909a4",
+          "pages": 15,
+          "source_url": "https://arxiv.org/abs/1602.06162v1",
+          "download_url": "https://arxiv.org/pdf/1602.06162v1",
+          "version": "Preprint arXiv:1602.06162v1 (19/02/2016), associado ao artigo publicado no European Journal of Physics 37, 024001 (22 páginas na edição do periódico).",
+          "downloaded_on": "2026-11-03",
+          "already_in_repository": false,
+          "license_url": "https://arxiv.org/licenses/nonexclusive-distrib/1.0/license.html"
+        }
+      ],
+      "note_path": "docs/articles/Interactive tutorial to improve student understanding of single photon experiments involving a Mach-Zehnder Interferometer/Interactive tutorial to improve student understanding of single photon experiments involving a Mach-Zehnder Interferometer.md"
     }
   ],
   "history": [
@@ -543,6 +569,18 @@
       "added_primary_html_documents": 2,
       "total_references_after": 17,
       "note": "Somente as três novas referências citadas foram incorporadas. As 14 fontes anteriores e seus registros bibliográficos foram preservados. A documentação Qiskit Aer opcional não foi incorporada. Os documentos IBM são citados como s.d.a e s.d.b; 2026 é o ano de acesso."
+    },
+    {
+      "stage": "apoio_didatico_mach_zehnder",
+      "checked_on": "2026-11-03",
+      "reference_keys_added": [
+        "marshman2016"
+      ],
+      "added_references": 1,
+      "added_primary_pdf_documents": 1,
+      "total_references_after": 18,
+      "note": "Fonte complementar para explicação em planejamento. PDF original do arXiv, ficha e índice adicionados; 17 fontes anteriores preservadas. Texto e bibliografia do TCC não alterados."
     }
-  ]
+  ],
+  "updated_on": "2026-11-03"
 }
