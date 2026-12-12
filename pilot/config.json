@@ -1,0 +1,17 @@
+{
+  "phase": "pilot",
+  "seeds": [
+    31001,
+    31002,
+    31003,
+    31004,
+    31005
+  ],
+  "budget": 12,
+  "samples_per_size": 12,
+  "timeout_seconds": 10.0,
+  "tolerance": 1e-10,
+  "grid": null,
+  "pilot_seeds": [],
+  "pilot_manifest_sha256": null
+}

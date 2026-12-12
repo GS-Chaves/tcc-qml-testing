@@ -1,0 +1,1607 @@
+[
+  {
+    "mutation_id": "basis_reverse_features",
+    "encoder": "basis",
+    "dimension": 1,
+    "status": "equivalent",
+    "category": "feature_order",
+    "witness": null,
+    "justification": "Um vetor de comprimento 1 é idêntico à sua inversão para toda entrada.",
+    "fidelity": null,
+    "detection_mode": "proof",
+    "probe_count": 0,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "basis_reverse_features",
+    "encoder": "basis",
+    "dimension": 2,
+    "status": "eligible",
+    "category": "feature_order",
+    "witness": [
+      0,
+      1
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 1 excede a tolerância 1e-10.",
+    "fidelity": 0.0,
+    "detection_mode": "state",
+    "probe_count": 2,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "basis_reverse_features",
+    "encoder": "basis",
+    "dimension": 3,
+    "status": "eligible",
+    "category": "feature_order",
+    "witness": [
+      0,
+      0,
+      1
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 1 excede a tolerância 1e-10.",
+    "fidelity": 0.0,
+    "detection_mode": "state",
+    "probe_count": 2,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "basis_reverse_features",
+    "encoder": "basis",
+    "dimension": 4,
+    "status": "eligible",
+    "category": "feature_order",
+    "witness": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 1 excede a tolerância 1e-10.",
+    "fidelity": 0.0,
+    "detection_mode": "state",
+    "probe_count": 2,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "basis_omit_first_x",
+    "encoder": "basis",
+    "dimension": 1,
+    "status": "eligible",
+    "category": "gate_omission",
+    "witness": [
+      1
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 1 excede a tolerância 1e-10.",
+    "fidelity": 0.0,
+    "detection_mode": "state",
+    "probe_count": 2,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "basis_omit_first_x",
+    "encoder": "basis",
+    "dimension": 2,
+    "status": "eligible",
+    "category": "gate_omission",
+    "witness": [
+      1,
+      0
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 1 excede a tolerância 1e-10.",
+    "fidelity": 0.0,
+    "detection_mode": "state",
+    "probe_count": 3,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "basis_omit_first_x",
+    "encoder": "basis",
+    "dimension": 3,
+    "status": "eligible",
+    "category": "gate_omission",
+    "witness": [
+      1,
+      0,
+      0
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 1 excede a tolerância 1e-10.",
+    "fidelity": 0.0,
+    "detection_mode": "state",
+    "probe_count": 5,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "basis_omit_first_x",
+    "encoder": "basis",
+    "dimension": 4,
+    "status": "eligible",
+    "category": "gate_omission",
+    "witness": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 1 excede a tolerância 1e-10.",
+    "fidelity": 0.0,
+    "detection_mode": "state",
+    "probe_count": 9,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "basis_omit_last_x",
+    "encoder": "basis",
+    "dimension": 1,
+    "status": "duplicate",
+    "category": "gate_omission",
+    "witness": null,
+    "justification": "Com um único bit, o primeiro e o último índice são zero. Omitir o último X executa exatamente a mesma transformação de basis_omit_first_x para toda entrada do estrato. Não é equivalente ao original.",
+    "fidelity": null,
+    "detection_mode": "proof",
+    "probe_count": 0,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": "basis_omit_first_x"
+  },
+  {
+    "mutation_id": "basis_omit_last_x",
+    "encoder": "basis",
+    "dimension": 2,
+    "status": "eligible",
+    "category": "gate_omission",
+    "witness": [
+      0,
+      1
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 1 excede a tolerância 1e-10.",
+    "fidelity": 0.0,
+    "detection_mode": "state",
+    "probe_count": 2,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "basis_omit_last_x",
+    "encoder": "basis",
+    "dimension": 3,
+    "status": "eligible",
+    "category": "gate_omission",
+    "witness": [
+      0,
+      0,
+      1
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 1 excede a tolerância 1e-10.",
+    "fidelity": 0.0,
+    "detection_mode": "state",
+    "probe_count": 2,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "basis_omit_last_x",
+    "encoder": "basis",
+    "dimension": 4,
+    "status": "eligible",
+    "category": "gate_omission",
+    "witness": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 1 excede a tolerância 1e-10.",
+    "fidelity": 0.0,
+    "detection_mode": "state",
+    "probe_count": 2,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "angle_replace_ry_with_rx",
+    "encoder": "angle",
+    "dimension": 1,
+    "status": "eligible",
+    "category": "rotation_axis",
+    "witness": [
+      0.31
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.0465303858344 excede a tolerância 1e-10.",
+    "fidelity": 0.9534696141656335,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "angle_replace_ry_with_rx",
+    "encoder": "angle",
+    "dimension": 2,
+    "status": "eligible",
+    "category": "rotation_axis",
+    "witness": [
+      0.31,
+      -0.6799999999999999
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.235022111867 excede a tolerância 1e-10.",
+    "fidelity": 0.764977888133231,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "angle_replace_ry_with_rx",
+    "encoder": "angle",
+    "dimension": 3,
+    "status": "eligible",
+    "category": "rotation_axis",
+    "witness": [
+      0.31,
+      -0.6799999999999999,
+      1.05
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.522815610632 excede a tolerância 1e-10.",
+    "fidelity": 0.4771843893676515,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "angle_replace_ry_with_rx",
+    "encoder": "angle",
+    "dimension": 4,
+    "status": "eligible",
+    "category": "rotation_axis",
+    "witness": [
+      0.31,
+      -0.6799999999999999,
+      1.05,
+      -1.42
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.756023330198 excede a tolerância 1e-10.",
+    "fidelity": 0.24397666980176635,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "angle_negate_angles",
+    "encoder": "angle",
+    "dimension": 1,
+    "status": "eligible",
+    "category": "relative_sign",
+    "witness": [
+      0.31
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.0930607716687 excede a tolerância 1e-10.",
+    "fidelity": 0.906939228331267,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "angle_negate_angles",
+    "encoder": "angle",
+    "dimension": 2,
+    "status": "eligible",
+    "category": "relative_sign",
+    "witness": [
+      0.31,
+      -0.6799999999999999
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.451647008744 excede a tolerância 1e-10.",
+    "fidelity": 0.5483529912559473,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "angle_negate_angles",
+    "encoder": "angle",
+    "dimension": 3,
+    "status": "eligible",
+    "category": "relative_sign",
+    "witness": [
+      0.31,
+      -0.6799999999999999,
+      1.05
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.864240440163 excede a tolerância 1e-10.",
+    "fidelity": 0.13575955983735133,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "angle_negate_angles",
+    "encoder": "angle",
+    "dimension": 4,
+    "status": "eligible",
+    "category": "relative_sign",
+    "witness": [
+      0.31,
+      -0.6799999999999999,
+      1.05,
+      -1.42
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.996936220093 excede a tolerância 1e-10.",
+    "fidelity": 0.003063779906695955,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "angle_reverse_features",
+    "encoder": "angle",
+    "dimension": 1,
+    "status": "equivalent",
+    "category": "feature_order",
+    "witness": null,
+    "justification": "Um vetor de comprimento 1 é idêntico à sua inversão para toda entrada.",
+    "fidelity": null,
+    "detection_mode": "proof",
+    "probe_count": 0,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "angle_reverse_features",
+    "encoder": "angle",
+    "dimension": 2,
+    "status": "eligible",
+    "category": "feature_order",
+    "witness": [
+      0.31,
+      -0.6799999999999999
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.400389928933 excede a tolerância 1e-10.",
+    "fidelity": 0.5996100710670542,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "angle_reverse_features",
+    "encoder": "angle",
+    "dimension": 3,
+    "status": "eligible",
+    "category": "feature_order",
+    "witness": [
+      0.31,
+      -0.6799999999999999,
+      1.05
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.244431767577 excede a tolerância 1e-10.",
+    "fidelity": 0.7555682324228326,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "angle_reverse_features",
+    "encoder": "angle",
+    "dimension": 4,
+    "status": "eligible",
+    "category": "feature_order",
+    "witness": [
+      0.31,
+      -0.6799999999999999,
+      1.05,
+      -1.42
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.968664946844 excede a tolerância 1e-10.",
+    "fidelity": 0.0313350531560355,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "angle_scale_first_angle",
+    "encoder": "angle",
+    "dimension": 1,
+    "status": "eligible",
+    "category": "angle_parameter",
+    "witness": [
+      0.31
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.0238332150571 excede a tolerância 1e-10.",
+    "fidelity": 0.9761667849428567,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "angle_scale_first_angle",
+    "encoder": "angle",
+    "dimension": 2,
+    "status": "eligible",
+    "category": "angle_parameter",
+    "witness": [
+      0.31,
+      -0.6799999999999999
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.0238332150571 excede a tolerância 1e-10.",
+    "fidelity": 0.9761667849428565,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "angle_scale_first_angle",
+    "encoder": "angle",
+    "dimension": 3,
+    "status": "eligible",
+    "category": "angle_parameter",
+    "witness": [
+      0.31,
+      -0.6799999999999999,
+      1.05
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.0238332150571 excede a tolerância 1e-10.",
+    "fidelity": 0.9761667849428565,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "angle_scale_first_angle",
+    "encoder": "angle",
+    "dimension": 4,
+    "status": "eligible",
+    "category": "angle_parameter",
+    "witness": [
+      0.31,
+      -0.6799999999999999,
+      1.05,
+      -1.42
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.0238332150571 excede a tolerância 1e-10.",
+    "fidelity": 0.9761667849428562,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "angle_offset_first_angle",
+    "encoder": "angle",
+    "dimension": 1,
+    "status": "eligible",
+    "category": "angle_parameter",
+    "witness": [
+      0.31
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.000624869802517 excede a tolerância 1e-10.",
+    "fidelity": 0.9993751301974833,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "angle_offset_first_angle",
+    "encoder": "angle",
+    "dimension": 2,
+    "status": "eligible",
+    "category": "angle_parameter",
+    "witness": [
+      0.31,
+      -0.6799999999999999
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.000624869802517 excede a tolerância 1e-10.",
+    "fidelity": 0.999375130197483,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "angle_offset_first_angle",
+    "encoder": "angle",
+    "dimension": 3,
+    "status": "eligible",
+    "category": "angle_parameter",
+    "witness": [
+      0.31,
+      -0.6799999999999999,
+      1.05
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.000624869802517 excede a tolerância 1e-10.",
+    "fidelity": 0.9993751301974833,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "angle_offset_first_angle",
+    "encoder": "angle",
+    "dimension": 4,
+    "status": "eligible",
+    "category": "angle_parameter",
+    "witness": [
+      0.31,
+      -0.6799999999999999,
+      1.05,
+      -1.42
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.000624869802517 excede a tolerância 1e-10.",
+    "fidelity": 0.9993751301974828,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "angle_omit_middle_rotation",
+    "encoder": "angle",
+    "dimension": 1,
+    "status": "eligible",
+    "category": "gate_omission",
+    "witness": [
+      0.31
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.0238332150571 excede a tolerância 1e-10.",
+    "fidelity": 0.9761667849428567,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "angle_omit_middle_rotation",
+    "encoder": "angle",
+    "dimension": 2,
+    "status": "eligible",
+    "category": "gate_omission",
+    "witness": [
+      0.31,
+      -0.6799999999999999
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.111213640625 excede a tolerância 1e-10.",
+    "fidelity": 0.8887863593754639,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "angle_omit_middle_rotation",
+    "encoder": "angle",
+    "dimension": 3,
+    "status": "eligible",
+    "category": "gate_omission",
+    "witness": [
+      0.31,
+      -0.6799999999999999,
+      1.05
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.111213640625 excede a tolerância 1e-10.",
+    "fidelity": 0.8887863593754641,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "angle_omit_middle_rotation",
+    "encoder": "angle",
+    "dimension": 4,
+    "status": "eligible",
+    "category": "gate_omission",
+    "witness": [
+      0.31,
+      -0.6799999999999999,
+      1.05,
+      -1.42
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.251214476054 excede a tolerância 1e-10.",
+    "fidelity": 0.7487855239458632,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "angle_degrees_to_radians",
+    "encoder": "angle",
+    "dimension": 1,
+    "status": "eligible",
+    "category": "angle_unit",
+    "witness": [
+      0.31
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.0230149256257 excede a tolerância 1e-10.",
+    "fidelity": 0.9769850743742574,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "angle_degrees_to_radians",
+    "encoder": "angle",
+    "dimension": 2,
+    "status": "eligible",
+    "category": "angle_unit",
+    "witness": [
+      0.31,
+      -0.6799999999999999
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.128050372372 excede a tolerância 1e-10.",
+    "fidelity": 0.8719496276283115,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "angle_degrees_to_radians",
+    "encoder": "angle",
+    "dimension": 3,
+    "status": "eligible",
+    "category": "angle_unit",
+    "witness": [
+      0.31,
+      -0.6799999999999999,
+      1.05
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.34020314185 excede a tolerância 1e-10.",
+    "fidelity": 0.6597968581500225,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "angle_degrees_to_radians",
+    "encoder": "angle",
+    "dimension": 4,
+    "status": "eligible",
+    "category": "angle_unit",
+    "witness": [
+      0.31,
+      -0.6799999999999999,
+      1.05,
+      -1.42
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.612475160161 excede a tolerância 1e-10.",
+    "fidelity": 0.3875248398387835,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_absolute_values",
+    "encoder": "amplitude",
+    "dimension": 2,
+    "status": "eligible",
+    "category": "relative_sign",
+    "witness": [
+      1.0,
+      -2.0
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.64 excede a tolerância 1e-10.",
+    "fidelity": 0.3599999999999998,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_absolute_values",
+    "encoder": "amplitude",
+    "dimension": 3,
+    "status": "eligible",
+    "category": "relative_sign",
+    "witness": [
+      1.0,
+      -2.0,
+      3.0
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.816326530612 excede a tolerância 1e-10.",
+    "fidelity": 0.18367346938775522,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_absolute_values",
+    "encoder": "amplitude",
+    "dimension": 4,
+    "status": "eligible",
+    "category": "relative_sign",
+    "witness": [
+      1.0,
+      -2.0,
+      3.0,
+      -4.0
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.888888888889 excede a tolerância 1e-10.",
+    "fidelity": 0.11111111111111102,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_absolute_values",
+    "encoder": "amplitude",
+    "dimension": 5,
+    "status": "eligible",
+    "category": "relative_sign",
+    "witness": [
+      1.0,
+      -2.0,
+      3.0,
+      -4.0,
+      5.0
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.925619834711 excede a tolerância 1e-10.",
+    "fidelity": 0.07438016528925619,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_absolute_values",
+    "encoder": "amplitude",
+    "dimension": 8,
+    "status": "eligible",
+    "category": "relative_sign",
+    "witness": [
+      1.0,
+      -2.0,
+      3.0,
+      -4.0,
+      5.0,
+      -6.0,
+      7.0,
+      -8.0
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.968858131488 excede a tolerância 1e-10.",
+    "fidelity": 0.03114186851211072,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_absolute_values",
+    "encoder": "amplitude",
+    "dimension": 9,
+    "status": "eligible",
+    "category": "relative_sign",
+    "witness": [
+      1.0,
+      -2.0,
+      3.0,
+      -4.0,
+      5.0,
+      -6.0,
+      7.0,
+      -8.0,
+      9.0
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.975069252078 excede a tolerância 1e-10.",
+    "fidelity": 0.02493074792243769,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_absolute_values",
+    "encoder": "amplitude",
+    "dimension": 16,
+    "status": "eligible",
+    "category": "relative_sign",
+    "witness": [
+      1.0,
+      -2.0,
+      3.0,
+      -4.0,
+      5.0,
+      -6.0,
+      7.0,
+      -8.0,
+      9.0,
+      -10.0,
+      11.0,
+      -12.0,
+      13.0,
+      -14.0,
+      15.0,
+      -16.0
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.99173553719 excede a tolerância 1e-10.",
+    "fidelity": 0.00826446280991734,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_reverse_qubit_order",
+    "encoder": "amplitude",
+    "dimension": 2,
+    "status": "equivalent",
+    "category": "feature_order",
+    "witness": null,
+    "justification": "Dois valores usam um único qubit: o laço de SWAP não executa nenhuma troca.",
+    "fidelity": null,
+    "detection_mode": "proof",
+    "probe_count": 0,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_reverse_qubit_order",
+    "encoder": "amplitude",
+    "dimension": 3,
+    "status": "eligible",
+    "category": "feature_order",
+    "witness": [
+      1.0,
+      -2.0,
+      3.0
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.382653061224 excede a tolerância 1e-10.",
+    "fidelity": 0.6173469387755102,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_reverse_qubit_order",
+    "encoder": "amplitude",
+    "dimension": 4,
+    "status": "eligible",
+    "category": "feature_order",
+    "witness": [
+      1.0,
+      -2.0,
+      3.0,
+      -4.0
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.972222222222 excede a tolerância 1e-10.",
+    "fidelity": 0.027777777777777766,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_reverse_qubit_order",
+    "encoder": "amplitude",
+    "dimension": 5,
+    "status": "eligible",
+    "category": "feature_order",
+    "witness": [
+      1.0,
+      -2.0,
+      3.0,
+      -4.0,
+      5.0
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.96694214876 excede a tolerância 1e-10.",
+    "fidelity": 0.03305785123966942,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_reverse_qubit_order",
+    "encoder": "amplitude",
+    "dimension": 8,
+    "status": "eligible",
+    "category": "feature_order",
+    "witness": [
+      1.0,
+      -2.0,
+      3.0,
+      -4.0,
+      5.0,
+      -6.0,
+      7.0,
+      -8.0
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.972222222222 excede a tolerância 1e-10.",
+    "fidelity": 0.027777777777777783,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_reverse_qubit_order",
+    "encoder": "amplitude",
+    "dimension": 9,
+    "status": "eligible",
+    "category": "feature_order",
+    "witness": [
+      1.0,
+      -2.0,
+      3.0,
+      -4.0,
+      5.0,
+      -6.0,
+      7.0,
+      -8.0,
+      9.0
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.976164973838 excede a tolerância 1e-10.",
+    "fidelity": 0.02383502616189599,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_reverse_qubit_order",
+    "encoder": "amplitude",
+    "dimension": 16,
+    "status": "eligible",
+    "category": "feature_order",
+    "witness": [
+      1.0,
+      -2.0,
+      3.0,
+      -4.0,
+      5.0,
+      -6.0,
+      7.0,
+      -8.0,
+      9.0,
+      -10.0,
+      11.0,
+      -12.0,
+      13.0,
+      -14.0,
+      15.0,
+      -16.0
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.969794675284 excede a tolerância 1e-10.",
+    "fidelity": 0.030205324716177196,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_omit_root_rotation",
+    "encoder": "amplitude",
+    "dimension": 2,
+    "status": "eligible",
+    "category": "gate_omission",
+    "witness": [
+      1.0,
+      -2.0
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.8 excede a tolerância 1e-10.",
+    "fidelity": 0.19999999999999998,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_omit_root_rotation",
+    "encoder": "amplitude",
+    "dimension": 3,
+    "status": "eligible",
+    "category": "gate_omission",
+    "witness": [
+      1.0,
+      -2.0,
+      3.0
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.642857142857 excede a tolerância 1e-10.",
+    "fidelity": 0.3571428571428572,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_omit_root_rotation",
+    "encoder": "amplitude",
+    "dimension": 4,
+    "status": "eligible",
+    "category": "gate_omission",
+    "witness": [
+      1.0,
+      -2.0,
+      3.0,
+      -4.0
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.833333333333 excede a tolerância 1e-10.",
+    "fidelity": 0.16666666666666666,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_omit_root_rotation",
+    "encoder": "amplitude",
+    "dimension": 5,
+    "status": "eligible",
+    "category": "gate_omission",
+    "witness": [
+      1.0,
+      -2.0,
+      3.0,
+      -4.0,
+      5.0
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.454545454545 excede a tolerância 1e-10.",
+    "fidelity": 0.5454545454545454,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_omit_root_rotation",
+    "encoder": "amplitude",
+    "dimension": 8,
+    "status": "eligible",
+    "category": "gate_omission",
+    "witness": [
+      1.0,
+      -2.0,
+      3.0,
+      -4.0,
+      5.0,
+      -6.0,
+      7.0,
+      -8.0
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.852941176471 excede a tolerância 1e-10.",
+    "fidelity": 0.14705882352941174,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_omit_root_rotation",
+    "encoder": "amplitude",
+    "dimension": 9,
+    "status": "eligible",
+    "category": "gate_omission",
+    "witness": [
+      1.0,
+      -2.0,
+      3.0,
+      -4.0,
+      5.0,
+      -6.0,
+      7.0,
+      -8.0,
+      9.0
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.284210526316 excede a tolerância 1e-10.",
+    "fidelity": 0.7157894736842113,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_omit_root_rotation",
+    "encoder": "amplitude",
+    "dimension": 16,
+    "status": "eligible",
+    "category": "gate_omission",
+    "witness": [
+      1.0,
+      -2.0,
+      3.0,
+      -4.0,
+      5.0,
+      -6.0,
+      7.0,
+      -8.0,
+      9.0,
+      -10.0,
+      11.0,
+      -12.0,
+      13.0,
+      -14.0,
+      15.0,
+      -16.0
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.863636363636 excede a tolerância 1e-10.",
+    "fidelity": 0.13636363636363658,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_prepend_padding",
+    "encoder": "amplitude",
+    "dimension": 2,
+    "status": "equivalent",
+    "category": "padding",
+    "witness": null,
+    "justification": "A dimensão é potência de dois: nenhum zero é acrescentado e a restrição indevida de tamanho não é ativada; a preparação original é executada.",
+    "fidelity": null,
+    "detection_mode": "proof",
+    "probe_count": 0,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_prepend_padding",
+    "encoder": "amplitude",
+    "dimension": 3,
+    "status": "eligible",
+    "category": "padding",
+    "witness": [
+      1.0,
+      -2.0,
+      3.0
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.673469387755 excede a tolerância 1e-10.",
+    "fidelity": 0.3265306122448978,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_prepend_padding",
+    "encoder": "amplitude",
+    "dimension": 4,
+    "status": "equivalent",
+    "category": "padding",
+    "witness": null,
+    "justification": "A dimensão é potência de dois: nenhum zero é acrescentado e a restrição indevida de tamanho não é ativada; a preparação original é executada.",
+    "fidelity": null,
+    "detection_mode": "proof",
+    "probe_count": 0,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_prepend_padding",
+    "encoder": "amplitude",
+    "dimension": 5,
+    "status": "eligible",
+    "category": "padding",
+    "witness": [
+      1.0,
+      -2.0,
+      3.0,
+      -4.0,
+      5.0
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.93520661157 excede a tolerância 1e-10.",
+    "fidelity": 0.06479338842975205,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_prepend_padding",
+    "encoder": "amplitude",
+    "dimension": 8,
+    "status": "equivalent",
+    "category": "padding",
+    "witness": null,
+    "justification": "A dimensão é potência de dois: nenhum zero é acrescentado e a restrição indevida de tamanho não é ativada; a preparação original é executada.",
+    "fidelity": null,
+    "detection_mode": "proof",
+    "probe_count": 0,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_prepend_padding",
+    "encoder": "amplitude",
+    "dimension": 9,
+    "status": "eligible",
+    "category": "padding",
+    "witness": [
+      1.0,
+      -2.0,
+      3.0,
+      -4.0,
+      5.0,
+      -6.0,
+      7.0,
+      -8.0,
+      9.0
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.991677439212 excede a tolerância 1e-10.",
+    "fidelity": 0.008322560787934766,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_prepend_padding",
+    "encoder": "amplitude",
+    "dimension": 16,
+    "status": "equivalent",
+    "category": "padding",
+    "witness": null,
+    "justification": "A dimensão é potência de dois: nenhum zero é acrescentado e a restrição indevida de tamanho não é ativada; a preparação original é executada.",
+    "fidelity": null,
+    "detection_mode": "proof",
+    "probe_count": 0,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_drop_last_component",
+    "encoder": "amplitude",
+    "dimension": 2,
+    "status": "eligible",
+    "category": "feature_omission",
+    "witness": [
+      1.0,
+      -2.0
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.8 excede a tolerância 1e-10.",
+    "fidelity": 0.19999999999999998,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_drop_last_component",
+    "encoder": "amplitude",
+    "dimension": 3,
+    "status": "eligible",
+    "category": "feature_omission",
+    "witness": [
+      1.0,
+      -2.0,
+      3.0
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.642857142857 excede a tolerância 1e-10.",
+    "fidelity": 0.3571428571428572,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_drop_last_component",
+    "encoder": "amplitude",
+    "dimension": 4,
+    "status": "eligible",
+    "category": "feature_omission",
+    "witness": [
+      1.0,
+      -2.0,
+      3.0,
+      -4.0
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.533333333333 excede a tolerância 1e-10.",
+    "fidelity": 0.4666666666666666,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_drop_last_component",
+    "encoder": "amplitude",
+    "dimension": 5,
+    "status": "eligible",
+    "category": "feature_omission",
+    "witness": [
+      1.0,
+      -2.0,
+      3.0,
+      -4.0,
+      5.0
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.454545454545 excede a tolerância 1e-10.",
+    "fidelity": 0.5454545454545454,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_drop_last_component",
+    "encoder": "amplitude",
+    "dimension": 8,
+    "status": "eligible",
+    "category": "feature_omission",
+    "witness": [
+      1.0,
+      -2.0,
+      3.0,
+      -4.0,
+      5.0,
+      -6.0,
+      7.0,
+      -8.0
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.313725490196 excede a tolerância 1e-10.",
+    "fidelity": 0.6862745098039217,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_drop_last_component",
+    "encoder": "amplitude",
+    "dimension": 9,
+    "status": "eligible",
+    "category": "feature_omission",
+    "witness": [
+      1.0,
+      -2.0,
+      3.0,
+      -4.0,
+      5.0,
+      -6.0,
+      7.0,
+      -8.0,
+      9.0
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.284210526316 excede a tolerância 1e-10.",
+    "fidelity": 0.7157894736842105,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_drop_last_component",
+    "encoder": "amplitude",
+    "dimension": 16,
+    "status": "eligible",
+    "category": "feature_omission",
+    "witness": [
+      1.0,
+      -2.0,
+      3.0,
+      -4.0,
+      5.0,
+      -6.0,
+      7.0,
+      -8.0,
+      9.0,
+      -10.0,
+      11.0,
+      -12.0,
+      13.0,
+      -14.0,
+      15.0,
+      -16.0
+    ],
+    "justification": "Testemunha independente no estrato: a infidelidade 0.171122994652 excede a tolerância 1e-10.",
+    "fidelity": 0.8288770053475943,
+    "detection_mode": "state",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "angle_reject_negative",
+    "encoder": "angle",
+    "dimension": 1,
+    "status": "eligible",
+    "category": "input_validation",
+    "witness": [
+      -0.5
+    ],
+    "justification": "O oráculo independente aceita a entrada, mas o defeito declarado provoca rejeição: InjectedInputRejection: Injected defect: negative angles rejected.",
+    "fidelity": null,
+    "detection_mode": "exception",
+    "probe_count": 2,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "angle_reject_negative",
+    "encoder": "angle",
+    "dimension": 2,
+    "status": "eligible",
+    "category": "input_validation",
+    "witness": [
+      0.31,
+      -0.6799999999999999
+    ],
+    "justification": "O oráculo independente aceita a entrada, mas o defeito declarado provoca rejeição: InjectedInputRejection: Injected defect: negative angles rejected.",
+    "fidelity": null,
+    "detection_mode": "exception",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "angle_reject_negative",
+    "encoder": "angle",
+    "dimension": 3,
+    "status": "eligible",
+    "category": "input_validation",
+    "witness": [
+      0.31,
+      -0.6799999999999999,
+      1.05
+    ],
+    "justification": "O oráculo independente aceita a entrada, mas o defeito declarado provoca rejeição: InjectedInputRejection: Injected defect: negative angles rejected.",
+    "fidelity": null,
+    "detection_mode": "exception",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "angle_reject_negative",
+    "encoder": "angle",
+    "dimension": 4,
+    "status": "eligible",
+    "category": "input_validation",
+    "witness": [
+      0.31,
+      -0.6799999999999999,
+      1.05,
+      -1.42
+    ],
+    "justification": "O oráculo independente aceita a entrada, mas o defeito declarado provoca rejeição: InjectedInputRejection: Injected defect: negative angles rejected.",
+    "fidelity": null,
+    "detection_mode": "exception",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_reject_non_power_two",
+    "encoder": "amplitude",
+    "dimension": 2,
+    "status": "equivalent",
+    "category": "input_validation",
+    "witness": null,
+    "justification": "A dimensão é potência de dois: nenhum zero é acrescentado e a restrição indevida de tamanho não é ativada; a preparação original é executada.",
+    "fidelity": null,
+    "detection_mode": "proof",
+    "probe_count": 0,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_reject_non_power_two",
+    "encoder": "amplitude",
+    "dimension": 3,
+    "status": "eligible",
+    "category": "input_validation",
+    "witness": [
+      1.0,
+      -2.0,
+      3.0
+    ],
+    "justification": "O oráculo independente aceita a entrada, mas o defeito declarado provoca rejeição: InjectedInputRejection: Injected defect: non-power-of-two dimension rejected.",
+    "fidelity": null,
+    "detection_mode": "exception",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_reject_non_power_two",
+    "encoder": "amplitude",
+    "dimension": 4,
+    "status": "equivalent",
+    "category": "input_validation",
+    "witness": null,
+    "justification": "A dimensão é potência de dois: nenhum zero é acrescentado e a restrição indevida de tamanho não é ativada; a preparação original é executada.",
+    "fidelity": null,
+    "detection_mode": "proof",
+    "probe_count": 0,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_reject_non_power_two",
+    "encoder": "amplitude",
+    "dimension": 5,
+    "status": "eligible",
+    "category": "input_validation",
+    "witness": [
+      1.0,
+      -2.0,
+      3.0,
+      -4.0,
+      5.0
+    ],
+    "justification": "O oráculo independente aceita a entrada, mas o defeito declarado provoca rejeição: InjectedInputRejection: Injected defect: non-power-of-two dimension rejected.",
+    "fidelity": null,
+    "detection_mode": "exception",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_reject_non_power_two",
+    "encoder": "amplitude",
+    "dimension": 8,
+    "status": "equivalent",
+    "category": "input_validation",
+    "witness": null,
+    "justification": "A dimensão é potência de dois: nenhum zero é acrescentado e a restrição indevida de tamanho não é ativada; a preparação original é executada.",
+    "fidelity": null,
+    "detection_mode": "proof",
+    "probe_count": 0,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_reject_non_power_two",
+    "encoder": "amplitude",
+    "dimension": 9,
+    "status": "eligible",
+    "category": "input_validation",
+    "witness": [
+      1.0,
+      -2.0,
+      3.0,
+      -4.0,
+      5.0,
+      -6.0,
+      7.0,
+      -8.0,
+      9.0
+    ],
+    "justification": "O oráculo independente aceita a entrada, mas o defeito declarado provoca rejeição: InjectedInputRejection: Injected defect: non-power-of-two dimension rejected.",
+    "fidelity": null,
+    "detection_mode": "exception",
+    "probe_count": 1,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  },
+  {
+    "mutation_id": "amplitude_reject_non_power_two",
+    "encoder": "amplitude",
+    "dimension": 16,
+    "status": "equivalent",
+    "category": "input_validation",
+    "witness": null,
+    "justification": "A dimensão é potência de dois: nenhum zero é acrescentado e a restrição indevida de tamanho não é ativada; a preparação original é executada.",
+    "fidelity": null,
+    "detection_mode": "proof",
+    "probe_count": 0,
+    "qualification_seed": 104729,
+    "equivalent_to_mutant": null
+  }
+]
