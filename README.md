@@ -1,24 +1,24 @@
 # TCC - Testes de interfaces clássico-quânticas em QML
 
-Este repositório reúne os materiais do TCC: artigos e fichamentos, protocolo experimental, implementações dos encoders, suítes de teste e evidências da campanha concluída em 22/10/2026.
+**[Ler a monografia completa (PDF)](docs/Avaliação_de_estratégias_de_teste_para_interfaces_clássico-quânticas_em_aplicações_híbridas_de_Quantum_Machine_Learning.pdf)** · [Assistir à defesa no YouTube](https://www.youtube.com/live/t1iSXaKD3qs?si=cXwMPD6s26InGm--&t=4040) · [Reproduzir o experimento](#com-docker)
+
+Em 15 de dezembro de 2026, defendemos o TCC de Engenharia de Software na Universidade Católica do Salvador (UCSal) e recebemos **nota 10**.
 
 ## Tema
 
-**Título provisório:** Avaliação de estratégias de teste para interfaces clássico-quânticas em aplicações híbridas de Quantum Machine Learning.
+**Título:** Avaliação de estratégias de teste para interfaces clássico-quânticas em aplicações híbridas de Quantum Machine Learning.
 
-**Pergunta de pesquisa proposta:** Quão eficazes são diferentes estratégias de teste de software para detectar falhas na interface de codificação entre componentes clássicos e quânticos de aplicações híbridas de QML?
-
-O título e a pergunta vêm do documento `Tema-do-TCC.txt` e ainda são provisórios.
+**Pergunta de pesquisa:** Quão eficazes são diferentes estratégias de teste de software para detectar falhas na interface de codificação entre componentes clássicos e quânticos de aplicações híbridas de QML?
 
 ## Estado do projeto
 
-O projeto contém implementações de Basis, Angle e Amplitude em Qiskit, um catálogo de 17 operadores de mutação sintéticos, três controles equivalentes, as suítes S1/S2/S3 e um executor de campanha em simulação ideal. O ambiente usa Python 3.13 e dependências registradas em `uv.lock`. As [dez melhorias do instrumento experimental](docs/campanha_experimental.md#dez-melhorias-implementadas) estão implementadas e verificadas.
+O projeto contém implementações de Basis, Angle e Amplitude em Qiskit, um catálogo de 17 operadores de mutação sintéticos, três controles equivalentes, as suítes S1/S2/S3 e um executor de campanha em simulação ideal. O ambiente usa Python 3.13 e dependências registradas em `uv.lock`. As [dez melhorias do instrumento experimental](docs/readmes/campanha_experimental.md#dez-melhorias-implementadas) estão implementadas e verificadas.
 
-O [README dos encoders](src/qml_encoding/encoders/README.md) explica o uso. Os [contratos](docs/encoder-contracts.md) documentam as representações, os defeitos e as condições das evidências.
+O [README dos encoders](src/qml_encoding/encoders/README.md) explica o uso. Os [contratos](docs/readmes/encoder-contracts.md) documentam as representações, os defeitos e as condições das evidências.
 
 Os circuitos seguem a ordem de qubits do TCC e do vetor nativo do Qiskit: em Basis e Angle, a entrada de índice `i` atua em `q(n-1-i)`; em Amplitude, a componente de índice `j` ocupa a amplitude de índice `j`. Por exemplo, Basis `[1, 0]` aplica X em q1 e prepara `|10>`, com vetor `[0, 0, 1, 0]`, diretamente em `Statevector.from_instruction` e em `logical_statevector`.
 
-A qualificação verifica os objetos usados na pesquisa. A comparação usa exemplos fixos (S1), entradas geradas com classes estruturadas e sorteio uniforme (S2) e relações metamórficas (S3). O executor registra planos pareados, orçamento de chamadas, elegibilidade por dimensão e controles. O [guia das suítes](docs/suites-s1-s2-s3.md) descreve suas regras; o [guia da campanha](docs/campanha_experimental.md) explica a coleta e os artefatos. A validação do software e a avaliação experimental das suítes têm registros distintos.
+A qualificação verifica os objetos usados na pesquisa. A comparação usa exemplos fixos (S1), entradas geradas com classes estruturadas e sorteio uniforme (S2) e relações metamórficas (S3). O executor registra planos pareados, orçamento de chamadas, elegibilidade por dimensão e controles. O [guia das suítes](docs/readmes/suites-s1-s2-s3.md) descreve suas regras e o [guia da campanha](docs/readmes/campanha_experimental.md) explica a coleta e os artefatos. A validação do software e a avaliação experimental das suítes têm registros distintos.
 
 A [campanha de 22/10/2026](results/2026-10-22/README.md) foi concluída com piloto separado e configuração congelada. A grade principal contém 15 estratos: Basis e Angle com 1 a 4 qubits e Amplitude com dimensões 2, 3, 4, 5, 8, 9 e 16. O limite de cinco qubits aceito pela implementação não foi incluído nesta comparação.
 
@@ -38,8 +38,6 @@ Os [resultados e limites da análise](results/2026-10-22/README.md), a [tabela p
 
 ## Organização
 
-A monografia é escrita no **Overleaf**. O código e os materiais de apoio ficam no **GitHub**.
-
 | Pasta | Finalidade |
 | --- | --- |
 | `src/` | Código do projeto. |
@@ -47,18 +45,9 @@ A monografia é escrita no **Overleaf**. O código e os materiais de apoio ficam
 | `configs/` | Configuração do piloto e configuração final produzida pela calibração. |
 | `experiments/` | Saídas locais das execuções, ignoradas pelo Git; as evidências da campanha concluída foram arquivadas em `results/`. |
 | `results/` | Evidências versionadas, dados brutos compactados, hashes e análises de campanhas concluídas. |
-| `docs/` | [Protocolo experimental](docs/metodologia_experimental.md), [guia da fundamentação](docs/pesquisa_fundamentacao.md), registro das buscas e documentação do projeto. |
+| `docs/` | Monografia completa em PDF. |
+| `docs/readmes/` | [Protocolo experimental](docs/readmes/metodologia_experimental.md), contratos dos encoders e guias das suítes e da campanha. |
 | `docs/articles/` | [Artigos e fichamentos](docs/articles/README.md), com uma pasta por artigo. |
-| `docs/pesquisa_fundamentacao.excalidraw.md` | [Mapa editável da fundamentação](docs/pesquisa_fundamentacao.excalidraw.md). |
-| `docs/pesquisa_fundamentacao.excalidraw.svg` | [Prévia do mapa](docs/pesquisa_fundamentacao.excalidraw.svg). |
-
-## Fundamentação teórica
-
-Os PDFs e fichamentos estão no [índice de artigos](docs/articles/README.md).
-
-Para editar o mapa abaixo, abra esta pasta como um vault no Obsidian com o plugin Excalidraw. O arquivo `.excalidraw.md` guarda o desenho e os metadados do plugin; o SVG permite consultá-lo pelo GitHub.
-
-![Mapa da fundamentação teórica](docs/pesquisa_fundamentacao.excalidraw.svg)
 
 ## Desenvolvimento
 
@@ -139,7 +128,7 @@ preservando a execução anterior; os resultados finais não orientam esses ajus
 
 Os artefatos incluem configuração, manifesto, elegibilidade, planos, resultados
 por chamada e tentativa, além dos relatórios derivados. Consulte
-[campanha experimental](docs/campanha_experimental.md) para os critérios de
+[campanha experimental](docs/readmes/campanha_experimental.md) para os critérios de
 completude e interpretação. Os comandos acima iniciam uma nova coleta. Para
 inspecionar a campanha já concluída ou reconstruir seus relatórios sem repetir
 os encoders, siga as [instruções de reprodução das evidências arquivadas](results/2026-10-22/README.md#evidências-e-reprodução).
@@ -185,13 +174,12 @@ operadores de mutação; a regra de planejamento estimou 89 sementes e atingiu o
 teto logístico de 80, sem garantia de precisão estatística.
 
 A campanha separada de mutantes que aceitam entradas proibidas, mencionada no
-[protocolo experimental](docs/metodologia_experimental.md), não foi executada.
+[protocolo experimental](docs/readmes/metodologia_experimental.md), não foi executada.
 As 49 verificações de rejeição de entradas inválidas qualificam o encoder de
 referência e não substituem essa campanha.
 
-A continuidade do trabalho envolve concluir a discussão acadêmica e a conclusão
-da monografia a partir das evidências disponíveis. Ampliação do catálogo, novas
-relações metamórficas, a campanha de aceitação indevida ou avaliações com ruído
-e hardware constituem extensões a planejar separadamente. Mudanças de protocolo
+Trabalhos futuros podem ampliar o catálogo de mutantes, explorar novas relações
+metamórficas, avaliar a aceitação indevida de entradas ou repetir os testes em
+simulações com ruído e em hardware quântico. Mudanças de protocolo
 exigem novo piloto, nova configuração congelada e registros próprios, preservando
 os resultados de 22/10/2026.
